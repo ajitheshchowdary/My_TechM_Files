@@ -1,0 +1,20 @@
+Jenkins Deployment Steps:-
+
+Source Tree:
+1. Being in develop branch, take a pull
+2. In case of error use git commands in terminal
+3. Take a new branch and name it Release/R66
+4. Push the code in R66
+5. After doing push check in git
+6. Create a tag :
+	Code--> Release-->Draft a new release-->Release title(Hal_TechM_R66)-->Publish release-->Then see in tags & Delete
+	
+
+Build Patch:-
+D:/Jenkins/IFS/IFS_Admin_Release/Execute/(7 zip - archive) -->HAL_TECHM_R66
+
+
+Order Report:- 
+Order Report-->Filter Release% -->Release Delivery Notes
+In release parameters-->R66-->finish
+Print report-->preview

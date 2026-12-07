@@ -1,0 +1,348 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CDefect
+--  Type:         Entity
+--  Component:    CMOD
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+PROMPT Creating C_Defect_API specification
+
+-- [IFS COMPLETE BLOCK PACKAGE C_Defect_API]
+CREATE OR REPLACE PACKAGE C_Defect_API IS
+
+module_                   CONSTANT VARCHAR2(6)      := 'CMOD';
+lu_name_                  CONSTANT VARCHAR2(30)     := 'CDefect';
+lu_type_                  CONSTANT VARCHAR2(30)     := 'Entity';
+
+-----------------------------------------------------------------------------
+-------------------- PUBLIC DECLARATIONS ------------------------------------
+-----------------------------------------------------------------------------
+
+TYPE Public_Rec IS RECORD
+  (bug_id                         C_DEFECT_TAB.bug_id%TYPE,
+   "rowid"                        rowid,
+   rowversion                     C_DEFECT_TAB.rowversion%TYPE,
+   rowkey                         C_DEFECT_TAB.rowkey%TYPE,
+   jira_id                        C_DEFECT_TAB.jira_id%TYPE,
+   status                         C_DEFECT_TAB.status%TYPE,
+   description                    C_DEFECT_TAB.description%TYPE,
+   tested_by                      C_DEFECT_TAB.tested_by%TYPE,
+   detected_by                    C_DEFECT_TAB.detected_by%TYPE,
+   assigned_to                    C_DEFECT_TAB.assigned_to%TYPE,
+   root_cause                     C_DEFECT_TAB.root_cause%TYPE,
+   detected_on                    C_DEFECT_TAB.detected_on%TYPE,
+   detected_in_env                C_DEFECT_TAB.detected_in_env%TYPE,
+   category                       C_DEFECT_TAB.category%TYPE,
+   git_pr_no                      C_DEFECT_TAB.git_pr_no%TYPE,
+   priority                       C_DEFECT_TAB.priority%TYPE,
+   closed_in_release              C_DEFECT_TAB.closed_in_release%TYPE,
+   closed_on                      C_DEFECT_TAB.closed_on%TYPE,
+   remarks                        C_DEFECT_TAB.remarks%TYPE,
+   sub_project_id                 C_DEFECT_TAB.sub_project_id%TYPE,
+   fs_id                          C_DEFECT_TAB.fs_id%TYPE,
+   dev_status                     C_DEFECT_TAB.dev_status%TYPE,
+   created_by                     C_DEFECT_TAB.created_by%TYPE,
+   closed_by                      C_DEFECT_TAB.closed_by%TYPE,
+   last_updated_on                C_DEFECT_TAB.last_updated_on%TYPE);
+
+
+-----------------------------------------------------------------------------
+-------------------- BASE METHODS -------------------------------------------
+-----------------------------------------------------------------------------
+-- Get_Key_By_Rowkey
+--   Returns a table record with only keys (other attributes are NULL) based on a rowkey.
+--
+-- Exist
+--   Checks if given pointer (e.g. primary key) to an instance of this
+--   logical unit exists. If not an exception will be raised.
+--
+-- Exists
+--   Same check as Exist, but returns a BOOLEAN value instead of exception.
+--
+-- Rowkey_Exist
+--   Checks whether the rowkey exists
+--   If not an exception will be raised.
+--
+-- Get_Jira_Id
+--   Fetches the JiraId attribute for a record.
+--
+-- Get_Status
+--   Fetches the Status attribute for a record.
+--
+-- Get_Status_Db
+--   Fetches the DB value of Status attribute for a record.
+--
+-- Get_Description
+--   Fetches the Description attribute for a record.
+--
+-- Get_Tested_By
+--   Fetches the TestedBy attribute for a record.
+--
+-- Get_Detected_By
+--   Fetches the DetectedBy attribute for a record.
+--
+-- Get_Assigned_To
+--   Fetches the AssignedTo attribute for a record.
+--
+-- Get_Root_Cause
+--   Fetches the RootCause attribute for a record.
+--
+-- Get_Root_Cause_Db
+--   Fetches the DB value of RootCause attribute for a record.
+--
+-- Get_Detected_On
+--   Fetches the DetectedOn attribute for a record.
+--
+-- Get_Detected_In_Env
+--   Fetches the DetectedInEnv attribute for a record.
+--
+-- Get_Category
+--   Fetches the Category attribute for a record.
+--
+-- Get_Git_Pr_No
+--   Fetches the GitPrNo attribute for a record.
+--
+-- Get_Priority
+--   Fetches the Priority attribute for a record.
+--
+-- Get_Closed_In_Release
+--   Fetches the ClosedInRelease attribute for a record.
+--
+-- Get_Closed_On
+--   Fetches the ClosedOn attribute for a record.
+--
+-- Get_Remarks
+--   Fetches the Remarks attribute for a record.
+--
+-- Get_Sub_Project_Id
+--   Fetches the SubProjectId attribute for a record.
+--
+-- Get_Fs_Id
+--   Fetches the FsId attribute for a record.
+--
+-- Get_Dev_Status
+--   Fetches the DevStatus attribute for a record.
+--
+-- Get_Created_By
+--   Fetches the CreatedBy attribute for a record.
+--
+-- Get_Closed_By
+--   Fetches the ClosedBy attribute for a record.
+--
+-- Get_Last_Updated_On
+--   Fetches the LastUpdatedOn attribute for a record.
+--
+-- Get_By_Rowkey
+--   Fetches a record containing the public attributes by rowkey inparameter.
+--
+-- Get
+--   Fetches a record containing the public attributes.
+--
+-- Get_Objkey
+--   Fetches the objkey attribute for a record.
+--
+-- Lock__
+--   Client-support to lock a specific instance of the logical unit.
+--
+-- New__
+--   Client-support interface to create LU instances.
+--   action_ = 'PREPARE'
+--   Default values and handle of information to client.
+--   The default values are set in procedure Prepare_Insert___.
+--   action_ = 'CHECK'
+--   Check all attributes before creating new object and handle of
+--   information to client. The attribute list is unpacked, checked
+--   and prepared (defaults) in procedures Unpack___ and Check_Insert___.
+--   action_ = 'DO'
+--   Creation of new instances of the logical unit and handle of
+--   information to client. The attribute list is unpacked, checked
+--   and prepared (defaults) in procedures Unpack___ and Check_Insert___
+--   before calling procedure Insert___.
+--
+-- Modify__
+--   Client-support interface to modify attributes for LU instances.
+--   action_ = 'CHECK'
+--   Check all attributes before modifying an existing object and
+--   handle of information to client. The attribute list is unpacked,
+--   checked and prepared(defaults) in procedures Unpack___ and Check_Update___.
+--   action_ = 'DO'
+--   Modification of an existing instance of the logical unit. The
+--   procedure unpacks the attributes, checks all values before
+--   procedure Update___ is called.
+--
+-- Remove__
+--   Client-support interface to remove LU instances.
+--   action_ = 'CHECK'
+--   Check whether a specific LU-instance may be removed or not.
+--   The procedure fetches the complete record by calling procedure
+--   Get_Object_By_Id___. Then the check is made by calling procedure
+-----------------------------------------------------------------------------
+
+--@PoReadOnly(Get_Key_By_Rowkey)
+FUNCTION Get_Key_By_Rowkey (
+   rowkey_ IN VARCHAR2 ) RETURN c_defect_tab%ROWTYPE;
+
+--@PoReadOnly(Exist)
+PROCEDURE Exist (
+   bug_id_ IN NUMBER );
+
+--@PoReadOnly(Exists)
+FUNCTION Exists (
+   bug_id_ IN NUMBER ) RETURN BOOLEAN;
+
+--@PoReadOnly(Rowkey_Exist)
+PROCEDURE Rowkey_Exist (
+   rowkey_ IN VARCHAR2 );
+
+--@PoReadOnly(Get_Jira_Id)
+FUNCTION Get_Jira_Id (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Status)
+FUNCTION Get_Status (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Status_Db)
+FUNCTION Get_Status_Db (
+   bug_id_ IN NUMBER ) RETURN c_defect_tab.status%TYPE;
+
+--@PoReadOnly(Get_Description)
+FUNCTION Get_Description (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Tested_By)
+FUNCTION Get_Tested_By (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Detected_By)
+FUNCTION Get_Detected_By (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Assigned_To)
+FUNCTION Get_Assigned_To (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Root_Cause)
+FUNCTION Get_Root_Cause (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Root_Cause_Db)
+FUNCTION Get_Root_Cause_Db (
+   bug_id_ IN NUMBER ) RETURN c_defect_tab.root_cause%TYPE;
+
+--@PoReadOnly(Get_Detected_On)
+FUNCTION Get_Detected_On (
+   bug_id_ IN NUMBER ) RETURN DATE;
+
+--@PoReadOnly(Get_Detected_In_Env)
+FUNCTION Get_Detected_In_Env (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Category)
+FUNCTION Get_Category (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Git_Pr_No)
+FUNCTION Get_Git_Pr_No (
+   bug_id_ IN NUMBER ) RETURN NUMBER;
+
+--@PoReadOnly(Get_Priority)
+FUNCTION Get_Priority (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Closed_In_Release)
+FUNCTION Get_Closed_In_Release (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Closed_On)
+FUNCTION Get_Closed_On (
+   bug_id_ IN NUMBER ) RETURN DATE;
+
+--@PoReadOnly(Get_Remarks)
+FUNCTION Get_Remarks (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Sub_Project_Id)
+FUNCTION Get_Sub_Project_Id (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Fs_Id)
+FUNCTION Get_Fs_Id (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Dev_Status)
+FUNCTION Get_Dev_Status (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Created_By)
+FUNCTION Get_Created_By (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Closed_By)
+FUNCTION Get_Closed_By (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Last_Updated_On)
+FUNCTION Get_Last_Updated_On (
+   bug_id_ IN NUMBER ) RETURN DATE;
+
+--@PoReadOnly(Get_By_Rowkey)
+FUNCTION Get_By_Rowkey (
+   rowkey_ IN VARCHAR2 ) RETURN Public_Rec;
+
+--@PoReadOnly(Get)
+FUNCTION Get (
+   bug_id_ IN NUMBER ) RETURN Public_Rec;
+
+--@PoReadOnly(Get_Objkey)
+FUNCTION Get_Objkey (
+   bug_id_ IN NUMBER ) RETURN VARCHAR2;
+
+--@PoReadOnly(Lock__)
+PROCEDURE Lock__ (
+   info_       OUT VARCHAR2,
+   objid_      IN  VARCHAR2,
+   objversion_ IN  VARCHAR2 );
+
+PROCEDURE New__ (
+   info_       OUT    VARCHAR2,
+   objid_      OUT    VARCHAR2,
+   objversion_ OUT    VARCHAR2,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   action_     IN     VARCHAR2 );
+
+PROCEDURE Modify__ (
+   info_       OUT    VARCHAR2,
+   objid_      IN     VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   action_     IN     VARCHAR2 );
+
+PROCEDURE Remove__ (
+   info_       OUT VARCHAR2,
+   objid_      IN  VARCHAR2,
+   objversion_ IN  VARCHAR2,
+   action_     IN  VARCHAR2 );
+
+-----------------------------------------------------------------------------
+-------------------- FOUNDATION1 METHODS ------------------------------------
+-----------------------------------------------------------------------------
+-- Init
+--   Framework method that initializes this package.
+-----------------------------------------------------------------------------
+
+--@PoReadOnly(Init)
+PROCEDURE Init;
+
+END C_Defect_API;
+-- [END IFS COMPLETE BLOCK]
+/
+SHOW ERROR
+
+

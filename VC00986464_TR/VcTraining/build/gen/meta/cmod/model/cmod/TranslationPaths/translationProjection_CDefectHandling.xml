@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Projections version="1.0" module="CMOD" type="SVC" layer="Core">
+   <Projection name="CDefectHandling">
+      <Enumeration name="CDefectHandling.Status">
+      </Enumeration>
+   </Projection>
+</Projections> 

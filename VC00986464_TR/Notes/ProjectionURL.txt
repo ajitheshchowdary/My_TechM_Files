@@ -1,0 +1,4 @@
+https://gmuvmd42501-01.techmahindra.com:51010/main/ifsapplications/projection/v1/CountryDetailsObj.svc/
+
+https://gmuvmd42501-01.techmahindra.com:51010/main/ifsapplications/web/page/VcManageEntityOverview/TrnCountryOverviewPage;
+path=0.eyJmIjoiL1BhZ2UiLCJnIjoiVmNNYW5hZ2VFbnRpdHlPdmVydmlldyIsImkiOiJUcm5Db3VudHJ5T3ZlcnZpZXdQYWdlIiwiYSI6InZpcnR1YWwtMSIsImIiOiIwIiwiZSI6IkNvdW50cmllcyIsImQiOnRydWUsImMiOmZhbHNlfQ%3D%3D

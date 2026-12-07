@@ -1,0 +1,60 @@
+{
+    "projection": {
+        "Name": "VcnentNavigationRoot",
+        "Metadata": {
+            "Version": "[#[generate:version]#]",
+            "Description": "TRENT Root Navigation Projection",
+            "Category": [
+                "Users"
+            ]
+        },
+        "Container": {
+            "EntitySets": [
+            ],
+            "Singletons": [
+            ],
+            "Actions": [
+            ],
+            "Functions": [
+            ]
+        },
+        "Enumerations": [
+        ],
+        "Structures": [
+            {
+                "Name": "StreamInfoRec",
+                "PLSQLRecordName": "VCNENT_NAVIGATION_ROOT_SVC.STREAM_INFO_REC",
+                "Attributes": [
+                    {
+                        "Name": "FileName",
+                        "DataType": "Text"
+                    },
+                    {
+                        "Name": "MimeType",
+                        "DataType": "Text"
+                    }
+                ]
+            },
+            {
+                "Name": "EntityDec",
+                "PLSQLRecordName": "VCNENT_NAVIGATION_ROOT_SVC.ENTITY_DEC",
+                "Attributes": [
+                    {
+                        "Name": "ETag",
+                        "DataType": "Text"
+                    },
+                    {
+                        "Name": "Info",
+                        "DataType": "Text"
+                    },
+                    {
+                        "Name": "Attr",
+                        "DataType": "Text"
+                    }
+                ]
+            }
+        ],
+        "Entities": [
+        ]
+    }
+}

@@ -1,0 +1,57 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CState
+--  Component:    PRAC
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio 24.1.0093
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+layer Base;
+
+-------------------- COMMON COLUMN DEFINITIONS ------------------------------
+
+COLUMN Country_Id IS
+   Flags      = 'PMI-L'
+   Datatype   = 'STRING(30)'
+   Prompt     = 'Country Id'
+   Ref        = 'CCountry';
+COLUMN State_Id IS
+   Flags      = 'KMI--'
+   Datatype   = 'STRING(30)'
+   Prompt     = 'State Id';
+COLUMN State_Name IS
+   Flags      = 'AMIU-'
+   Datatype   = 'STRING(30)'
+   Prompt     = 'State Name';
+COLUMN Language IS
+   Flags      = 'AMIU-'
+   Datatype   = 'STRING(30)'
+   Prompt     = 'Language';
+COLUMN Area_No IS
+   Flags      = 'AMIU-'
+   Datatype   = 'STRING(30)'
+   Prompt     = 'Area No';
+
+-------------------- PUBLIC VIEW DEFINITIONS --------------------------------
+
+
+-------------------- PRIVATE VIEW DEFINITIONS -------------------------------
+
+VIEW C_State IS
+   Prompt     = 'C State'
+   Table      = 'C_STATE_TAB'
+SELECT
+       country_id                     country_id,
+       state_id                       state_id,
+       state_name                     state_name,
+       language                       language,
+       area_no                        area_no,
+       rowkey                         objkey,
+       to_char(rowversion,'YYYYMMDDHH24MISS') objversion,
+       rowid                          objid
+FROM   c_state_tab;

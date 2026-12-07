@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TranslatableContexts version="1.1" client="WEB" component="TRENT">
+   <Contexts>
+      <ModelContext name="VcManageEntityOverview">
+         <Context name="VcManageEntityOverview.menu.VcentCntryOvwNavEntry">
+            <Resource name="VcManageEntityOverview.menu.VcentCntryOvwNavEntry.$this">
+               <Control name="$this" type="Menu Item" />
+               <Text>Countries</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.menu.VcCountryDetNavEntry">
+            <Resource name="VcManageEntityOverview.menu.VcCountryDetNavEntry.$this">
+               <Control name="$this" type="Menu Item" />
+               <Text>Country Details</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.selector.TrnCountryDetSelector">
+            <Resource name="VcManageEntityOverview.selector.TrnCountryDetSelector.$this">
+               <Control name="$this" type="Menu Item" />
+               <Text>Country Id-${CountryId},$Country-${Country}</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.selector.TrnCountryDetSelector.selectorcontent.static.CountryId">
+               <Control name="CountryId" type="Data Field" />
+               <Text>Country Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.selector.TrnCountryDetSelector.selectorcontent.static.Country">
+               <Control name="Country" type="Data Field" />
+               <Text>Country</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.list.TrnCountryLovList">
+            <Resource name="VcManageEntityOverview.list.TrnCountryLovList.listcontent.static.CountryId">
+               <Control name="CountryId" type="Data Field" />
+               <Text>Country Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.list.TrnCountryLovList.listcontent.static.Country">
+               <Control name="Country" type="Data Field" />
+               <Text>Country</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.list.TrnAreaLovList">
+            <Resource name="VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.CountryId">
+               <Control name="CountryId" type="Data Field" />
+               <Text>Country Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.AreaId">
+               <Control name="AreaId" type="Data Field" />
+               <Text>Area Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.Area">
+               <Control name="Area" type="Data Field" />
+               <Text>Area</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.list.TrnCountryList">
+            <Resource name="VcManageEntityOverview.list.TrnCountryList.$this">
+               <Control name="$this" type="Table Window" />
+               <Text>Trn Country List</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.list.TrnCountryList.listcontent.field.CountryId">
+               <Control name="CountryId" type="Data Field" />
+               <Text>Country Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.list.TrnCountryList.listcontent.field.Country">
+               <Control name="Country" type="Data Field" />
+               <Text>Country</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.list.TrnAreaList">
+            <Resource name="VcManageEntityOverview.list.TrnAreaList.$this">
+               <Control name="$this" type="Table Window" />
+               <Text>Areas</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.list.TrnAreaList.listcontent.field.AreaId">
+               <Control name="AreaId" type="Data Field" />
+               <Text>Area Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.list.TrnAreaList.listcontent.field.Area">
+               <Control name="Area" type="Data Field" />
+               <Text>Area</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.page.TrnCountryOverviewPage">
+            <Resource name="VcManageEntityOverview.page.TrnCountryOverviewPage.$this">
+               <Control name="$this" type="Form Window" />
+               <Text>Countries</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.page.TrnCountryDetailPage">
+            <Resource name="VcManageEntityOverview.page.TrnCountryDetailPage.$this">
+               <Control name="$this" type="Form Window" />
+               <Text>Country Details</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.group.TrnCountryGroup">
+            <Resource name="VcManageEntityOverview.group.TrnCountryGroup.$this">
+               <Control name="$this" type="Group Box" />
+               <Text>Country</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.group.TrnCountryGroup.groupcontent.field.CountryId">
+               <Control name="CountryId" type="Data Field" />
+               <Text>Country Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.group.TrnCountryGroup.groupcontent.field.Country">
+               <Control name="Country" type="Data Field" />
+               <Text>Country</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.group.PopulationGroup">
+            <Resource name="VcManageEntityOverview.group.PopulationGroup.$this">
+               <Control name="$this" type="Group Box" />
+               <Text>Population Group</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.group.PopulationGroup.groupcontent.field.Population">
+               <Control name="Population" type="Data Field" />
+               <Text>Population</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.dialog.PopulationDialog">
+            <Resource name="VcManageEntityOverview.dialog.PopulationDialog.$this">
+               <Control name="$this" type="Dialog Box" />
+               <Text>Enter Population</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.command.NavToCountry">
+            <Resource name="VcManageEntityOverview.command.NavToCountry.$this">
+               <Control name="$this" type="Command" />
+               <Text>Navigate details...</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.command.ShowContinent">
+            <Resource name="VcManageEntityOverview.command.ShowContinent.$this">
+               <Control name="$this" type="Command" />
+               <Text>Show Continent..</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.command.Ok">
+            <Resource name="VcManageEntityOverview.command.Ok.$this">
+               <Control name="$this" type="Command" />
+               <Text>OK</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.command.Cancel">
+            <Resource name="VcManageEntityOverview.command.Cancel.$this">
+               <Control name="$this" type="Command" />
+               <Text>Cancel</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageEntityOverview.command.EnterPopulation">
+            <Resource name="VcManageEntityOverview.command.EnterPopulation.$this">
+               <Control name="$this" type="Command" />
+               <Text>Enter Population</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.command.EnterPopulation.execute.executeaction.executedialogaction.PopulationDialog.whenokaction.executeaction.executesuccessaction.message">
+               <Control name="executesuccessaction" type="Message" />
+               <Text>Population Entered</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageEntityOverview.command.EnterPopulation.execute.executeaction.executedialogaction.PopulationDialog.whencancelaction.executeaction.executealertaction.message">
+               <Control name="executealertaction" type="Message" />
+               <Text>Not Entered</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+      </ModelContext>
+   </Contexts>
+</TranslatableContexts>

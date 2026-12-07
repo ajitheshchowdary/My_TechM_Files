@@ -1,0 +1,153 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CDefect
+--  Component:    CMOD
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio 24.1.0093
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+layer Base;
+
+-------------------- COMMON COLUMN DEFINITIONS ------------------------------
+
+COLUMN Bug_Id IS
+   Flags      = 'KMI--'
+   Datatype   = 'NUMBER'
+   Prompt     = 'Bug Id';
+COLUMN Jira_Id IS
+   Flags      = 'AMI-L'
+   Datatype   = 'STRING(30)'
+   Prompt     = 'Jira Id';
+COLUMN Status IS
+   Flags      = 'AMIUL'
+   Datatype   = 'STRING(200)'
+   Enumeration= 'Status'
+   Prompt     = 'Status';
+COLUMN Status_Db IS
+   Flags      = 'A----'
+   Datatype   = 'STRING(20)'
+   Prompt     = 'Status';
+COLUMN Description IS
+   Flags      = 'A-IU-'
+   Datatype   = 'STRING(500)'
+   Prompt     = 'Description';
+COLUMN Tested_By IS
+   Flags      = 'AMI-L'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Tested By';
+COLUMN Detected_By IS
+   Flags      = 'AMIUL'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Detected By';
+COLUMN Assigned_To IS
+   Flags      = 'AMIUL'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Assigned To';
+COLUMN Root_Cause IS
+   Flags      = 'AMIUL'
+   Datatype   = 'STRING(200)'
+   Enumeration= 'RootCause'
+   Prompt     = 'Root Cause';
+COLUMN Root_Cause_Db IS
+   Flags      = 'A----'
+   Datatype   = 'STRING(20)'
+   Prompt     = 'Root Cause';
+COLUMN Detected_On IS
+   Flags      = 'AMIU-'
+   Datatype   = 'DATE/DATE'
+   Prompt     = 'Detected On';
+COLUMN Detected_In_Env IS
+   Flags      = 'A-IUL'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Detected In Env';
+COLUMN Category IS
+   Flags      = 'A-IUL'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Category';
+COLUMN Git_Pr_No IS
+   Flags      = 'A-IU-'
+   Datatype   = 'NUMBER'
+   Prompt     = 'Git Pr No';
+COLUMN Priority IS
+   Flags      = 'AMIUL'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Priority';
+COLUMN Closed_In_Release IS
+   Flags      = 'A-IU-'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Closed In Release';
+COLUMN Closed_On IS
+   Flags      = 'A-IU-'
+   Datatype   = 'DATE/DATE'
+   Prompt     = 'Closed On';
+COLUMN Remarks IS
+   Flags      = 'A-IU-'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Remarks';
+COLUMN Sub_Project_Id IS
+   Flags      = 'A-IU-'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Sub Project Id';
+COLUMN Fs_Id IS
+   Flags      = 'A-I--'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Fs Id';
+COLUMN Dev_Status IS
+   Flags      = 'A-IU-'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Dev Status';
+COLUMN Created_By IS
+   Flags      = 'A-I--'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Created By';
+COLUMN Closed_By IS
+   Flags      = 'A-I--'
+   Datatype   = 'STRING(100)'
+   Prompt     = 'Closed By';
+COLUMN Last_Updated_On IS
+   Flags      = 'A-I--'
+   Datatype   = 'DATE/DATETIME'
+   Prompt     = 'Last Updated On';
+
+-------------------- PUBLIC VIEW DEFINITIONS --------------------------------
+
+
+-------------------- PRIVATE VIEW DEFINITIONS -------------------------------
+
+VIEW C_Defect IS
+   Prompt     = 'C Defect'
+   Table      = 'C_DEFECT_TAB'
+SELECT
+       bug_id                         bug_id,
+       jira_id                        jira_id,
+       Status_API.Decode(status) status,
+       status                         status_db,
+       description                    description,
+       tested_by                      tested_by,
+       detected_by                    detected_by,
+       assigned_to                    assigned_to,
+       Root_Cause_API.Decode(root_cause) root_cause,
+       root_cause                     root_cause_db,
+       detected_on                    detected_on,
+       detected_in_env                detected_in_env,
+       category                       category,
+       git_pr_no                      git_pr_no,
+       priority                       priority,
+       closed_in_release              closed_in_release,
+       closed_on                      closed_on,
+       remarks                        remarks,
+       sub_project_id                 sub_project_id,
+       fs_id                          fs_id,
+       dev_status                     dev_status,
+       created_by                     created_by,
+       closed_by                      closed_by,
+       last_updated_on                last_updated_on,
+       rowkey                         objkey,
+       to_char(rowversion,'YYYYMMDDHH24MISS') objversion,
+       rowid                          objid
+FROM   c_defect_tab;

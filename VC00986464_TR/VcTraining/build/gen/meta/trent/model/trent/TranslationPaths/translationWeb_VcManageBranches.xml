@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TranslatableContexts version="1.1" client="WEB" component="TRENT">
+   <Contexts>
+      <ModelContext name="VcManageBranches">
+         <Context name="VcManageBranches.menu.TrnBranchDetailNavEntry">
+            <Resource name="VcManageBranches.menu.TrnBranchDetailNavEntry.$this">
+               <Control name="$this" type="Menu Item" />
+               <Text>Country Details</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageBranches.selector.TrnBranchSelector">
+            <Resource name="VcManageBranches.selector.TrnBranchSelector.selectorcontent.static.CompanyId">
+               <Control name="CompanyId" type="Data Field" />
+               <Text>Company Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.selector.TrnBranchSelector.selectorcontent.static.BranchId">
+               <Control name="BranchId" type="Data Field" />
+               <Text>Branch Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageBranches.selector.ReferenceTrnCompanySelector">
+            <Resource name="VcManageBranches.selector.ReferenceTrnCompanySelector.selectorcontent.static.CompanyId">
+               <Control name="CompanyId" type="Data Field" />
+               <Text>Company Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.selector.ReferenceTrnCompanySelector.selectorcontent.static.Name">
+               <Control name="Name" type="Data Field" />
+               <Text>Name</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.selector.ReferenceTrnCompanySelector.selectorcontent.static.Comments">
+               <Control name="Comments" type="Data Field" />
+               <Text>Comments</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.selector.ReferenceTrnCompanySelector.selectorcontent.static.CreationDate">
+               <Control name="CreationDate" type="Data Field" />
+               <Text>Creation Date</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageBranches.selector.ReferenceTrnCountrySelector">
+            <Resource name="VcManageBranches.selector.ReferenceTrnCountrySelector.selectorcontent.static.CountryId">
+               <Control name="CountryId" type="Data Field" />
+               <Text>Country Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.selector.ReferenceTrnCountrySelector.selectorcontent.static.Country">
+               <Control name="Country" type="Data Field" />
+               <Text>Country</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageBranches.selector.ReferenceTrnAreaSelector">
+            <Resource name="VcManageBranches.selector.ReferenceTrnAreaSelector.selectorcontent.static.AreaId">
+               <Control name="AreaId" type="Data Field" />
+               <Text>Area Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.selector.ReferenceTrnAreaSelector.selectorcontent.static.Area">
+               <Control name="Area" type="Data Field" />
+               <Text>Area</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageBranches.list.TrnCountryLovList">
+            <Resource name="VcManageBranches.list.TrnCountryLovList.listcontent.static.CountryId">
+               <Control name="CountryId" type="Data Field" />
+               <Text>Country Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.list.TrnCountryLovList.listcontent.static.Country">
+               <Control name="Country" type="Data Field" />
+               <Text>Country</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageBranches.list.TrnAreaLovList">
+            <Resource name="VcManageBranches.list.TrnAreaLovList.listcontent.static.CountryId">
+               <Control name="CountryId" type="Data Field" />
+               <Text>Country Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.list.TrnAreaLovList.listcontent.static.AreaId">
+               <Control name="AreaId" type="Data Field" />
+               <Text>Area Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.list.TrnAreaLovList.listcontent.static.Area">
+               <Control name="Area" type="Data Field" />
+               <Text>Area</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageBranches.list.TrnBranchLovList">
+            <Resource name="VcManageBranches.list.TrnBranchLovList.listcontent.static.CompanyId">
+               <Control name="CompanyId" type="Data Field" />
+               <Text>Company Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.list.TrnBranchLovList.listcontent.static.BranchId">
+               <Control name="BranchId" type="Data Field" />
+               <Text>Branch Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.list.TrnBranchLovList.listcontent.static.Name">
+               <Control name="Name" type="Data Field" />
+               <Text>Name</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageBranches.list.TrnCompanyLovList">
+            <Resource name="VcManageBranches.list.TrnCompanyLovList.listcontent.static.CompanyId">
+               <Control name="CompanyId" type="Data Field" />
+               <Text>Company Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.list.TrnCompanyLovList.listcontent.static.Name">
+               <Control name="Name" type="Data Field" />
+               <Text>Name</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.list.TrnCompanyLovList.listcontent.static.Comments">
+               <Control name="Comments" type="Data Field" />
+               <Text>Comments</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="VcManageBranches.list.TrnCompanyLovList.listcontent.static.CreationDate">
+               <Control name="CreationDate" type="Data Field" />
+               <Text>Creation Date</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="VcManageBranches.page.TrnBranchDetailsPage">
+            <Resource name="VcManageBranches.page.TrnBranchDetailsPage.$this">
+               <Control name="$this" type="Form Window" />
+               <Text>Branch Details</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+      </ModelContext>
+   </Contexts>
+</TranslatableContexts>

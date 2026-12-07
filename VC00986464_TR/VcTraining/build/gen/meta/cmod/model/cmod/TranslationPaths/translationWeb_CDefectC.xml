@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TranslatableContexts version="1.1" client="WEB" component="CMOD">
+   <Contexts>
+      <ModelContext name="CDefectC">
+         <Context name="CDefectC.menu.CDefectNavRoot">
+            <Resource name="CDefectC.menu.CDefectNavRoot.$this">
+               <Control name="$this" type="Menu Item" />
+               <Text>Defect Portal</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CDefectC.list.CDefectLovList">
+            <Resource name="CDefectC.list.CDefectLovList.listcontent.static.JiraId">
+               <Control name="JiraId" type="Data Field" />
+               <Text>Jira Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectLovList.listcontent.static.Status">
+               <Control name="Status" type="Data Field" />
+               <Text>Status</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectLovList.listcontent.static.TestedBy">
+               <Control name="TestedBy" type="Data Field" />
+               <Text>Tested By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectLovList.listcontent.static.DetectedBy">
+               <Control name="DetectedBy" type="Data Field" />
+               <Text>Detected By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectLovList.listcontent.static.AssignedTo">
+               <Control name="AssignedTo" type="Data Field" />
+               <Text>Assigned To</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectLovList.listcontent.static.RootCause">
+               <Control name="RootCause" type="Data Field" />
+               <Text>Root Cause</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectLovList.listcontent.static.DetectedInEnv">
+               <Control name="DetectedInEnv" type="Data Field" />
+               <Text>Detected In Env</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectLovList.listcontent.static.Category">
+               <Control name="Category" type="Data Field" />
+               <Text>Category</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectLovList.listcontent.static.Priority">
+               <Control name="Priority" type="Data Field" />
+               <Text>Priority</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CDefectC.list.CDefectList">
+            <Resource name="CDefectC.list.CDefectList.$this">
+               <Control name="$this" type="Table Window" />
+               <Text>C Defect List</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.BugId">
+               <Control name="BugId" type="Data Field" />
+               <Text>Bug ID</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.JiraId">
+               <Control name="JiraId" type="Data Field" />
+               <Text>JIRA ID</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.badge.Status">
+               <Control name="Status" type="Data Field" />
+               <Text>Status</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.Description">
+               <Control name="Description" type="Data Field" />
+               <Text>Description</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.TestedBy">
+               <Control name="TestedBy" type="Data Field" />
+               <Text>Tested By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.DetectedBy">
+               <Control name="DetectedBy" type="Data Field" />
+               <Text>Detected By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.AssignedTo">
+               <Control name="AssignedTo" type="Data Field" />
+               <Text>Assigned To</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.RootCause">
+               <Control name="RootCause" type="Data Field" />
+               <Text>Root Cause</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.DetectedOn">
+               <Control name="DetectedOn" type="Data Field" />
+               <Text>Detected On</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.DetectedInEnv">
+               <Control name="DetectedInEnv" type="Data Field" />
+               <Text>Detected In Env</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.Category">
+               <Control name="Category" type="Data Field" />
+               <Text>Category</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.DevStatus">
+               <Control name="DevStatus" type="Data Field" />
+               <Text>Dev Status</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.CreatedBy">
+               <Control name="CreatedBy" type="Data Field" />
+               <Text>Created By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.ClosedBy">
+               <Control name="ClosedBy" type="Data Field" />
+               <Text>Closed By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.list.CDefectList.listcontent.field.LastUpdatedOn">
+               <Control name="LastUpdatedOn" type="Data Field" />
+               <Text>Last Updated On</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CDefectC.page.BugDetails">
+            <Resource name="CDefectC.page.BugDetails.$this">
+               <Control name="$this" type="Form Window" />
+               <Text>Bug Details</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CDefectC.group.CDefectGroup">
+            <Resource name="CDefectC.group.CDefectGroup.$this">
+               <Control name="$this" type="Group Box" />
+               <Text>C Defect Group</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.group.CDefectGroup.groupcontent.field.GitPrNo">
+               <Control name="GitPrNo" type="Data Field" />
+               <Text>GIT PR No</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.group.CDefectGroup.groupcontent.field.Priority">
+               <Control name="Priority" type="Data Field" />
+               <Text>Priority</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.group.CDefectGroup.groupcontent.field.ClosedInRelease">
+               <Control name="ClosedInRelease" type="Data Field" />
+               <Text>Closed In Released Version</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.group.CDefectGroup.groupcontent.field.ClosedOn">
+               <Control name="ClosedOn" type="Data Field" />
+               <Text>Closed On</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.group.CDefectGroup.groupcontent.field.Remarks">
+               <Control name="Remarks" type="Data Field" />
+               <Text>Remarks</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.group.CDefectGroup.groupcontent.field.SubProjectId">
+               <Control name="SubProjectId" type="Data Field" />
+               <Text>Stream</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectC.group.CDefectGroup.groupcontent.field.FsId">
+               <Control name="FsId" type="Data Field" />
+               <Text>FS ID</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+      </ModelContext>
+   </Contexts>
+</TranslatableContexts>

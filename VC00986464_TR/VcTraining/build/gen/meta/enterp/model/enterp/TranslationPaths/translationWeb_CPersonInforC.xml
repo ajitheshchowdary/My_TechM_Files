@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TranslatableContexts version="1.1" client="WEB" component="ENTERP">
+   <Contexts>
+      <ModelContext name="CPersonInforC">
+         <Context name="CPersonInforC.menu.CPersonInforNavRoot">
+            <Resource name="CPersonInforC.menu.CPersonInforNavRoot.$this">
+               <Control name="$this" type="Menu Item" />
+               <Text>Person Information New</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CPersonInforC.menu.CPersonInfoInnNav">
+            <Resource name="CPersonInforC.menu.CPersonInfoInnNav.$this">
+               <Control name="$this" type="Menu Item" />
+               <Text>New Person</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CPersonInforC.selector.ReferenceCDefectSelector">
+            <Resource name="CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.BugId">
+               <Control name="BugId" type="Data Field" />
+               <Text>Bug Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.JiraId">
+               <Control name="JiraId" type="Data Field" />
+               <Text>Jira Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.Status">
+               <Control name="Status" type="Data Field" />
+               <Text>Status</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.TestedBy">
+               <Control name="TestedBy" type="Data Field" />
+               <Text>Tested By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.DetectedBy">
+               <Control name="DetectedBy" type="Data Field" />
+               <Text>Detected By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CPersonInforC.selector.CPersonInforSel">
+            <Resource name="CPersonInforC.selector.CPersonInforSel.$this">
+               <Control name="$this" type="Menu Item" />
+               <Text>Personal Information </Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.selector.CPersonInforSel.selectorcontent.field.Name">
+               <Control name="Name" type="Data Field" />
+               <Text>Name</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.selector.CPersonInforSel.selectorcontent.field.PersonId">
+               <Control name="PersonId" type="Data Field" />
+               <Text>Person Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.selector.CPersonInforSel.selectorcontent.field.Country">
+               <Control name="Country" type="Data Field" />
+               <Text>Country</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CPersonInforC.list.CPersonInforLovList">
+            <Resource name="CPersonInforC.list.CPersonInforLovList.listcontent.static.Name">
+               <Control name="Name" type="Data Field" />
+               <Text>Name</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CPersonInforC.list.CDefectLovList">
+            <Resource name="CPersonInforC.list.CDefectLovList.listcontent.static.JiraId">
+               <Control name="JiraId" type="Data Field" />
+               <Text>Jira Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CDefectLovList.listcontent.static.Status">
+               <Control name="Status" type="Data Field" />
+               <Text>Status</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CDefectLovList.listcontent.static.TestedBy">
+               <Control name="TestedBy" type="Data Field" />
+               <Text>Tested By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CDefectLovList.listcontent.static.DetectedBy">
+               <Control name="DetectedBy" type="Data Field" />
+               <Text>Detected By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CDefectLovList.listcontent.static.AssignedTo">
+               <Control name="AssignedTo" type="Data Field" />
+               <Text>Assigned To</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CDefectLovList.listcontent.static.RootCause">
+               <Control name="RootCause" type="Data Field" />
+               <Text>Root Cause</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CDefectLovList.listcontent.static.DetectedInEnv">
+               <Control name="DetectedInEnv" type="Data Field" />
+               <Text>Detected In Env</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CDefectLovList.listcontent.static.Category">
+               <Control name="Category" type="Data Field" />
+               <Text>Category</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CDefectLovList.listcontent.static.Priority">
+               <Control name="Priority" type="Data Field" />
+               <Text>Priority</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CPersonInforC.list.CPersonInforList">
+            <Resource name="CPersonInforC.list.CPersonInforList.$this">
+               <Control name="$this" type="Table Window" />
+               <Text>C Person Infor List</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CPersonInforList.listcontent.field.Name">
+               <Control name="Name" type="Data Field" />
+               <Text>Name</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CPersonInforList.listcontent.field.PersonId">
+               <Control name="PersonId" type="Data Field" />
+               <Text>Person Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CPersonInforList.listcontent.field.AlterName">
+               <Control name="AlterName" type="Data Field" />
+               <Text>Alter Name</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.list.CPersonInforList.listcontent.field.DefaultLanguage">
+               <Control name="DefaultLanguage" type="Data Field" />
+               <Text>Default Language</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CPersonInforC.page.CPersonInforPage">
+            <Resource name="CPersonInforC.page.CPersonInforPage.$this">
+               <Control name="$this" type="Form Window" />
+               <Text>New Person Information</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CPersonInforC.group.CPersonInforGroup">
+            <Resource name="CPersonInforC.group.CPersonInforGroup.$this">
+               <Control name="$this" type="Group Box" />
+               <Text>C Person Infor Group</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.group.CPersonInforGroup.groupcontent.field.Country">
+               <Control name="Country" type="Data Field" />
+               <Text>Country</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.group.CPersonInforGroup.groupcontent.field.CreationDate">
+               <Control name="CreationDate" type="Data Field" />
+               <Text>Creation Date</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CPersonInforC.group.CPersonInforGroup.groupcontent.field.UserId">
+               <Control name="UserId" type="Data Field" />
+               <Text>User Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+      </ModelContext>
+   </Contexts>
+</TranslatableContexts>

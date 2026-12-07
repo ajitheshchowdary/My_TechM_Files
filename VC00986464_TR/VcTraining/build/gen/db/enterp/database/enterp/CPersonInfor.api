@@ -1,0 +1,235 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CPersonInfor
+--  Type:         Entity
+--  Component:    ENTERP
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+PROMPT Creating C_Person_Infor_API specification
+
+-- [IFS COMPLETE BLOCK PACKAGE C_Person_Infor_API]
+CREATE OR REPLACE PACKAGE C_Person_Infor_API IS
+
+module_                   CONSTANT VARCHAR2(6)      := 'ENTERP';
+lu_name_                  CONSTANT VARCHAR2(30)     := 'CPersonInfor';
+lu_type_                  CONSTANT VARCHAR2(30)     := 'Entity';
+
+-----------------------------------------------------------------------------
+-------------------- PUBLIC DECLARATIONS ------------------------------------
+-----------------------------------------------------------------------------
+
+TYPE Public_Rec IS RECORD
+  (name                           C_PERSON_INFOR_TAB.name%TYPE,
+   "rowid"                        rowid,
+   rowversion                     C_PERSON_INFOR_TAB.rowversion%TYPE,
+   rowkey                         C_PERSON_INFOR_TAB.rowkey%TYPE,
+   person_id                      C_PERSON_INFOR_TAB.person_id%TYPE,
+   alter_name                     C_PERSON_INFOR_TAB.alter_name%TYPE,
+   default_language               C_PERSON_INFOR_TAB.default_language%TYPE,
+   country                        C_PERSON_INFOR_TAB.country%TYPE,
+   creation_date                  C_PERSON_INFOR_TAB.creation_date%TYPE,
+   user_id                        C_PERSON_INFOR_TAB.user_id%TYPE);
+
+
+-----------------------------------------------------------------------------
+-------------------- BASE METHODS -------------------------------------------
+-----------------------------------------------------------------------------
+-- Get_Key_By_Rowkey
+--   Returns a table record with only keys (other attributes are NULL) based on a rowkey.
+--
+-- Exist
+--   Checks if given pointer (e.g. primary key) to an instance of this
+--   logical unit exists. If not an exception will be raised.
+--
+-- Exists
+--   Same check as Exist, but returns a BOOLEAN value instead of exception.
+--
+-- Rowkey_Exist
+--   Checks whether the rowkey exists
+--   If not an exception will be raised.
+--
+-- Get_Person_Id
+--   Fetches the PersonId attribute for a record.
+--
+-- Get_Alter_Name
+--   Fetches the AlterName attribute for a record.
+--
+-- Get_Default_Language
+--   Fetches the DefaultLanguage attribute for a record.
+--
+-- Get_Default_Language_Db
+--   Fetches the DB value of DefaultLanguage attribute for a record.
+--
+-- Get_Country
+--   Fetches the Country attribute for a record.
+--
+-- Get_Country_Db
+--   Fetches the DB value of Country attribute for a record.
+--
+-- Get_Creation_Date
+--   Fetches the CreationDate attribute for a record.
+--
+-- Get_User_Id
+--   Fetches the UserId attribute for a record.
+--
+-- Get_User_Id_Db
+--   Fetches the DB value of UserId attribute for a record.
+--
+-- Get_By_Rowkey
+--   Fetches a record containing the public attributes by rowkey inparameter.
+--
+-- Get
+--   Fetches a record containing the public attributes.
+--
+-- Get_Objkey
+--   Fetches the objkey attribute for a record.
+--
+-- Lock__
+--   Client-support to lock a specific instance of the logical unit.
+--
+-- New__
+--   Client-support interface to create LU instances.
+--   action_ = 'PREPARE'
+--   Default values and handle of information to client.
+--   The default values are set in procedure Prepare_Insert___.
+--   action_ = 'CHECK'
+--   Check all attributes before creating new object and handle of
+--   information to client. The attribute list is unpacked, checked
+--   and prepared (defaults) in procedures Unpack___ and Check_Insert___.
+--   action_ = 'DO'
+--   Creation of new instances of the logical unit and handle of
+--   information to client. The attribute list is unpacked, checked
+--   and prepared (defaults) in procedures Unpack___ and Check_Insert___
+--   before calling procedure Insert___.
+--
+-- Modify__
+--   Client-support interface to modify attributes for LU instances.
+--   action_ = 'CHECK'
+--   Check all attributes before modifying an existing object and
+--   handle of information to client. The attribute list is unpacked,
+--   checked and prepared(defaults) in procedures Unpack___ and Check_Update___.
+--   action_ = 'DO'
+--   Modification of an existing instance of the logical unit. The
+--   procedure unpacks the attributes, checks all values before
+--   procedure Update___ is called.
+--
+-- Remove__
+--   Client-support interface to remove LU instances.
+--   action_ = 'CHECK'
+--   Check whether a specific LU-instance may be removed or not.
+--   The procedure fetches the complete record by calling procedure
+--   Get_Object_By_Id___. Then the check is made by calling procedure
+-----------------------------------------------------------------------------
+
+--@PoReadOnly(Get_Key_By_Rowkey)
+FUNCTION Get_Key_By_Rowkey (
+   rowkey_ IN VARCHAR2 ) RETURN c_person_infor_tab%ROWTYPE;
+
+--@PoReadOnly(Exist)
+PROCEDURE Exist (
+   name_ IN VARCHAR2 );
+
+--@PoReadOnly(Exists)
+FUNCTION Exists (
+   name_ IN VARCHAR2 ) RETURN BOOLEAN;
+
+--@PoReadOnly(Rowkey_Exist)
+PROCEDURE Rowkey_Exist (
+   rowkey_ IN VARCHAR2 );
+
+--@PoReadOnly(Get_Person_Id)
+FUNCTION Get_Person_Id (
+   name_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Alter_Name)
+FUNCTION Get_Alter_Name (
+   name_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Default_Language)
+FUNCTION Get_Default_Language (
+   name_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Default_Language_Db)
+FUNCTION Get_Default_Language_Db (
+   name_ IN VARCHAR2 ) RETURN c_person_infor_tab.default_language%TYPE;
+
+--@PoReadOnly(Get_Country)
+FUNCTION Get_Country (
+   name_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_Country_Db)
+FUNCTION Get_Country_Db (
+   name_ IN VARCHAR2 ) RETURN c_person_infor_tab.country%TYPE;
+
+--@PoReadOnly(Get_Creation_Date)
+FUNCTION Get_Creation_Date (
+   name_ IN VARCHAR2 ) RETURN DATE;
+
+--@PoReadOnly(Get_User_Id)
+FUNCTION Get_User_Id (
+   name_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+--@PoReadOnly(Get_User_Id_Db)
+FUNCTION Get_User_Id_Db (
+   name_ IN VARCHAR2 ) RETURN c_person_infor_tab.user_id%TYPE;
+
+--@PoReadOnly(Get_By_Rowkey)
+FUNCTION Get_By_Rowkey (
+   rowkey_ IN VARCHAR2 ) RETURN Public_Rec;
+
+--@PoReadOnly(Get)
+FUNCTION Get (
+   name_ IN VARCHAR2 ) RETURN Public_Rec;
+
+--@PoReadOnly(Get_Objkey)
+FUNCTION Get_Objkey (
+   name_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+--@PoReadOnly(Lock__)
+PROCEDURE Lock__ (
+   info_       OUT VARCHAR2,
+   objid_      IN  VARCHAR2,
+   objversion_ IN  VARCHAR2 );
+
+PROCEDURE New__ (
+   info_       OUT    VARCHAR2,
+   objid_      OUT    VARCHAR2,
+   objversion_ OUT    VARCHAR2,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   action_     IN     VARCHAR2 );
+
+PROCEDURE Modify__ (
+   info_       OUT    VARCHAR2,
+   objid_      IN     VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   action_     IN     VARCHAR2 );
+
+PROCEDURE Remove__ (
+   info_       OUT VARCHAR2,
+   objid_      IN  VARCHAR2,
+   objversion_ IN  VARCHAR2,
+   action_     IN  VARCHAR2 );
+
+-----------------------------------------------------------------------------
+-------------------- FOUNDATION1 METHODS ------------------------------------
+-----------------------------------------------------------------------------
+-- Init
+--   Framework method that initializes this package.
+-----------------------------------------------------------------------------
+
+--@PoReadOnly(Init)
+PROCEDURE Init;
+
+END C_Person_Infor_API;
+-- [END IFS COMPLETE BLOCK]
+/
+SHOW ERROR
+
+

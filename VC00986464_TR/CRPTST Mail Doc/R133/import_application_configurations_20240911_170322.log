@@ -1,0 +1,62 @@
+
+[Wed Sep 11 17:03:22 IST 2024]  ### App Config initializing... ###
+[Wed Sep 11 17:03:22 IST 2024]  ### Found 1 packages ###
+
+[Wed Sep 11 17:03:22 IST 2024]  Reading: R-CSS-729-06092024.xml
+[Wed Sep 11 17:03:23 IST 2024]  Package includes 1 items
+
+[Wed Sep 11 17:03:23 IST 2024]  ### Importing... ###
+
+
+
+###################################################################
+#                                                                 #
+#  All Application Configurations are imported SUCCESSFULLY.      #
+#                                                                 #
+###################################################################
+
+
+
+[Wed Sep 11 17:03:30 IST 2024]  ### IMPORT DETAILS ### 
+
+Starting Validation of Items.
+
+-----------------------------------------------------------------------
+  Name                    : 
+  Type                    : QUICK_REPORT
+  Item State in DB        : New
+  File Name               : QuickReport-83438.xml
+  Validation Result       : VALIDATED
+  Current Package         : 
+  Published State         : Not Published
+  Last Modified           : 
+  Current Item Info       : 
+-----------------------------------------------------------------------
+Validation of Items ended.
+
+
+
+
+
+Starting Importing of Items.
+
+Starting bulk import of packages.
+Creating package "R-CSS-729-06092024"
+      Creating the package "R-CSS-729-06092024"
+      New package created. Name: R-CSS-729-06092024 Author: WA0C117653 Version:  Description: 
+         Importing configuration items
+               Importing Quick Report
+                  "HAL & Other Agencies Movement" imported
+                  "HAL & Other Agencies Movement" is added to package "R-CSS-729-06092024".
+         Finished importing the configuration items
+Importing of Items ended.
+
+
+
+
+
+Starting Publishing Items.
+
+Publishing of Items ended.
+
+

@@ -1,0 +1,115 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CDefectC
+--  Type:         ClientMeta
+--  Component:    CMOD
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+--Storing resulting json metadata in database splitted by indivudual visual objects
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   client_     VARCHAR2(250) := 'CDefectC';
+   projection_ VARCHAR2(250) := 'CDefectHandling';
+   header_     Model_Design_SYS.Fnd_Model_Design_Rec;
+   data_       Model_Design_SYS.Fnd_Model_Design_Data_Rec;
+   clob_       CLOB := to_clob(' ');
+   json_       VARCHAR2(32767);
+BEGIN
+   header_ := Model_Design_SYS.Prepare_Design_Data_Load('client', client_, Model_Design_SYS.CLIENT_METADATA,
+      'Defect Portal Client Page');
+   Model_Design_SYS.Add_Model_Design_Template(header_,
+      '{"name":"'||client_||'",'
+      ||'"component": "CMOD",'
+      ||'"version":"[#[generate:version]#]",'
+      ||'"id":"'||Model_Design_SYS.CLIENT_METADATA||'.client:'||client_||'",'
+      ||'"projection":[#[reference:projection:'||projection_||']#],'
+      ||'"layout":{'
+         ||'[#[jsonnamedcontentbydata:]#]'
+         ||''
+      ||'}}');
+   Model_Design_SYS.Add_Model_Design_Data_Ref(header_, 'projection', projection_, Model_Design_SYS.CLIENT_METADATA);
+   json_ := '{"name": "CDefectGroup","label": "[#[translatesys:Group Box:CDefectC.group.CDefectGroup.$this:$this:WEB:C Defect Group]#]","entity": "CDefect","content": [{"elementType": "field","field": {"name": "GitPrNo","attribute": "GitPrNo","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.group.CDefectGroup.groupcontent.field.GitPrNo:GitPrNo:WEB:GIT PR No]#]","translationKey": "CDefectC.group.CDefectGroup.groupcontent.field.GitPrNo","datatype": "Number","array": false,"editable": true,"required": false}},{"elementType": "field","field": {"name": "Priority","attribute": "Priority","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.group.CDefectGroup.groupcontent.field.Priority:Priority:WEB:Priority]#]","translationKey": "CDefectC.group.CDefectGroup.groupcontent.field.Priority","datatype": "Text","array": false,"maxlength": 100,"editable": true,"required": true}},{"elementType": "field","field": {"name": "ClosedInRelease","attribute": "ClosedInRelease","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.group.CDefectGroup.groupcontent.field.ClosedInRelease:ClosedInRelease:WEB:Closed In Released Version]#]","translationKey": "CDefectC.group.CDefectGroup.groupcontent.field.ClosedInRelease","datatype": "Text","array": false,"maxlength": 100,"editable": true,"required": false}},{"elementType": "field","field": {"name": "ClosedOn","attribute": "ClosedOn","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.group.CDefectGroup.groupcontent.field.ClosedOn:ClosedOn:WEB:Closed On]#]","translationKey": "CDefectC.group.CDefectGroup.groupcontent.field.ClosedOn","datatype": "Date","array": false,"editable": true,"required": false}},{"elementType": "field","field": {"name": "Remarks","attribute": "Remarks","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.group.CDefectGroup.groupcontent.field.Remarks:Remarks:WEB:Remarks]#]","translationKey": "CDefectC.group.CDefectGroup.groupcontent.field.Remarks","datatype": "Text","array": false,"maxlength": 100,"editable": true,"required": false}},{"elementType": "field","field": {"name": "SubProjectId","attribute": "SubProjectId","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.group.CDefectGroup.groupcontent.field.SubProjectId:SubProjectId:WEB:Stream]#]","translationKey": "CDefectC.group.CDefec';
+   json_ := json_ || 'tGroup.groupcontent.field.SubProjectId","datatype": "Text","array": false,"maxlength": 100,"editable": true,"required": false}},{"elementType": "field","field": {"name": "FsId","attribute": "FsId","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.group.CDefectGroup.groupcontent.field.FsId:FsId:WEB:FS ID]#]","translationKey": "CDefectC.group.CDefectGroup.groupcontent.field.FsId","datatype": "Text","array": false,"maxlength": 100,"editable": {"==": [{"var": "record.etag"},null]},"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'group', 'CDefectGroup', 0, NULL, json_);
+   json_ := '{"name": "CDefectLovList","label": "","entity": "CDefect","content": [{"elementType": "field","field": {"name": "JiraId","attribute": "JiraId","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectLovList.listcontent.static.JiraId:JiraId:WEB:Jira Id]#]","translationKey": "CDefectC.list.CDefectLovList.listcontent.static.JiraId","datatype": "Text","array": false,"maxlength": 30,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Status","attribute": "Status","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectLovList.listcontent.static.Status:Status:WEB:Status]#]","translationKey": "CDefectC.list.CDefectLovList.listcontent.static.Status","datatype": "Enumeration","enumeration": "Status","array": false,"editable": false,"required": false}},{"elementType": "field","field": {"name": "TestedBy","attribute": "TestedBy","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectLovList.listcontent.static.TestedBy:TestedBy:WEB:Tested By]#]","translationKey": "CDefectC.list.CDefectLovList.listcontent.static.TestedBy","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "DetectedBy","attribute": "DetectedBy","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectLovList.listcontent.static.DetectedBy:DetectedBy:WEB:Detected By]#]","translationKey": "CDefectC.list.CDefectLovList.listcontent.static.DetectedBy","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "AssignedTo","attribute": "AssignedTo","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectLovList.listcontent.static.AssignedTo:AssignedTo:WEB:Assigned To]#]","translationKey": "CDefectC.list.CDefectLovList.listcontent.static.AssignedTo","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "RootCause","attribute": "RootCause","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectLovList.listcontent.static.RootCause:RootCause:WEB:Root Cause]#]","translationKey": "CDefectC.list.CDefectLovList.listcontent.static.RootCause","datatype": "Enumeration","';
+   json_ := json_ || 'enumeration": "RootCause","array": false,"editable": false,"required": false}},{"elementType": "field","field": {"name": "DetectedInEnv","attribute": "DetectedInEnv","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectLovList.listcontent.static.DetectedInEnv:DetectedInEnv:WEB:Detected In Env]#]","translationKey": "CDefectC.list.CDefectLovList.listcontent.static.DetectedInEnv","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Category","attribute": "Category","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectLovList.listcontent.static.Category:Category:WEB:Category]#]","translationKey": "CDefectC.list.CDefectLovList.listcontent.static.Category","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Priority","attribute": "Priority","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectLovList.listcontent.static.Priority:Priority:WEB:Priority]#]","translationKey": "CDefectC.list.CDefectLovList.listcontent.static.Priority","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'list', 'CDefectLovList', 1, NULL, json_);
+   json_ := '{"name": "CDefectList","label": "[#[translatesys:Table Window:CDefectC.list.CDefectList.$this:$this:WEB:C Defect List]#]","entity": "CDefect","content": [{"elementType": "field","field": {"name": "BugId","attribute": "BugId","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.BugId:BugId:WEB:Bug ID]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.BugId","datatype": "Number","array": false,"editable": {"==": [{"var": "record.etag"},null]},"required": true}},{"elementType": "field","field": {"name": "JiraId","attribute": "JiraId","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.JiraId:JiraId:WEB:JIRA ID]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.JiraId","datatype": "Text","array": false,"maxlength": 30,"editable": {"==": [{"var": "record.etag"},null]},"required": true}},{"elementType": "field","field": {"name": "Status","attribute": "Status","control": "badge","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.badge.Status:Status:WEB:Status]#]","translationKey": "CDefectC.list.CDefectList.listcontent.badge.Status","datatype": "Enumeration","enumeration": "Status","array": false,"editable": true,"required": true}},{"elementType": "field","field": {"name": "Description","attribute": "Description","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.Description:Description:WEB:Description]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.Description","datatype": "Text","array": false,"maxlength": 500,"editable": true,"required": false}},{"elementType": "field","field": {"name": "TestedBy","attribute": "TestedBy","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.TestedBy:TestedBy:WEB:Tested By]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.TestedBy","datatype": "Text","array": false,"maxlength": 100,"editable": {"==": [{"var": "record.etag"},null]},"required": true}},{"elementType": "field","field": {"name": "DetectedBy","attribute": "DetectedBy","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.DetectedBy:DetectedBy:WEB:Detected By]#]","translationKey"';
+   json_ := json_ || ': "CDefectC.list.CDefectList.listcontent.field.DetectedBy","datatype": "Text","array": false,"maxlength": 100,"editable": true,"required": true}},{"elementType": "field","field": {"name": "AssignedTo","attribute": "AssignedTo","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.AssignedTo:AssignedTo:WEB:Assigned To]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.AssignedTo","datatype": "Text","array": false,"maxlength": 100,"editable": true,"required": true}},{"elementType": "field","field": {"name": "RootCause","attribute": "RootCause","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.RootCause:RootCause:WEB:Root Cause]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.RootCause","datatype": "Enumeration","enumeration": "RootCause","array": false,"editable": true,"required": true}},{"elementType": "field","field": {"name": "DetectedOn","attribute": "DetectedOn","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.DetectedOn:DetectedOn:WEB:Detected On]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.DetectedOn","datatype": "Date","array": false,"editable": true,"required": true}},{"elementType": "field","field": {"name": "DetectedInEnv","attribute": "DetectedInEnv","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.DetectedInEnv:DetectedInEnv:WEB:Detected In Env]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.DetectedInEnv","datatype": "Text","array": false,"maxlength": 100,"editable": true,"required": false}},{"elementType": "field","field": {"name": "Category","attribute": "Category","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.Category:Category:WEB:Category]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.Category","datatype": "Text","array": false,"maxlength": 100,"editable": true,"required": false}},{"elementType": "field","field": {"name": "DevStatus","attribute": "DevStatus","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.DevStatus:DevStatus:WEB:Dev Status]#]","translationKey": "CDefectC.list.CDefec';
+   json_ := json_ || 'tList.listcontent.field.DevStatus","datatype": "Text","array": false,"maxlength": 100,"editable": true,"required": false}},{"elementType": "field","field": {"name": "CreatedBy","attribute": "CreatedBy","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.CreatedBy:CreatedBy:WEB:Created By]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.CreatedBy","datatype": "Text","array": false,"maxlength": 100,"editable": {"==": [{"var": "record.etag"},null]},"required": false}},{"elementType": "field","field": {"name": "ClosedBy","attribute": "ClosedBy","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.ClosedBy:ClosedBy:WEB:Closed By]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.ClosedBy","datatype": "Text","array": false,"maxlength": 100,"editable": {"==": [{"var": "record.etag"},null]},"required": false}},{"elementType": "field","field": {"name": "LastUpdatedOn","attribute": "LastUpdatedOn","control": "field","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectC.list.CDefectList.listcontent.field.LastUpdatedOn:LastUpdatedOn:WEB:Last Updated On]#]","translationKey": "CDefectC.list.CDefectList.listcontent.field.LastUpdatedOn","datatype": "Timestamp","array": false,"editable": {"==": [{"var": "record.etag"},null]},"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'list', 'CDefectList', 2, NULL, json_);
+   json_ := '{"name": "BugDetails","contextAttributes": [],"label": "[#[translatesys:Form Window:CDefectC.page.BugDetails.$this:$this:WEB:Bug Details]#]","datasourceProjection": "CDefectHandling","datasourceEntitySet": "CDefectSet","entity": "CDefect","content": [{"elementType": "list","isReference": true,"list": "CDefectList","id": "CDefectList"},{"elementType": "group","isReference": true,"group": "CDefectGroup","id": "CDefectGroup"}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'page', 'BugDetails', 3, NULL, json_);
+   json_ := '{"entities": [],"actions": []}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'warning', 'warningsEnabled', 4, NULL, json_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+BEGIN
+   Dictionary_SYS.Refresh_Odata_Client_Cache('CDefectC');
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------- INSERT NAVIGATION ENTRIES ------------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   client_     VARCHAR2(250) := 'CDefectC';
+   projection_ VARCHAR2(250) := 'CDefectHandling';
+BEGIN
+   Navigator_SYS.Clean_Navigation_For_Client(client_);
+   Navigator_SYS.Add_Page_Navigation(client_, 'CDefectNavRoot', projection_, '[#[translatesys:Menu Item:CDefectC.menu.CDefectNavRoot.$this:$this:WEB:Defect Portal]#]', 'BugDetails');
+
+   Navigator_SYS.Add_Top_Menu_Item(client_, client_, 'CDefectNavRoot', 0);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------- CALCULATE NEW RUNTIME NAVIGATOR ------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+BEGIN
+   Navigator_SYS.Insert_Navigator_Entries();
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+-----------------------------------------------------------------------------
+-------------------- GRANT PERMISSIONS --------------------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+DECLARE
+   client_     VARCHAR2(250) := 'CDefectC';
+   projection_ VARCHAR2(250) := 'CDefectHandling';
+BEGIN
+   Fnd_Projection_Usage_API.Clear_Client_Refs(client_);
+   Fnd_Proj_Action_Usage_API.Clear_Client_Refs(client_);
+   Fnd_Proj_Ent_Action_Usage_API.Clear_Client_Refs(client_);
+
+--Pages--
+   Fnd_Projection_Usage_API.Create_Or_Replace(projection_, client_, 'BugDetails', 'page', 'Bug Details');
+
+--Actions--
+
+--Entity Actions--
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/

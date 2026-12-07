@@ -1,0 +1,49 @@
+SELECT fu.identity user_id,
+        fu.description name,
+        fu.oracle_user
+FROM 
+fnd_user fu;
+/
+SELECT sql_expression,comments FROM 
+quick_report
+WHERE sql_expression IS NOT NULL;
+/
+SELECT * FROM 
+quick_report 
+WHERE quick_report_id=671732;
+/
+DESC customer_order_tab;
+/
+SELECT* FROM customer_order;
+/
+SELECT currency_code,state,bill_addr_no FROM customer_order;
+/
+SELECT customer_info_api.get_name(customer_no)
+FROM customer_order;
+/
+SELECT customer_no FROM customer_order;
+/
+SELECT co.order_no,
+        authorize_code,
+        customer_info_api.get_name(co.customer_no) cia,
+        co.contract,
+        co.objstate state,
+        col.line_no,
+        col.rel_no,
+        col.line_item_no,
+        col.part_no,
+        col.catalog_no,
+        inventory_part_api.Get_description(co.contract,col.part_no) part_description
+FROM customer_order co,
+     customer_order_line col
+WHERE co.order_no=col.order_no
+AND co.contract='&site_no'
+AND co.objstate IN ('Released','Planned');
+/
+SELECT * FROM customer_order;
+/
+SELECT * FROM customer_order_line;
+
+
+
+

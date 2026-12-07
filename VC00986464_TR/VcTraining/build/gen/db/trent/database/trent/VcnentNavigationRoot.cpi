@@ -1,0 +1,100 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: VcnentNavigationRoot
+--  Type:         ClientMeta
+--  Component:    TRENT
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+--Storing resulting json metadata in database splitted by indivudual visual objects
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   client_     VARCHAR2(250) := 'VcnentNavigationRoot';
+   projection_ VARCHAR2(250) := 'VcnentNavigationRoot';
+   header_     Model_Design_SYS.Fnd_Model_Design_Rec;
+   data_       Model_Design_SYS.Fnd_Model_Design_Data_Rec;
+   clob_       CLOB := to_clob(' ');
+   json_       VARCHAR2(32767);
+BEGIN
+   header_ := Model_Design_SYS.Prepare_Design_Data_Load('client', client_, Model_Design_SYS.CLIENT_METADATA,
+      'TRENT Navigator Root');
+   Model_Design_SYS.Add_Model_Design_Template(header_,
+      '{"name":"'||client_||'",'
+      ||'"component": "TRENT",'
+      ||'"version":"[#[generate:version]#]",'
+      ||'"id":"'||Model_Design_SYS.CLIENT_METADATA||'.client:'||client_||'",'
+      ||'"projection":[#[reference:projection:'||projection_||']#],'
+      ||'"layout":{'
+         ||'[#[jsonnamedcontentbydata:]#]'
+         ||''
+      ||'}}');
+   Model_Design_SYS.Add_Model_Design_Data_Ref(header_, 'projection', projection_, Model_Design_SYS.CLIENT_METADATA);
+   json_ := '{"entities": [],"actions": []}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'warning', 'warningsEnabled', 0, NULL, json_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+BEGIN
+   Dictionary_SYS.Refresh_Odata_Client_Cache('VcnentNavigationRoot');
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------- INSERT NAVIGATION ENTRIES ------------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   client_     VARCHAR2(250) := 'VcnentNavigationRoot';
+   projection_ VARCHAR2(250) := 'VcnentNavigationRoot';
+BEGIN
+   Navigator_SYS.Clean_Navigation_For_Client(client_);
+   Navigator_SYS.Add_Menu(client_, 'VcnentRootNavEntry', projection_, '[#[translatesys:Menu Item:VcnentNavigationRoot.menu.VcnentRootNavEntry.$this:$this:WEB:Training Root]#]');
+
+   Navigator_SYS.Add_Top_Menu_Item(client_, client_, 'VcnentRootNavEntry', 3500);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------- CALCULATE NEW RUNTIME NAVIGATOR ------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+BEGIN
+   Navigator_SYS.Insert_Navigator_Entries();
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+-----------------------------------------------------------------------------
+-------------------- GRANT PERMISSIONS --------------------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+DECLARE
+   client_     VARCHAR2(250) := 'VcnentNavigationRoot';
+   projection_ VARCHAR2(250) := 'VcnentNavigationRoot';
+BEGIN
+   Fnd_Projection_Usage_API.Clear_Client_Refs(client_);
+   Fnd_Proj_Action_Usage_API.Clear_Client_Refs(client_);
+   Fnd_Proj_Ent_Action_Usage_API.Clear_Client_Refs(client_);
+
+--Actions--
+
+--Entity Actions--
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/

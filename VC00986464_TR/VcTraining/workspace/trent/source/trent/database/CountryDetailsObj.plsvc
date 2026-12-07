@@ -1,0 +1,39 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CountryDetailsObj
+--  Component:    TRENT
+--
+--  IFS Developer Studio Template Version 3.0
+--
+--  Date    Sign    History
+--  ------  ------  ---------------------------------------------------------
+-----------------------------------------------------------------------------
+
+layer Core;
+
+FUNCTION Show_Continent___ (
+   country_id_ IN VARCHAR2) RETURN NUMBER
+IS
+BEGIN
+	IF Country_Id_='IN' THEN
+      error_sys.record_general(lu_name_,'Asian Country');
+   ELSIF Country_Id_ ='SE' THEN
+      error_sys.record_general(lu_name_,'European Country');
+   ELSE 
+      error_sys.record_general(lu_name_,'Not a Valid Country');
+   END IF;
+END Show_Continent___;
+
+
+FUNCTION Validate_Country___ (
+   country_id_ IN VARCHAR2) RETURN NUMBER
+IS
+BEGIN
+	IF Country_Id_='IN' THEN
+      error_sys.record_general(lu_name_,'Asian Country');
+   ELSIF Country_Id_ ='SE' THEN
+      error_sys.record_general(lu_name_,'European Country');
+   ELSE 
+      error_sys.record_general(lu_name_,'Not a Valid Country');
+   END IF;
+END Validate_Country___;

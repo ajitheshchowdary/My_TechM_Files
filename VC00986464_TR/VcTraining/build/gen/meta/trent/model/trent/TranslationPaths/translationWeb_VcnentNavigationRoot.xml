@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TranslatableContexts version="1.1" client="WEB" component="TRENT">
+   <Contexts>
+      <ModelContext name="VcnentNavigationRoot">
+         <Context name="VcnentNavigationRoot.menu.VcnentRootNavEntry">
+            <Resource name="VcnentNavigationRoot.menu.VcnentRootNavEntry.$this">
+               <Control name="$this" type="Menu Item" />
+               <Text>Training Root</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+      </ModelContext>
+   </Contexts>
+</TranslatableContexts>

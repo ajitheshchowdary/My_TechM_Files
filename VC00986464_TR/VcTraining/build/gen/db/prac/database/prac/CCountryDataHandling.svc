@@ -1,0 +1,1620 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CCountryDataHandling
+--  Type:         EntityWithState
+--  Component:    PRAC
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+--Storing resulting json metadata in database splitted by indivudual objects
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   projection_ VARCHAR2(250) := 'CCountryDataHandling';
+   header_     Model_Design_SYS.Fnd_Model_Design_Rec;
+   json_       VARCHAR2(32767);
+BEGIN
+   header_ := Model_Design_SYS.Prepare_Design_Data_Load('projection', projection_, Model_Design_SYS.SERVER_METADATA,
+      'Put some useful description here ...');
+   json_ := '{"projection": {"Name": "CCountryDataHandling","Metadata": {"Version": "[#[generate:version]#]","Description": "Put some useful description here ...","Category": ["Users"]},"Container": {"EntitySets": [{"Name": "CCountryHandlingSet","EntityType": "CCountryData"}[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entityset_Metadata:{"Projection": "CCountryDataHandling","Lu": ["CCountryData"]}]#]],"Singletons": [],"Actions": [[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Action_Metadata:{"Projection":"CCountryDataHandling"}]#]],"Functions": []},"Enumerations": [{"Name": "CCountryDataState","Values": [{"Identifier": "Planned","DbValue": "Planned"},{"Identifier": "Released","DbValue": "Released"},{"Identifier": "Rejected","DbValue": "Rejected"},{"Identifier": "Approved","DbValue": "Approved"}]}[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Enumeration_Metadata:{"Projection": "CCountryDataHandling","Lu": ["CCountryData"]}]#]],"Structures": [{"Name": "CCountryDataCopyValues","PLSQLRecordName": "C_COUNTRY_DATA_HANDLING_SVC.COPY_VALUES_REC","Attributes": [{"Name": "ModifiedSource","DataType": "Entity","SubType": "CCountryData","Collection": false,"Nullable": true,"AttrName": "MODIFIED_SOURCE","Execute": {"SQL": {"ImplementationType": "VARCHAR2"}}}]},{"Name": "StreamInfoRec","PLSQLRecordName": "C_COUNTRY_DATA_HANDLING_SVC.STREAM_INFO_REC","Attributes": [{"Name": "FileName","DataType": "Text"},{"Name": "MimeType","DataType": "Text"}]},{"Name": "EntityDec","PLSQLRecordName": "C_COUNTRY_DATA_HANDLING_SVC.ENTITY_DEC","Attributes": [{"Name": "ETag","DataType": "Text"},{"Name": "Info","DataType": "Text"},{"Name": "Attr","DataType": "Text"}]}[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Structure_Metadata:{"Projection": "CCountryDataHandling","Lu": ["CCountryData"]}]#]],"Entities": [{"Name": "CCountryData","SupportWarnings": false,"Execute": {"SQL": {"From": "[#[callback:Custom_Object_Proxy_SYS.Server_View_Metadata:{"Projection":"CCountryDataHandling","Lu":"CCountryData","View":"C_COUNTRY_DATA"}]#]"}},"Keys": ["CountryId"],"KeysWhere": "(country_id = :CountryId)","Attributes": [{"Name": "ETag","DataType": "ETag","Collection": false,"Size": 128,"Nullable": true,"Execute": {"SQL": {"Select": "''W/\"''||objid||'':''||objversion||''\"''","ImplementationType": "VARCHAR2","Alias": "etag"}}},{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"Execute": {"SQL": {"Select": "''CCountryData''","Implemen';
+   json_ := json_ || 'tationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''COUNTRY_ID=''||country_id||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}},{"Name": "Objstate","DataType": "Enumeration","SubType": "CCountryDataState","Collection": false,"Size": 50,"Nullable": true,"Insertable": false,"Updatable": false,"AttrName": "OBJSTATE","Keygeneration": "Server","Execute": {"SQL": {"Select": "objstate","OrderBy": "state","ImplementationType": "VARCHAR2","Alias": "objstate"}}},{"Name": "Objgrants","DataType": "Text","Collection": false,"Size": 2000,"Nullable": true,"Insertable": false,"Updatable": false,"AttrName": "OBJGRANTS","Keygeneration": "Server","Execute": {"SQL": {"Select": "NULL","ImplementationType": "VARCHAR2","Alias": "objgrants"}}},{"Name": "CountryId","DataType": "Text","Collection": false,"Size": 20,"Nullable": false,"Updatable": false,"AttrName": "COUNTRY_ID","Keygeneration": "User","Execute": {"SQL": {"Select": "country_id","ImplementationType": "VARCHAR2","Alias": "country_id"}}},{"Name": "Name","DataType": "Text","Collection": false,"Size": 40,"Nullable": false,"Updatable": false,"AttrName": "NAME","Keygeneration": "User","Execute": {"SQL": {"Select": "name","ImplementationType": "VARCHAR2","Alias": "name"}}},{"Name": "Currency","DataType": "Text","Collection": false,"Size": 20,"Nullable": false,"Updatable": false,"AttrName": "CURRENCY","Keygeneration": "User","Execute": {"SQL": {"Select": "currency","ImplementationType": "VARCHAR2","Alias": "currency"}}},{"Name": "NationalAnimal","DataType": "Text","Collection": false,"Size": 30,"Nullable": true,"Updatable": true,"AttrName": "NATIONAL_ANIMAL","Keygeneration": "User","Execute": {"SQL": {"Select": "national_animal","ImplementationType": "VARCHAR2","Alias": "national_animal"}}},{"Name": "NationalBird","DataType": "Text","Collection": false,"Size": 30,"Nullable": true,"Updatable": true,"AttrName": "NATIONAL_BIRD","Keygeneration": "User","Execute": {"SQL": {"Select": "national_bird","ImplementationType": "VARCHAR2","Alias": "national_bird"}}}[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Attribute_Metadata:{"Projection":"CCountryDataHandling","Lu":"CCountryData","Type":"Entity","Name":"CCountryData","View":"C_COUNTRY_DATA"}]#]],"Computed": [],"Annotations": [{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"E';
+   json_ := json_ || 'xecute": {"SQL": {"Select": "''CCountryData''","ImplementationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''COUNTRY_ID=''||country_id||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}}],"Navigation": [[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Nav_Metadata:{"Projection":"CCountryDataHandling","Entity":"CCountryData","Lu":"CCountryData","View":"C_COUNTRY_DATA"}]#]],"CRUD": [{"Name": "Default","DataType": "Entity","SubType": "CCountryData","Collection": false,"CollectionBound": true,"Parameters": [],"Execute": {"SQL": {"From": "TABLE(C_Country_Data_Handling_SVC.CRUD_Default(:Attr, c_country_data## => ''''))","Bind": [{"Kind": "ClientSYS.AttributeString","Name": "Attr","ImplementationType": "VARCHAR2"}]}}},{"Name": "DefaultCopy","DataType": "Entity","SubType": "CCountryData","Collection": false,"CollectionBound": true,"Parameters": [{"Name": "CopyValues","DataType": "Structure","SubType": "CCountryDataCopyValues","Collection": false,"Nullable": true}],"Execute": {"PL-SQL": {"Code": ["BEGIN"," :Return_$ := C_Country_Data_Handling_SVC.CRUD_Default_Copy(:CopyValues, c_country_data## => '''');","END;"],"Bind": [{"Kind": "Parameter","Name": "CopyValues","ImplementationType": "STRUCTURE","SubType": "C_COUNTRY_DATA_HANDLING_SVC.COPY_VALUES_REC"},{"Kind": "EntityDec$","Name": "Return_$","ImplementationType": "STRUCTURE","SubType": "C_COUNTRY_DATA_HANDLING_SVC.ENTITY_DEC","Direction": "OUT"}]}}},{"Name": "Create","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_Country_Data_Handling_SVC.CRUD_Create(:Attr, :Action$, c_country_data## => '''');","END;"],"Bind": [{"Kind": "ClientSYS.AttributeString","Name": "Attr","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "Update","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_Country_Data_Handling_SVC.CRUD_Update(:ETag, :CountryId, :Attr, :Action$, c_country_data## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "ClientSYS.AttributeString","Name": "Attr","Implementation';
+   json_ := json_ || 'Type": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "Delete","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_Country_Data_Handling_SVC.CRUD_Delete(:ETag, :CountryId, :Action$, c_country_data## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}}],"Actions": [{"Name": "ToPlanned","ReturnsInfo": true,"StateTransition": true,"Parameters": [],"Execute": {"PL-SQL": {"MethodCall": "C_Country_Data_Handling_SVC.Ev_To_Planned(:ETag, :CountryId, :Action$, c_country_data## => '''')","ReturnType": "C_Country_Data_Handling_SVC.Entity_Small_Drr","Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "ToRelease","ReturnsInfo": true,"StateTransition": true,"Parameters": [],"Execute": {"PL-SQL": {"MethodCall": "C_Country_Data_Handling_SVC.Ev_To_Release(:ETag, :CountryId, :Action$, c_country_data## => '''')","ReturnType": "C_Country_Data_Handling_SVC.Entity_Small_Drr","Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "ToReject","ReturnsInfo": true,"StateTransition": true,"Parameters": [],"Execute": {"PL-SQL": {"MethodCall": "C_Country_Data_Handling_SVC.Ev_To_Reject(:ETag, :CountryId, :Action$, c_country_data## => '''')","ReturnType": "C_Country_Data_Handling_SVC.Entity_Small_Drr","Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "ToApprove","ReturnsInfo": true,"StateTransition": true,"Parameters": [],"Execute": {"PL-SQL": {"MethodCall": "C_Country_Data_Handling_SVC.Ev_To_Approve(:ETag, :CountryId, :Action$, c_country_data## => '''')","ReturnType": "C_Country_Data_Handling_SVC.Entity_Small_Drr","Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},';
+   json_ := json_ || '{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}}],"Functions": [{"Name": "DefaultCopy","DataType": "Entity","SubType": "CCountryData","Collection": false,"CrudOperation": true,"Parameters": [{"Name": "CopyValues","DataType": "Structure","SubType": "CCountryDataCopyValues","Collection": false,"Nullable": true}],"Execute": {"PL-SQL": {"Code": ["BEGIN"," :Return_$ := C_Country_Data_Handling_SVC.CRUD_Default_Copy(:ETag, :CountryId, :CopyValues, c_country_data## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "Parameter","Name": "CopyValues","ImplementationType": "STRUCTURE","SubType": "C_COUNTRY_DATA_HANDLING_SVC.COPY_VALUES_REC"},{"Kind": "EntityDec$","Name": "Return_$","ImplementationType": "STRUCTURE","SubType": "C_COUNTRY_DATA_HANDLING_SVC.ENTITY_DEC","Direction": "OUT"}]}}}]}[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Type_Metadata:{"Projection": "CCountryDataHandling","Lu": ["CCountryData"]}]#]]}}';
+   Model_Design_SYS.Add_Model_Design_Template(header_, json_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   projection_ VARCHAR2(250) := 'CCountryDataHandling';
+   header_     Model_Design_SYS.Fnd_Model_Design_Rec;
+   json_       VARCHAR2(32767);
+BEGIN
+   header_ := Model_Design_SYS.Prepare_Design_Data_Load('projection', projection_, Model_Design_SYS.CLIENT_METADATA, '');
+   json_ := '{"name": "CCountryDataHandling","service": "CCountryDataHandling.svc","version": "2060904569","contains": {"CCountryHandlingSet": {"name": "CCountryHandlingSet","entity": "CCountryData","array": true,"defaultfilter": false}[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entityset_Metadata:{"Projection": "CCountryDataHandling","Lu": ["CCountryData"]}]#]},"enumerations": {"CCountryDataState": {"name": "CCountryDataState","values": ["Planned","Released","Rejected","Approved"],"labels": [{"value": "Planned","label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__(''Planned''):Planned]#]"},{"value": "Released","label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__(''Released''):Released]#]"},{"value": "Rejected","label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__(''Rejected''):Rejected]#]"},{"value": "Approved","label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__(''Approved''):Approved]#]"}]}[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Enumeration_Metadata:{"Projection": "CCountryDataHandling","Lu": ["CCountryData"]}]#]},"entities": {"CCountryData": {"name": "CCountryData","hasETag": true,"hasKeys": true,"CRUD": "Create,Read,Update,Delete","luname": "CCountryData","ludependencies": ["CCountryData"],"keys": ["CountryId"],"attributes": {"Objstate": {"datatype": "Enumeration","size": 50,"subtype": "CCountryDataState","keygeneration": "Server","required": false,"editable": false,"updatable": false,"insertable": false,"unbound": false,"multiselect": false},"Objgrants": {"datatype": "Text","size": 2000,"keygeneration": "Server","required": false,"editable": false,"updatable": false,"insertable": false,"unbound": false,"multiselect": false},"CountryId": {"datatype": "Text","size": 20,"keygeneration": "User","required": true,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"Name": {"datatype": "Text","size": 40,"keygeneration": "User","required": true,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"Currency": {"datatype": "Text","size": 20,"keygeneration": "User","required": true,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"NationalAnimal": {"datatype": "Text","size": 30,"keygeneration": "User","required": false,"editable": true';
+   json_ := json_ || ',"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"NationalBird": {"datatype": "Text","size": 30,"keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false}[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{"Projection": "CCountryDataHandling","Lu": "CCountryData","View": "C_COUNTRY_DATA"}]#]},"references": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CCountryDataHandling","Lu":"CCountryData"}]#]},"arrays": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CCountryDataHandling","Entity":"CCountryData","Lu":"CCountryData"}]#]},"actions": {"ToPlanned": {"name": "ToPlanned","ludependencies": [],"StateTransition": true},"ToRelease": {"name": "ToRelease","ludependencies": [],"StateTransition": true},"ToReject": {"name": "ToReject","ludependencies": [],"StateTransition": true},"ToApprove": {"name": "ToApprove","ludependencies": [],"StateTransition": true}},"functions": {},"defaultcopyapplicable": true}[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Type_Metadata:{"Projection": "CCountryDataHandling","Lu": ["CCountryData"]}]#]},"structures": {"CCountryDataCopyValues": {"name": "CCountryDataCopyValues","attributes": {"ModifiedSource": {"datatype": "Entity","subtype": "CCountryData","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false}},"references": {},"arrays": {}}},"actions": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Action_Metadata:{"Projection": "CCountryDataHandling"}]#]},"functions": {},"objectconnections": [#[metacallback:Dynamic_Reference_Metadata_API.Get_Json_Entities_:CCountryData]#]}';
+   Model_Design_SYS.Add_Model_Design_Template(header_, json_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   projection_ VARCHAR2(250) := 'CCountryDataHandling';
+   header_     Model_Design_SYS.Fnd_Model_Api_Doc_Rec;
+   json_       VARCHAR2(32767);
+BEGIN
+   header_ := Model_Design_SYS.Prepare_Doc_Load('projection', projection_, Model_Design_SYS.SERVER_METADATA, 'Put some useful description here ...');
+   json_ := '{"projection": {"Name": "CCountryDataHandling","Metadata": {"Version": "[#[generate:version]#]","Description": "Put some useful description here ...","Category": ["Users"]},"Container": {"EntitySets": [{"Name": "CCountryHandlingSet","EntityType": "CCountryData"}],"Singletons": [],"Actions": [],"Functions": []},"Enumerations": [{"Name": "CCountryDataState","Values": [{"Identifier": "Planned","DbValue": "Planned"},{"Identifier": "Released","DbValue": "Released"},{"Identifier": "Rejected","DbValue": "Rejected"},{"Identifier": "Approved","DbValue": "Approved"}]}],"Structures": [{"Name": "CCountryDataCopyValues","PLSQLRecordName": "C_COUNTRY_DATA_HANDLING_SVC.COPY_VALUES_REC","Attributes": [{"Name": "ModifiedSource","DataType": "Entity","SubType": "CCountryData","Collection": false,"Nullable": true,"AttrName": "MODIFIED_SOURCE","Execute": {"SQL": {"ImplementationType": "VARCHAR2"}}}]},{"Name": "StreamInfoRec","PLSQLRecordName": "C_COUNTRY_DATA_HANDLING_SVC.STREAM_INFO_REC","Attributes": [{"Name": "FileName","DataType": "Text"},{"Name": "MimeType","DataType": "Text"}]},{"Name": "EntityDec","PLSQLRecordName": "C_COUNTRY_DATA_HANDLING_SVC.ENTITY_DEC","Attributes": [{"Name": "ETag","DataType": "Text"},{"Name": "Info","DataType": "Text"},{"Name": "Attr","DataType": "Text"}]}],"Entities": [{"Name": "CCountryData","SupportWarnings": false,"Execute": {"SQL": {"From": "[#[callback:Custom_Object_Proxy_SYS.Server_View_Metadata:{"Projection":"CCountryDataHandling","Lu":"CCountryData","View":"C_COUNTRY_DATA"}]#]"}},"Keys": ["CountryId"],"KeysWhere": "(country_id = :CountryId)","Attributes": [{"Name": "ETag","DataType": "ETag","Collection": false,"Size": 128,"Nullable": true,"Execute": {"SQL": {"Select": "''W/\"''||objid||'':''||objversion||''\"''","ImplementationType": "VARCHAR2","Alias": "etag"}}},{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"Execute": {"SQL": {"Select": "''CCountryData''","ImplementationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''COUNTRY_ID=''||country_id||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}},{"Name": "Objstate","DataType": "Enumeration","SubType": "CCountryDataState","Collection": false,"Size": 50,"Nullable": true,"Insertable": false,"Updatable": false,"AttrName": "OBJSTATE","Keygeneration": "Server","Execute": {"SQL": {"Select":';
+   json_ := json_ || ' "objstate","OrderBy": "state","ImplementationType": "VARCHAR2","Alias": "objstate"}}},{"Name": "Objgrants","DataType": "Text","Collection": false,"Size": 2000,"Nullable": true,"Insertable": false,"Updatable": false,"AttrName": "OBJGRANTS","Keygeneration": "Server","Execute": {"SQL": {"Select": "NULL","ImplementationType": "VARCHAR2","Alias": "objgrants"}}},{"Name": "CountryId","DataType": "Text","Collection": false,"Size": 20,"Nullable": false,"Updatable": false,"AttrName": "COUNTRY_ID","Keygeneration": "User","Execute": {"SQL": {"Select": "country_id","ImplementationType": "VARCHAR2","Alias": "country_id"}}},{"Name": "Name","DataType": "Text","Collection": false,"Size": 40,"Nullable": false,"Updatable": false,"AttrName": "NAME","Keygeneration": "User","Execute": {"SQL": {"Select": "name","ImplementationType": "VARCHAR2","Alias": "name"}}},{"Name": "Currency","DataType": "Text","Collection": false,"Size": 20,"Nullable": false,"Updatable": false,"AttrName": "CURRENCY","Keygeneration": "User","Execute": {"SQL": {"Select": "currency","ImplementationType": "VARCHAR2","Alias": "currency"}}},{"Name": "NationalAnimal","DataType": "Text","Collection": false,"Size": 30,"Nullable": true,"Updatable": true,"AttrName": "NATIONAL_ANIMAL","Keygeneration": "User","Execute": {"SQL": {"Select": "national_animal","ImplementationType": "VARCHAR2","Alias": "national_animal"}}},{"Name": "NationalBird","DataType": "Text","Collection": false,"Size": 30,"Nullable": true,"Updatable": true,"AttrName": "NATIONAL_BIRD","Keygeneration": "User","Execute": {"SQL": {"Select": "national_bird","ImplementationType": "VARCHAR2","Alias": "national_bird"}}}[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Attribute_Metadata:{"Projection":"CCountryDataHandling","Lu":"CCountryData","Type":"Entity","Name":"CCountryData","View":"C_COUNTRY_DATA"}]#]],"Computed": [],"Annotations": [{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"Execute": {"SQL": {"Select": "''CCountryData''","ImplementationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''COUNTRY_ID=''||country_id||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}}],"Navigation": [[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Nav_Metadata:{"Projection":"CCountryDataHandling","Entity":"CCountryData","Lu":"CCountryData","View":"C_COUNTRY_DATA';
+   json_ := json_ || '"}]#]],"CRUD": [{"Name": "Default","DataType": "Entity","SubType": "CCountryData","Collection": false,"CollectionBound": true,"Parameters": [],"Execute": {"SQL": {"From": "TABLE(C_Country_Data_Handling_SVC.CRUD_Default(:Attr, c_country_data## => ''''))","Bind": [{"Kind": "ClientSYS.AttributeString","Name": "Attr","ImplementationType": "VARCHAR2"}]}}},{"Name": "DefaultCopy","DataType": "Entity","SubType": "CCountryData","Collection": false,"CollectionBound": true,"Parameters": [{"Name": "CopyValues","DataType": "Structure","SubType": "CCountryDataCopyValues","Collection": false,"Nullable": true}],"Execute": {"PL-SQL": {"Code": ["BEGIN"," :Return_$ := C_Country_Data_Handling_SVC.CRUD_Default_Copy(:CopyValues, c_country_data## => '''');","END;"],"Bind": [{"Kind": "Parameter","Name": "CopyValues","ImplementationType": "STRUCTURE","SubType": "C_COUNTRY_DATA_HANDLING_SVC.COPY_VALUES_REC"},{"Kind": "EntityDec$","Name": "Return_$","ImplementationType": "STRUCTURE","SubType": "C_COUNTRY_DATA_HANDLING_SVC.ENTITY_DEC","Direction": "OUT"}]}}},{"Name": "Create","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_Country_Data_Handling_SVC.CRUD_Create(:Attr, :Action$, c_country_data## => '''');","END;"],"Bind": [{"Kind": "ClientSYS.AttributeString","Name": "Attr","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "Update","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_Country_Data_Handling_SVC.CRUD_Update(:ETag, :CountryId, :Attr, :Action$, c_country_data## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "ClientSYS.AttributeString","Name": "Attr","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "Delete","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_Country_Data_Handling_SVC.CRUD_Delete(:ETag, :CountryId, :Action$, c_country_data## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "';
+   json_ := json_ || 'VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}}],"Actions": [{"Name": "ToPlanned","ReturnsInfo": true,"StateTransition": true,"Parameters": [],"Execute": {"PL-SQL": {"MethodCall": "C_Country_Data_Handling_SVC.Ev_To_Planned(:ETag, :CountryId, :Action$, c_country_data## => '''')","ReturnType": "C_Country_Data_Handling_SVC.Entity_Small_Drr","Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "ToRelease","ReturnsInfo": true,"StateTransition": true,"Parameters": [],"Execute": {"PL-SQL": {"MethodCall": "C_Country_Data_Handling_SVC.Ev_To_Release(:ETag, :CountryId, :Action$, c_country_data## => '''')","ReturnType": "C_Country_Data_Handling_SVC.Entity_Small_Drr","Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "ToReject","ReturnsInfo": true,"StateTransition": true,"Parameters": [],"Execute": {"PL-SQL": {"MethodCall": "C_Country_Data_Handling_SVC.Ev_To_Reject(:ETag, :CountryId, :Action$, c_country_data## => '''')","ReturnType": "C_Country_Data_Handling_SVC.Entity_Small_Drr","Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "ToApprove","ReturnsInfo": true,"StateTransition": true,"Parameters": [],"Execute": {"PL-SQL": {"MethodCall": "C_Country_Data_Handling_SVC.Ev_To_Approve(:ETag, :CountryId, :Action$, c_country_data## => '''')","ReturnType": "C_Country_Data_Handling_SVC.Entity_Small_Drr","Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}}],"Functions": [{"Name": "DefaultCopy","DataType": "Entity","SubType": "CCountryData","Collection": false,"CrudOperation": true,"Parameters": [{"Name": "CopyValues","DataType": "Structure","SubType": "CCountryDataCopyValues","Collection": false,"Nullable": true}],"Execute": {"PL-SQL": {"Code": ["BEGIN"," :Return_$ := C_Country_Data_Handling_SVC.';
+   json_ := json_ || 'CRUD_Default_Copy(:ETag, :CountryId, :CopyValues, c_country_data## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "CountryId","ImplementationType": "VARCHAR2"},{"Kind": "Parameter","Name": "CopyValues","ImplementationType": "STRUCTURE","SubType": "C_COUNTRY_DATA_HANDLING_SVC.COPY_VALUES_REC"},{"Kind": "EntityDec$","Name": "Return_$","ImplementationType": "STRUCTURE","SubType": "C_COUNTRY_DATA_HANDLING_SVC.ENTITY_DEC","Direction": "OUT"}]}}}]}]}}';
+   Model_Design_SYS.Add_Model_Api_Doc_Template(header_, json_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+PROMPT Creating C_Country_Data_Handling_SVC specification
+
+-- [IFS COMPLETE BLOCK PACKAGE C_Country_Data_Handling_SVC]
+CREATE OR REPLACE PACKAGE C_Country_Data_Handling_SVC IS
+
+module_  CONSTANT VARCHAR2(25)  := 'PRAC';
+lu_name_ CONSTANT VARCHAR2(250) := 'CCountryDataHandling';
+lu_type_ CONSTANT VARCHAR2(25)  := 'Projection';
+
+-----------------------------------------------------------------------------
+---------------------------- PUBLIC DECLARATIONS ----------------------------
+-----------------------------------------------------------------------------
+
+TYPE Entity_Dec IS RECORD (
+   etag                           VARCHAR2(100),
+   info                           VARCHAR2(4000),
+   attr                           VARCHAR2(32000));
+
+TYPE Entity_Small_Dec IS RECORD (
+   etag                           VARCHAR2(100),
+   info                           VARCHAR2(4000),
+   attr                           VARCHAR2(4000));
+
+TYPE Entity_Small_Drr      IS TABLE OF Entity_Small_Dec;
+
+TYPE Entity_Drr      IS TABLE OF Entity_Dec;
+
+TYPE Objid_Arr       IS TABLE OF VARCHAR2(100);
+
+TYPE Objid_Art       IS TABLE OF VARCHAR2(100);
+
+TYPE Empty_Art       IS TABLE OF VARCHAR2(1);
+
+TYPE Alpha_Arr       IS TABLE OF DATE;
+
+TYPE Alpha_Art       IS TABLE OF DATE;
+
+TYPE Binary_Arr      IS TABLE OF BLOB;
+
+TYPE Binary_Art      IS TABLE OF BLOB;
+
+TYPE Boolean_Arr     IS TABLE OF BOOLEAN;
+
+TYPE Boolean_Art     IS TABLE OF VARCHAR2(5);
+
+TYPE Date_Arr        IS TABLE OF DATE;
+
+TYPE Date_Art        IS TABLE OF DATE;
+
+TYPE Entity_Arr      IS TABLE OF VARCHAR2(100); --List of objid's
+
+TYPE Entity_Art      IS TABLE OF VARCHAR2(100); --List of objid's
+
+TYPE Enumeration_Arr IS TABLE OF VARCHAR2(100);
+
+TYPE Enumeration_Art IS TABLE OF VARCHAR2(100);
+
+TYPE GUID_Arr        IS TABLE OF VARCHAR2(100);
+
+TYPE GUID_Art        IS TABLE OF VARCHAR2(100);
+
+TYPE Identity_Arr    IS TABLE OF NUMBER;
+
+TYPE Identity_Art    IS TABLE OF NUMBER;
+
+TYPE Integer_Arr     IS TABLE OF INTEGER;
+
+TYPE Integer_Art     IS TABLE OF INTEGER;
+
+TYPE Long_Text_Arr   IS TABLE OF CLOB;
+
+TYPE Long_Text_Art   IS TABLE OF CLOB;
+
+TYPE Lookup_Arr      IS TABLE OF VARCHAR2(100);
+
+TYPE Lookup_Art      IS TABLE OF VARCHAR2(100);
+
+TYPE Number_Arr      IS TABLE OF NUMBER;
+
+TYPE Number_Art      IS TABLE OF NUMBER;
+
+TYPE Text_Arr        IS TABLE OF VARCHAR2(4000);
+
+TYPE Text_Art        IS TABLE OF VARCHAR2(4000);
+
+TYPE Time_Arr        IS TABLE OF DATE;
+
+TYPE Time_Art        IS TABLE OF DATE;
+
+TYPE Timestamp_Arr   IS TABLE OF DATE;
+
+TYPE Timestamp_Art   IS TABLE OF DATE;
+
+TYPE Stream_Arr      IS TABLE OF BLOB;
+
+TYPE Stream_Art      IS TABLE OF BLOB;
+
+TYPE Stream_Data_Ret IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100),
+   stream_data                         BLOB);
+
+TYPE Stream_Data_Art IS TABLE OF Stream_Data_Ret;
+
+TYPE Stream_Data_Rec IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100),
+   stream_data                         BLOB);
+
+TYPE Stream_Data_Arr IS TABLE OF Stream_Data_Rec;
+
+TYPE Stream_Info_Rec IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100));
+
+TYPE Stream_Text_Data_Rec IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100),
+   stream_data                         CLOB);
+
+TYPE Copy_Values_Rec IS RECORD (
+   modified_source                VARCHAR2(32000));
+
+
+-----------------------------------------------------------------------------
+------------------------- METADATA PROVIDER METHODS -------------------------
+-----------------------------------------------------------------------------
+
+FUNCTION Verify_Metadata_Sql_Content_ (
+   metadata_version_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+PROCEDURE Verify_Metadata_Plsql_Content_ (
+   metadata_version_ IN VARCHAR2 );
+
+FUNCTION Get_Metadata_Content_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN CLOB;
+
+FUNCTION Get_Metadata_Version_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2;
+
+FUNCTION Get_Metadata_Category_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2;
+
+FUNCTION Get_Metadata_Service_Group_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2;
+
+-----------------------------------------------------------------------------
+------------------------------- GLOBAL METHODS ------------------------------
+-----------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------
+------------------------- METHODS FOR C COUNTRY DATA ------------------------
+-----------------------------------------------------------------------------
+
+
+--@PoReadOnly(CRUD_Default)
+FUNCTION CRUD_Default(attr_ IN VARCHAR2 DEFAULT NULL, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr PIPELINED;
+
+--@PoReadOnly(CRUD_Default_Copy)
+FUNCTION CRUD_Default_Copy(values_ IN Copy_Values_Rec, c_country_data## IN VARCHAR2) RETURN Entity_Dec;
+
+FUNCTION CRUD_Default_Copy(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, values_ IN Copy_Values_Rec, c_country_data## IN VARCHAR2) RETURN Entity_Dec;
+
+--@PoReadOnly(CRUD_Create)
+FUNCTION CRUD_Create(attr_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Dec;
+
+--@PoReadOnly(CRUD_Update)
+FUNCTION CRUD_Update(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, attr_ IN VARCHAR2, action$_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Dec;
+
+--@PoReadOnly(CRUD_Delete)
+FUNCTION CRUD_Delete(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action$_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Dec;
+
+--@PoReadOnly(Ev_To_Planned)
+FUNCTION Ev_To_Planned(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr;
+
+--@PoReadOnly(Ev_To_Release)
+FUNCTION Ev_To_Release(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr;
+
+--@PoReadOnly(Ev_To_Reject)
+FUNCTION Ev_To_Reject(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr;
+
+--@PoReadOnly(Ev_To_Approve)
+FUNCTION Ev_To_Approve(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr;
+
+END C_Country_Data_Handling_SVC;
+-- [END IFS COMPLETE BLOCK]
+/
+SHOW ERROR
+
+PROMPT Creating C_Country_Data_Handling_SVC implementation
+
+-- [IFS COMPLETE BLOCK PACKAGEBODY C_Country_Data_Handling_SVC]
+CREATE OR REPLACE PACKAGE BODY C_Country_Data_Handling_SVC IS
+
+-----------------------------------------------------------------------------
+---------------------------- PRIVATE DECLARATIONS ---------------------------
+-----------------------------------------------------------------------------
+
+TYPE C_Country_Data_Rec IS RECORD (
+   objid                          VARCHAR2(4000),
+   objversion                     VARCHAR2(4000),
+   objinfo                        VARCHAR2(4000),
+   objstate                       VARCHAR2(100),
+   objgrants                      VARCHAR2(2000),
+   country_id                     VARCHAR2(20),
+   name                           VARCHAR2(40),
+   currency                       VARCHAR2(20),
+   national_animal                VARCHAR2(30),
+   national_bird                  VARCHAR2(30));
+
+TYPE C_Country_Data_Default_Copy_Rec IS RECORD (
+   objstate                       VARCHAR2(100),
+   objgrants                      VARCHAR2(2000),
+   country_id                     VARCHAR2(20),
+   name                           VARCHAR2(40),
+   currency                       VARCHAR2(20),
+   national_animal                VARCHAR2(30),
+   national_bird                  VARCHAR2(30));
+
+TYPE C_Country_Data_Key IS RECORD (
+   country_id                     VARCHAR2(20));
+
+
+-----------------------------------------------------------------------------
+------------------------- METADATA PROVIDER METHODS -------------------------
+-----------------------------------------------------------------------------
+
+FUNCTION Verify_Metadata_Sql_Content_ (
+   metadata_version_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+BEGIN
+   Verify_Metadata_Plsql_Content_(metadata_version_);
+   RETURN 'OK';
+END Verify_Metadata_Sql_Content_;
+
+
+PROCEDURE Verify_Metadata_Plsql_Content_ (
+   metadata_version_ IN VARCHAR2 )
+IS
+BEGIN
+   IF (metadata_version_ != Get_Metadata_Version_) THEN
+      Raise_Application_Error(-20187, 'OLDMETA: Metadata mismatch, reload with C_Country_Data_Handling_SVC.Get_Metadata_Content_ and execute again.');
+   END IF;
+END Verify_Metadata_Plsql_Content_;
+
+
+FUNCTION Get_Metadata_Content_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN CLOB
+IS
+BEGIN
+   IF (context_ IS NULL) THEN
+      RETURN Model_Design_SYS.Get_Data_Content_(Model_Design_SYS.SERVER_METADATA, 'projection', 'CCountryDataHandling', language_ => Fnd_Session_API.Get_Language);
+   ELSE
+      RETURN Model_Design_SYS.Get_Data_Content_(Model_Design_SYS.SERVER_METADATA, 'projection', 'CCountryDataHandling', language_ => Fnd_Session_API.Get_Language, scope_id_ => context_);
+   END IF;
+END Get_Metadata_Content_;
+
+
+FUNCTION Get_Metadata_Category_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2
+IS
+   projection_category_  VARCHAR2(100);
+BEGIN
+   projection_category_ := 'Users';
+   RETURN projection_category_;
+END Get_Metadata_Category_;
+
+
+FUNCTION Get_Metadata_Service_Group_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2
+IS
+   projection_service_group_  VARCHAR2(100);
+BEGIN
+   projection_service_group_ := 'Default';
+   RETURN projection_service_group_;
+END Get_Metadata_Service_Group_;
+
+
+FUNCTION Get_Metadata_Version_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2
+IS
+BEGIN
+   RETURN Model_Design_SYS.Get_Data_Version_(Model_Design_SYS.SERVER_METADATA, 'projection', 'CCountryDataHandling');
+END Get_Metadata_Version_;
+
+
+-----------------------------------------------------------------------------
+--------------------- IMPLEMENTATION METHOD DECLARATIONS --------------------
+-----------------------------------------------------------------------------
+
+FUNCTION Get_Objid_From_Etag___ (
+   etag_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+FUNCTION Get_Objversion_From_Etag___ (
+   etag_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+FUNCTION Get_Etag___ (
+   objid_      IN VARCHAR2,
+   objversion_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+FUNCTION Combine_Value_Unit___ (
+   value_ IN VARCHAR2,
+   unit_  IN VARCHAR2 ) RETURN VARCHAR2;
+
+PROCEDURE Cf_CRUD___(
+   lu_name_   IN     VARCHAR2,
+   lu_type_   IN     VARCHAR2,
+   info_         OUT VARCHAR2,
+   objid_     IN     VARCHAR2,
+   attr_cf_   IN OUT NOCOPY VARCHAR2,
+   attr_      IN     VARCHAR2,
+   action_    IN     VARCHAR2,
+   operation_ IN     VARCHAR2);
+
+FUNCTION To_Ret____ (
+   rec_ IN BOOLEAN ) RETURN VARCHAR2;
+
+FUNCTION To_Ret____ (
+   rec_ IN DATE ) RETURN DATE;
+
+FUNCTION To_Ret____ (
+   rec_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+FUNCTION To_Ret____ (
+   rec_ IN CLOB ) RETURN CLOB;
+
+FUNCTION To_Ret____ (
+   rec_ IN BLOB ) RETURN BLOB;
+
+FUNCTION To_Ret____ (
+   rec_ IN Stream_Data_Rec ) RETURN Stream_Data_Ret;
+
+FUNCTION To_Ret____ (
+   arr_ IN Stream_Data_Arr ) RETURN Stream_Data_Art;
+
+FUNCTION To_Boolean____ (
+   rec_ IN VARCHAR2 ) RETURN BOOLEAN;
+
+FUNCTION To_Boolean_Arr____ (
+   arr_ IN Text_Arr ) RETURN Boolean_Arr;
+
+PROCEDURE Add_To_Attr_From_Rec___ (
+   rec_  IN     C_Country_Data_Rec,
+   attr_ IN OUT NOCOPY VARCHAR2 );
+
+PROCEDURE Add_To_Rec_From_Attr___ (
+   attr_ IN     VARCHAR2,
+   rec_  IN OUT NOCOPY C_Country_Data_Rec );
+
+PROCEDURE Add_Keys_To_Rec_From_Attr___ (
+   attr_ IN  VARCHAR2,
+   rec_ IN OUT NOCOPY C_Country_Data_Rec );
+
+FUNCTION Add_To_Rec_From_Default_Copy_Rec___(
+   default_copy_rec_ IN     C_Country_Data_Default_Copy_Rec) RETURN C_Country_Data_Rec;
+
+FUNCTION Get_Record_By_Objid___ (
+   objid_ IN VARCHAR2,
+   c_country_data## IN VARCHAR2 ) RETURN C_Country_Data_Rec;
+
+PROCEDURE Get_Objid_Objversion___ (
+   objid_         OUT VARCHAR2,
+   objversion_    OUT VARCHAR2,
+   key_        IN     C_Country_Data_Key );
+
+PROCEDURE CRUD_Default___ (
+   key_  IN     C_Country_Data_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2 );
+
+PROCEDURE CRUD_Default___ (
+   rec_  IN OUT NOCOPY C_Country_Data_Rec );
+
+PROCEDURE CRUD_Default_Copy___ (
+   objid_  IN     VARCHAR2,
+   key_    IN     C_Country_Data_Key,
+   values_ IN     Copy_Values_Rec,
+   attr_      OUT VARCHAR2,
+   info_      OUT VARCHAR2 );
+
+PROCEDURE CRUD_Default_Copy___ (
+   rec_  IN OUT NOCOPY C_Country_Data_Rec );
+
+PROCEDURE CRUD_Create___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN OUT NOCOPY C_Country_Data_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 );
+
+PROCEDURE CRUD_Update___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN OUT NOCOPY C_Country_Data_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 );
+
+PROCEDURE CRUD_Delete___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Country_Data_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 );
+
+PROCEDURE To_Planned___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Country_Data_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 );
+
+PROCEDURE To_Release___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Country_Data_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 );
+
+PROCEDURE To_Reject___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Country_Data_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 );
+
+PROCEDURE To_Approve___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Country_Data_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 );
+
+-----------------------------------------------------------------------------
+-------------------- PRIVATE METHODS FOR C COUNTRY DATA ---------------------
+-----------------------------------------------------------------------------
+
+FUNCTION CRUD_Default(attr_ IN VARCHAR2 DEFAULT NULL, c_country_data## IN VARCHAR2 ) RETURN Entity_Small_Drr PIPELINED
+IS
+   ret_ Entity_Small_Dec;
+   key_ C_Country_Data_Key;
+BEGIN
+   Log_SYS.Init_Method('C_Country_Data_Handling_SVC', 'CRUD_Default');
+   ret_.attr := attr_;
+   CRUD_Default___(key_, ret_.attr, ret_.info);
+   IF Component_FNDCOB_SYS.INSTALLED THEN
+      DECLARE
+         save_info_ VARCHAR2(4000) := Client_SYS.Get_All_Info;
+         objid_     VARCHAR2(4000) := Get_Objid_From_Etag___(ret_.etag);
+         attr_cf_   VARCHAR2(4000) := attr_;
+      BEGIN
+         Custom_Object_Proxy_SYS.Cf_Crud(C_Country_Data_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, attr_cf_, '', 'PREPARE', 'P');
+         ret_.attr := ret_.attr || attr_cf_;
+         Client_SYS.Merge_Info(save_info_);
+      END;
+   END IF;
+   PIPE ROW (ret_);
+END CRUD_Default;
+
+
+
+--@IgnoreMissingSysinit
+FUNCTION CRUD_Default_Copy(values_ IN Copy_Values_Rec, c_country_data## IN VARCHAR2 ) RETURN Entity_Dec
+IS
+   
+   FUNCTION Base(values_ IN Copy_Values_Rec, c_country_data## IN VARCHAR2 ) RETURN Entity_Dec
+   IS
+      ret_ Entity_Dec;
+      key_ C_Country_Data_Key;
+      objid_  VARCHAR2(10) := NULL;
+   BEGIN
+      Log_SYS.Init_Method('C_Country_Data_Handling_SVC', 'CRUD_Default_Copy');
+      CRUD_Default_Copy___(objid_, key_, values_, ret_.attr, ret_.info);
+      RETURN ret_;
+   END Base;
+
+BEGIN
+   RETURN Base(values_, c_country_data##);
+END CRUD_Default_Copy;
+
+
+--@IgnoreMissingSysinit
+FUNCTION CRUD_Default_Copy(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, values_ IN Copy_Values_Rec, c_country_data## IN VARCHAR2) RETURN Entity_Dec
+IS
+   
+   FUNCTION Base(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, values_ IN Copy_Values_Rec, c_country_data## IN VARCHAR2) RETURN Entity_Dec
+   IS
+      ret_ Entity_Dec;
+      key_ C_Country_Data_Key;
+      objid_  VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+   BEGIN
+      Log_SYS.Init_Method('C_Country_Data_Handling_SVC', 'CRUD_Default_Copy');
+      key_.country_id := country_id_;
+      CRUD_Default_Copy___(objid_, key_, values_, ret_.attr, ret_.info);
+      IF Component_FNDCOB_SYS.INSTALLED THEN
+         DECLARE
+            save_info_ VARCHAR2(4000) := Client_SYS.Get_All_Info;
+         BEGIN
+            Custom_Object_Proxy_SYS.Cf_Crud(C_Country_Data_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, ret_.attr, '', 'COPY', 'D');
+            Client_SYS.Merge_Info(save_info_);
+         END;
+      END IF;
+      RETURN ret_;
+   END Base;
+
+BEGIN
+   RETURN Base(etag_, country_id_, values_, c_country_data##);
+END CRUD_Default_Copy;
+
+
+FUNCTION CRUD_Create(attr_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Dec
+IS
+   
+   FUNCTION Base(attr_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Dec
+   IS
+      ret_ Entity_Dec;
+      key_ C_Country_Data_Key;
+   BEGIN
+      Log_SYS.Init_Method('C_Country_Data_Handling_SVC', 'CRUD_Create');
+      ret_.attr := attr_;
+      CRUD_Create___(ret_.etag, key_, ret_.attr, ret_.info, action_);
+      IF Component_FNDCOB_SYS.INSTALLED THEN
+         DECLARE
+            save_info_ VARCHAR2(4000)  := Client_SYS.Get_All_Info;
+            objid_     VARCHAR2(4000)  := Get_Objid_From_Etag___(ret_.etag);
+            attr_cf_   VARCHAR2(32000) := attr_;
+         BEGIN
+            Custom_Object_Proxy_SYS.Cf_Crud(C_Country_Data_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, attr_cf_, '', action_, 'C');
+            Client_SYS.Merge_Info(save_info_);
+         END;
+      END IF;
+      Client_SYS.Set_Item_Value('COUNTRY_ID', key_.country_id, ret_.attr);
+      return ret_;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Projection_Method(C_Country_Data_Handling_SVC.lu_name_, 'C_Country_Data_Handling_SVC', 'CRUD_Create');
+   RETURN Base(attr_, action_, c_country_data##);
+END CRUD_Create;
+
+
+FUNCTION CRUD_Update(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, attr_ IN VARCHAR2, action$_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Dec
+IS
+   
+   FUNCTION Base(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, attr_ IN VARCHAR2, action$_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Dec
+   IS
+      ret_ Entity_Dec;
+      key_ C_Country_Data_Key;
+   BEGIN
+      Log_SYS.Init_Method('C_Country_Data_Handling_SVC', 'CRUD_Update');
+      ret_.etag := etag_;
+      ret_.attr := attr_;
+      key_.country_id := country_id_;
+      CRUD_Update___(ret_.etag, key_, ret_.attr, ret_.info, action$_);
+      IF Component_FNDCOB_SYS.INSTALLED THEN
+         DECLARE
+            save_info_ VARCHAR2(4000)  := Client_SYS.Get_All_Info;
+            objid_     VARCHAR2(4000)  := Get_Objid_From_Etag___(ret_.etag);
+            attr_cf_   VARCHAR2(32000) := attr_;
+         BEGIN
+            Custom_Object_Proxy_SYS.Cf_Crud(C_Country_Data_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, attr_cf_, '', action$_, 'U');
+            Client_SYS.Merge_Info(save_info_);
+         END;
+      END IF;
+      Client_SYS.Set_Item_Value('COUNTRY_ID', key_.country_id, ret_.attr);
+      return ret_;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Projection_Method(C_Country_Data_Handling_SVC.lu_name_, 'C_Country_Data_Handling_SVC', 'CRUD_Update');
+   RETURN Base(etag_, country_id_, attr_, action$_, c_country_data##);
+END CRUD_Update;
+
+
+FUNCTION CRUD_Delete(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action$_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Dec
+IS
+   
+   FUNCTION Base(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action$_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Dec
+   IS
+      ret_ Entity_Dec;
+      key_ C_Country_Data_Key;
+   BEGIN
+      Log_SYS.Init_Method('C_Country_Data_Handling_SVC', 'CRUD_Delete');
+      ret_.etag := etag_;
+      key_.country_id := country_id_;
+      CRUD_Delete___(ret_.etag, key_, ret_.info, action$_);
+      return ret_;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Projection_Method(C_Country_Data_Handling_SVC.lu_name_, 'C_Country_Data_Handling_SVC', 'CRUD_Delete');
+   RETURN Base(etag_, country_id_, action$_, c_country_data##);
+END CRUD_Delete;
+
+
+FUNCTION Ev_To_Planned(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr
+IS
+   
+   FUNCTION Base(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr
+   IS
+      ret_ Entity_Small_Dec;
+      key_ C_Country_Data_Key;
+      arr_ Entity_Small_Drr := Entity_Small_Drr();
+   BEGIN
+      Log_SYS.Init_Method('C_Country_Data_Handling_SVC', 'Ev_To_Planned');
+      ret_.etag := etag_;
+      key_.country_id := country_id_;
+      To_Planned___(ret_.etag, key_, ret_.info, action_);
+      Client_SYS.Set_Item_Value('COUNTRY_ID', key_.country_id, ret_.attr);
+      arr_.extend();
+      arr_(1) := ret_;
+      RETURN arr_;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_Handling_SVC.lu_name_, 'C_Country_Data_Handling_SVC', 'Ev_To_Planned', trace_only_ => TRUE);
+   RETURN Base(etag_, country_id_, action_, c_country_data##);
+END Ev_To_Planned;
+
+
+FUNCTION Ev_To_Release(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr
+IS
+   
+   FUNCTION Base(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr
+   IS
+      ret_ Entity_Small_Dec;
+      key_ C_Country_Data_Key;
+      arr_ Entity_Small_Drr := Entity_Small_Drr();
+   BEGIN
+      Log_SYS.Init_Method('C_Country_Data_Handling_SVC', 'Ev_To_Release');
+      ret_.etag := etag_;
+      key_.country_id := country_id_;
+      To_Release___(ret_.etag, key_, ret_.info, action_);
+      Client_SYS.Set_Item_Value('COUNTRY_ID', key_.country_id, ret_.attr);
+      arr_.extend();
+      arr_(1) := ret_;
+      RETURN arr_;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_Handling_SVC.lu_name_, 'C_Country_Data_Handling_SVC', 'Ev_To_Release', trace_only_ => TRUE);
+   RETURN Base(etag_, country_id_, action_, c_country_data##);
+END Ev_To_Release;
+
+
+FUNCTION Ev_To_Reject(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr
+IS
+   
+   FUNCTION Base(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr
+   IS
+      ret_ Entity_Small_Dec;
+      key_ C_Country_Data_Key;
+      arr_ Entity_Small_Drr := Entity_Small_Drr();
+   BEGIN
+      Log_SYS.Init_Method('C_Country_Data_Handling_SVC', 'Ev_To_Reject');
+      ret_.etag := etag_;
+      key_.country_id := country_id_;
+      To_Reject___(ret_.etag, key_, ret_.info, action_);
+      Client_SYS.Set_Item_Value('COUNTRY_ID', key_.country_id, ret_.attr);
+      arr_.extend();
+      arr_(1) := ret_;
+      RETURN arr_;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_Handling_SVC.lu_name_, 'C_Country_Data_Handling_SVC', 'Ev_To_Reject', trace_only_ => TRUE);
+   RETURN Base(etag_, country_id_, action_, c_country_data##);
+END Ev_To_Reject;
+
+
+FUNCTION Ev_To_Approve(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr
+IS
+   
+   FUNCTION Base(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, action_ IN VARCHAR2, c_country_data## IN VARCHAR2) RETURN Entity_Small_Drr
+   IS
+      ret_ Entity_Small_Dec;
+      key_ C_Country_Data_Key;
+      arr_ Entity_Small_Drr := Entity_Small_Drr();
+   BEGIN
+      Log_SYS.Init_Method('C_Country_Data_Handling_SVC', 'Ev_To_Approve');
+      ret_.etag := etag_;
+      key_.country_id := country_id_;
+      To_Approve___(ret_.etag, key_, ret_.info, action_);
+      Client_SYS.Set_Item_Value('COUNTRY_ID', key_.country_id, ret_.attr);
+      arr_.extend();
+      arr_(1) := ret_;
+      RETURN arr_;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_Handling_SVC.lu_name_, 'C_Country_Data_Handling_SVC', 'Ev_To_Approve', trace_only_ => TRUE);
+   RETURN Base(etag_, country_id_, action_, c_country_data##);
+END Ev_To_Approve;
+
+
+PROCEDURE Add_To_Attr_From_Rec___ (
+   rec_  IN     C_Country_Data_Rec,
+   attr_ IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      rec_  IN     C_Country_Data_Rec,
+      attr_ IN OUT NOCOPY VARCHAR2 )
+   IS
+   BEGIN
+      IF (rec_.objstate IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('OBJSTATE', rec_.objstate, attr_);
+      END IF;
+      IF (rec_.objgrants IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('OBJGRANTS', rec_.objgrants, attr_);
+      END IF;
+      IF (rec_.country_id IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('COUNTRY_ID', rec_.country_id, attr_);
+      END IF;
+      IF (rec_.name IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('NAME', rec_.name, attr_);
+      END IF;
+      IF (rec_.currency IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('CURRENCY', rec_.currency, attr_);
+      END IF;
+      IF (rec_.national_animal IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('NATIONAL_ANIMAL', rec_.national_animal, attr_);
+      END IF;
+      IF (rec_.national_bird IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('NATIONAL_BIRD', rec_.national_bird, attr_);
+      END IF;
+   END Base;
+
+BEGIN
+   Base(rec_, attr_);
+END Add_To_Attr_From_Rec___;
+
+
+PROCEDURE Add_To_Rec_From_Attr___ (
+   attr_ IN     VARCHAR2,
+   rec_  IN OUT NOCOPY C_Country_Data_Rec )
+IS
+   
+   PROCEDURE Base (
+      attr_ IN     VARCHAR2,
+      rec_  IN OUT NOCOPY C_Country_Data_Rec )
+   IS
+   BEGIN
+      IF (Client_SYS.Item_Exist('OBJSTATE', attr_)) THEN
+         rec_.objstate := Client_SYS.Get_Item_Value('OBJSTATE', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('OBJGRANTS', attr_)) THEN
+         rec_.objgrants := Client_SYS.Get_Item_Value('OBJGRANTS', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('COUNTRY_ID', attr_)) THEN
+         rec_.country_id := Client_SYS.Get_Item_Value('COUNTRY_ID', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('NAME', attr_)) THEN
+         rec_.name := Client_SYS.Get_Item_Value('NAME', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('CURRENCY', attr_)) THEN
+         rec_.currency := Client_SYS.Get_Item_Value('CURRENCY', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('NATIONAL_ANIMAL', attr_)) THEN
+         rec_.national_animal := Client_SYS.Get_Item_Value('NATIONAL_ANIMAL', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('NATIONAL_BIRD', attr_)) THEN
+         rec_.national_bird := Client_SYS.Get_Item_Value('NATIONAL_BIRD', attr_);
+      END IF;
+   END Base;
+
+BEGIN
+   Base(attr_, rec_);
+END Add_To_Rec_From_Attr___;
+
+
+PROCEDURE Add_Keys_To_Rec_From_Attr___ (
+   attr_ IN  VARCHAR2,
+   rec_ IN OUT NOCOPY C_Country_Data_Rec )
+IS
+   
+   PROCEDURE Base (
+      attr_ IN  VARCHAR2,
+      rec_ IN OUT NOCOPY C_Country_Data_Rec )
+   IS
+   BEGIN
+      IF (Client_SYS.Item_Exist('COUNTRY_ID', attr_)) THEN
+         rec_.country_id := Client_SYS.Get_Item_Value('COUNTRY_ID', attr_);
+      END IF;
+   END Base;
+
+BEGIN
+   Base(attr_, rec_);
+END Add_Keys_To_Rec_From_Attr___;
+
+
+FUNCTION Add_To_Rec_From_Default_Copy_Rec___(
+   default_copy_rec_ IN     C_Country_Data_Default_Copy_Rec) RETURN C_Country_Data_Rec
+IS
+   
+   FUNCTION Base(
+      default_copy_rec_ IN     C_Country_Data_Default_Copy_Rec) RETURN C_Country_Data_Rec
+   IS
+      rec_ C_Country_Data_Rec;
+   BEGIN
+      rec_.objstate := default_copy_rec_.objstate;
+      rec_.objgrants := default_copy_rec_.objgrants;
+      rec_.country_id := default_copy_rec_.country_id;
+      rec_.name := default_copy_rec_.name;
+      rec_.currency := default_copy_rec_.currency;
+      rec_.national_animal := default_copy_rec_.national_animal;
+      rec_.national_bird := default_copy_rec_.national_bird;
+      RETURN rec_;
+   END Base;
+
+BEGIN
+   RETURN Base(default_copy_rec_);
+END Add_To_Rec_From_Default_Copy_Rec___;
+
+
+FUNCTION Get_Record_By_Objid___ (
+   objid_ IN VARCHAR2,
+   c_country_data## IN VARCHAR2 ) RETURN C_Country_Data_Rec
+IS
+   
+   FUNCTION Base (
+      objid_ IN VARCHAR2,
+      c_country_data## IN VARCHAR2 ) RETURN C_Country_Data_Rec
+   IS
+      default_copy_rec_ C_Country_Data_Default_Copy_Rec;
+      rec_ C_Country_Data_Rec;
+   BEGIN
+      SELECT
+         NULL objstate,
+         NULL objgrants,
+         country_id country_id,
+         name name,
+         currency currency,
+         national_animal national_animal,
+         national_bird national_bird   INTO default_copy_rec_
+      FROM C_COUNTRY_DATA
+      WHERE
+       objid = objid_;
+   
+      rec_ := Add_To_Rec_From_Default_Copy_Rec___(default_copy_rec_);
+      RETURN rec_;
+   EXCEPTION
+      WHEN NO_DATA_FOUND THEN
+         Error_SYS.Record_Not_Exist(lu_name_);
+   END Base;
+
+BEGIN
+   RETURN Base(objid_, c_country_data##);
+END Get_Record_By_Objid___;
+
+
+PROCEDURE Get_Objid_Objversion___ (
+   objid_         OUT VARCHAR2,
+   objversion_    OUT VARCHAR2,
+   key_        IN     C_Country_Data_Key )
+IS
+   
+   PROCEDURE Base (
+      objid_         OUT VARCHAR2,
+      objversion_    OUT VARCHAR2,
+      key_        IN     C_Country_Data_Key )
+   IS
+   BEGIN
+      SELECT objid, objversion
+         INTO  objid_, objversion_
+         FROM  C_COUNTRY_DATA
+         WHERE country_id = key_.country_id;
+   EXCEPTION
+      WHEN NO_DATA_FOUND THEN
+         Error_SYS.Odp_Record_Not_Exist(C_Country_Data_API.lu_name_);
+   END Base;
+
+BEGIN
+   Base(objid_, objversion_, key_);
+END Get_Objid_Objversion___;
+
+
+PROCEDURE CRUD_Default___ (
+   key_  IN     C_Country_Data_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      key_  IN     C_Country_Data_Key,
+      attr_ IN OUT NOCOPY VARCHAR2,
+      info_    OUT VARCHAR2 )
+   IS
+      rec_        C_Country_Data_Rec;
+      objid_      VARCHAR2(2000);
+      objversion_ VARCHAR2(2000);
+   BEGIN
+      C_Country_Data_API.New__(info_, objid_, objversion_, attr_, 'PREPARE');
+      Add_To_Rec_From_Attr___(attr_, rec_);
+      CRUD_Default___(rec_);
+      Add_To_Attr_From_Rec___(rec_, attr_);
+   END Base;
+
+BEGIN
+   Base(key_, attr_, info_);
+END CRUD_Default___;
+
+
+PROCEDURE CRUD_Default___ (
+   rec_  IN OUT NOCOPY C_Country_Data_Rec )
+IS
+   
+   PROCEDURE Base (
+      rec_  IN OUT NOCOPY C_Country_Data_Rec )
+   IS
+   BEGIN
+       NULL;
+   END Base;
+
+BEGIN
+   Base(rec_);
+END CRUD_Default___;
+
+
+--@IgnoreMissingSysinit
+PROCEDURE CRUD_Default_Copy___ (
+   objid_  IN     VARCHAR2,
+   key_    IN     C_Country_Data_Key,
+   values_ IN     Copy_Values_Rec,
+   attr_      OUT VARCHAR2,
+   info_      OUT VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      objid_  IN     VARCHAR2,
+      key_    IN     C_Country_Data_Key,
+      values_ IN     Copy_Values_Rec,
+      attr_      OUT VARCHAR2,
+      info_      OUT VARCHAR2 )
+   IS
+      rec_            C_Country_Data_Rec;
+      default_dec_    Entity_Small_Dec;
+   BEGIN
+      IF objid_ IS NOT NULL THEN
+         rec_ := Get_Record_By_Objid___(objid_, c_country_data## => '');
+      END IF;
+      Add_To_Rec_From_Attr___(values_.modified_source, rec_);
+      SELECT * INTO default_dec_ FROM TABLE(C_Country_Data_Handling_SVC.CRUD_Default('', c_country_data## => ''));
+      Client_SYS.Merge_Info(default_dec_.info);
+      Add_Keys_To_Rec_From_Attr___(default_dec_.attr, rec_);
+      attr_ := default_dec_.attr;
+      CRUD_Default_Copy___(rec_);
+      Add_To_Attr_From_Rec___(rec_, attr_);
+      info_ := Client_SYS.Get_All_Info();
+   END Base;
+
+BEGIN
+   Base(objid_, key_, values_, attr_, info_);
+END CRUD_Default_Copy___;
+
+
+PROCEDURE CRUD_Default_Copy___ (
+   rec_  IN OUT NOCOPY C_Country_Data_Rec )
+IS
+   
+   PROCEDURE Base (
+      rec_  IN OUT NOCOPY C_Country_Data_Rec )
+   IS
+   BEGIN
+       NULL;
+   END Base;
+
+BEGIN
+   Base(rec_);
+END CRUD_Default_Copy___;
+
+
+PROCEDURE CRUD_Create___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN OUT NOCOPY C_Country_Data_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      etag_ IN OUT NOCOPY VARCHAR2,
+      key_  IN OUT NOCOPY C_Country_Data_Key,
+      attr_ IN OUT NOCOPY VARCHAR2,
+      info_    OUT VARCHAR2,
+      action_ IN VARCHAR2 )
+   IS
+      objid_      VARCHAR2(2000);
+      objversion_ VARCHAR2(2000);
+   BEGIN
+      C_Country_Data_API.New__(info_, objid_, objversion_, attr_, action_);
+      IF (action_ = 'DO') THEN
+      etag_ := Get_Etag___(objid_, objversion_);
+      SELECT country_id
+         INTO key_.country_id
+         FROM C_COUNTRY_DATA
+         WHERE objid = objid_;
+      END IF;
+   END Base;
+
+BEGIN
+   Base(etag_, key_, attr_, info_, action_);
+END CRUD_Create___;
+
+
+PROCEDURE CRUD_Update___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN OUT NOCOPY C_Country_Data_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      etag_ IN OUT NOCOPY VARCHAR2,
+      key_  IN OUT NOCOPY C_Country_Data_Key,
+      attr_ IN OUT NOCOPY VARCHAR2,
+      info_    OUT VARCHAR2,
+      action_ IN VARCHAR2 )
+   IS
+      objid_               VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+      objversion_          VARCHAR2(2000) := Get_Objversion_From_Etag___(etag_);
+      objid_from_key_      VARCHAR2(2000);
+      objversion_from_key_ VARCHAR2(2000);
+   BEGIN
+      IF (etag_ IS NULL) THEN
+         Error_SYS.System_General('ODATA_TO_PLSQL_PROTOCOL: ETag must have a value');
+      END IF;
+      Get_Objid_Objversion___(objid_from_key_, objversion_from_key_, key_);
+      IF (etag_ = '*') THEN
+         objid_ := objid_from_key_;
+         objversion_ := objversion_from_key_;
+      ELSIF (objid_ IS NULL OR objid_from_key_ != objid_) THEN
+         Error_SYS.Record_General(lu_name_,'ETAG_INCORRECT: ETag is incorrect');
+      END IF;
+      C_Country_Data_API.Modify__(info_, objid_, objversion_, attr_, action_);
+      etag_ := Get_Etag___(objid_, objversion_);
+   END Base;
+
+BEGIN
+   Base(etag_, key_, attr_, info_, action_);
+END CRUD_Update___;
+
+
+PROCEDURE CRUD_Delete___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Country_Data_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      etag_ IN OUT NOCOPY VARCHAR2,
+      key_  IN     C_Country_Data_Key,
+      info_    OUT VARCHAR2,
+      action_ IN VARCHAR2 )
+   IS
+      objid_               VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+      objversion_          VARCHAR2(2000) := Get_Objversion_From_Etag___(etag_);
+      objid_from_key_      VARCHAR2(2000);
+      objversion_from_key_ VARCHAR2(2000);
+   BEGIN
+      IF (etag_ IS NULL) THEN
+         Error_SYS.System_General('ODATA_TO_PLSQL_PROTOCOL: ETag must have a value');
+      END IF;
+      Get_Objid_Objversion___(objid_from_key_, objversion_from_key_, key_);
+      IF (etag_ = '*') THEN
+         objid_ := objid_from_key_;
+         objversion_ := objversion_from_key_;
+      ELSIF (objid_from_key_ != objid_) THEN
+         Error_SYS.Record_General(lu_name_,'ETAG_INCORRECT: ETag is incorrect');
+      END IF;
+      C_Country_Data_API.Remove__(info_, objid_, objversion_, action_);
+      etag_ := NULL;
+   END Base;
+
+BEGIN
+   Base(etag_, key_, info_, action_);
+END CRUD_Delete___;
+
+
+PROCEDURE To_Planned___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Country_Data_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      etag_ IN OUT NOCOPY VARCHAR2,
+      key_  IN     C_Country_Data_Key,
+      info_    OUT VARCHAR2,
+      action_ IN VARCHAR2 )
+   IS
+      objid_               VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+      objversion_          VARCHAR2(2000) := Get_Objversion_From_Etag___(etag_);
+      attr_                VARCHAR2(4000);
+      objid_from_key_      VARCHAR2(2000);
+      objversion_from_key_ VARCHAR2(2000);
+   BEGIN
+      IF (etag_ IS NULL) THEN
+         Error_SYS.System_General('ODATA_TO_PLSQL_PROTOCOL: ETag must have a value');
+      END IF;
+      Get_Objid_Objversion___(objid_from_key_, objversion_from_key_, key_);
+      IF (etag_ = '*') THEN
+         objid_:= objid_from_key_;
+         objversion_ := objversion_from_key_;
+      ELSIF (objid_from_key_ != objid_) THEN
+         Error_SYS.Record_General(lu_name_,'ETAG_INCORRECT: ETag is incorrect');
+      END IF;
+      Client_SYS.Clear_Attr(attr_);
+      C_Country_Data_API.To_Planned__(info_, objid_, objversion_, attr_, action_);
+      etag_ := Get_Etag___(objid_, objversion_);
+   END Base;
+
+BEGIN
+   Base(etag_, key_, info_, action_);
+END To_Planned___;
+
+
+PROCEDURE To_Release___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Country_Data_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      etag_ IN OUT NOCOPY VARCHAR2,
+      key_  IN     C_Country_Data_Key,
+      info_    OUT VARCHAR2,
+      action_ IN VARCHAR2 )
+   IS
+      objid_               VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+      objversion_          VARCHAR2(2000) := Get_Objversion_From_Etag___(etag_);
+      attr_                VARCHAR2(4000);
+      objid_from_key_      VARCHAR2(2000);
+      objversion_from_key_ VARCHAR2(2000);
+   BEGIN
+      IF (etag_ IS NULL) THEN
+         Error_SYS.System_General('ODATA_TO_PLSQL_PROTOCOL: ETag must have a value');
+      END IF;
+      Get_Objid_Objversion___(objid_from_key_, objversion_from_key_, key_);
+      IF (etag_ = '*') THEN
+         objid_:= objid_from_key_;
+         objversion_ := objversion_from_key_;
+      ELSIF (objid_from_key_ != objid_) THEN
+         Error_SYS.Record_General(lu_name_,'ETAG_INCORRECT: ETag is incorrect');
+      END IF;
+      Client_SYS.Clear_Attr(attr_);
+      C_Country_Data_API.To_Release__(info_, objid_, objversion_, attr_, action_);
+      etag_ := Get_Etag___(objid_, objversion_);
+   END Base;
+
+BEGIN
+   Base(etag_, key_, info_, action_);
+END To_Release___;
+
+
+PROCEDURE To_Reject___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Country_Data_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      etag_ IN OUT NOCOPY VARCHAR2,
+      key_  IN     C_Country_Data_Key,
+      info_    OUT VARCHAR2,
+      action_ IN VARCHAR2 )
+   IS
+      objid_               VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+      objversion_          VARCHAR2(2000) := Get_Objversion_From_Etag___(etag_);
+      attr_                VARCHAR2(4000);
+      objid_from_key_      VARCHAR2(2000);
+      objversion_from_key_ VARCHAR2(2000);
+   BEGIN
+      IF (etag_ IS NULL) THEN
+         Error_SYS.System_General('ODATA_TO_PLSQL_PROTOCOL: ETag must have a value');
+      END IF;
+      Get_Objid_Objversion___(objid_from_key_, objversion_from_key_, key_);
+      IF (etag_ = '*') THEN
+         objid_:= objid_from_key_;
+         objversion_ := objversion_from_key_;
+      ELSIF (objid_from_key_ != objid_) THEN
+         Error_SYS.Record_General(lu_name_,'ETAG_INCORRECT: ETag is incorrect');
+      END IF;
+      Client_SYS.Clear_Attr(attr_);
+      C_Country_Data_API.To_Reject__(info_, objid_, objversion_, attr_, action_);
+      etag_ := Get_Etag___(objid_, objversion_);
+   END Base;
+
+BEGIN
+   Base(etag_, key_, info_, action_);
+END To_Reject___;
+
+
+PROCEDURE To_Approve___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Country_Data_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      etag_ IN OUT NOCOPY VARCHAR2,
+      key_  IN     C_Country_Data_Key,
+      info_    OUT VARCHAR2,
+      action_ IN VARCHAR2 )
+   IS
+      objid_               VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+      objversion_          VARCHAR2(2000) := Get_Objversion_From_Etag___(etag_);
+      attr_                VARCHAR2(4000);
+      objid_from_key_      VARCHAR2(2000);
+      objversion_from_key_ VARCHAR2(2000);
+   BEGIN
+      IF (etag_ IS NULL) THEN
+         Error_SYS.System_General('ODATA_TO_PLSQL_PROTOCOL: ETag must have a value');
+      END IF;
+      Get_Objid_Objversion___(objid_from_key_, objversion_from_key_, key_);
+      IF (etag_ = '*') THEN
+         objid_:= objid_from_key_;
+         objversion_ := objversion_from_key_;
+      ELSIF (objid_from_key_ != objid_) THEN
+         Error_SYS.Record_General(lu_name_,'ETAG_INCORRECT: ETag is incorrect');
+      END IF;
+      Client_SYS.Clear_Attr(attr_);
+      C_Country_Data_API.To_Approve__(info_, objid_, objversion_, attr_, action_);
+      etag_ := Get_Etag___(objid_, objversion_);
+   END Base;
+
+BEGIN
+   Base(etag_, key_, info_, action_);
+END To_Approve___;
+
+-----------------------------------------------------------------------------
+-------------------- HELPER METHODS -----------------------------------------
+-----------------------------------------------------------------------------
+
+FUNCTION Get_Objid_From_Etag___ (
+   etag_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      etag_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+      delim_pos_ INTEGER := instr(etag_, ':');
+   BEGIN
+      RETURN substr(etag_, 4, delim_pos_-4);
+   END Base;
+
+BEGIN
+   RETURN Base(etag_);
+END Get_Objid_From_Etag___;
+
+
+FUNCTION Get_Objversion_From_Etag___ (
+   etag_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      etag_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+      delim_pos_ INTEGER := instr(etag_, ':');
+   BEGIN
+      RETURN substr(etag_, delim_pos_+1, length(etag_)-delim_pos_-1);
+   END Base;
+
+BEGIN
+   RETURN Base(etag_);
+END Get_Objversion_From_Etag___;
+
+
+FUNCTION Get_Etag___ (
+   objid_      IN VARCHAR2,
+   objversion_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      objid_      IN VARCHAR2,
+      objversion_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+   BEGIN
+      RETURN 'W/"'||objid_||':'||objversion_||'"';
+   END Base;
+
+BEGIN
+   RETURN Base(objid_, objversion_);
+END Get_Etag___;
+
+
+FUNCTION Combine_Value_Unit___ (
+   value_ IN VARCHAR2,
+   unit_  IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      value_ IN VARCHAR2,
+      unit_  IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+   BEGIN
+      IF (value_ IS NULL) THEN
+         RETURN NULL;
+      ELSE
+         RETURN value_||'|'||unit_;
+      END IF;
+   END Base;
+
+BEGIN
+   RETURN Base(value_, unit_);
+END Combine_Value_Unit___;
+
+
+PROCEDURE Cf_CRUD___(
+   lu_name_   IN     VARCHAR2,
+   lu_type_   IN     VARCHAR2,
+   info_         OUT VARCHAR2,
+   objid_     IN     VARCHAR2,
+   attr_cf_   IN OUT NOCOPY VARCHAR2,
+   attr_      IN     VARCHAR2,
+   action_    IN     VARCHAR2,
+   operation_ IN     VARCHAR2)
+IS
+   
+   PROCEDURE Base(
+      lu_name_   IN     VARCHAR2,
+      lu_type_   IN     VARCHAR2,
+      info_         OUT VARCHAR2,
+      objid_     IN     VARCHAR2,
+      attr_cf_   IN OUT NOCOPY VARCHAR2,
+      attr_      IN     VARCHAR2,
+      action_    IN     VARCHAR2,
+      operation_ IN     VARCHAR2)
+   IS
+   BEGIN
+      Custom_Object_Proxy_SYS.Cf_Crud(lu_name_, lu_type_, info_, objid_, attr_cf_, attr_, action_, operation_);
+   END Base;
+
+BEGIN
+   Base(lu_name_, lu_type_, info_, objid_, attr_cf_, attr_, action_, operation_);
+END Cf_CRUD___;
+
+-----------------------------------------------------------------------------
+-------------------- CONVERSION METHODS -------------------------------------
+-----------------------------------------------------------------------------
+
+FUNCTION To_Ret____ (
+   rec_ IN BOOLEAN ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      rec_ IN BOOLEAN ) RETURN VARCHAR2
+   IS
+   BEGIN
+      RETURN (CASE rec_ WHEN TRUE THEN 'TRUE' WHEN FALSE THEN 'FALSE' ELSE NULL END);
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   rec_ IN DATE ) RETURN DATE
+IS
+   
+   FUNCTION Base (
+      rec_ IN DATE ) RETURN DATE
+   IS
+   BEGIN
+      RETURN rec_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   rec_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      rec_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+   BEGIN
+      RETURN rec_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   rec_ IN CLOB ) RETURN CLOB
+IS
+   
+   FUNCTION Base (
+      rec_ IN CLOB ) RETURN CLOB
+   IS
+   BEGIN
+      RETURN rec_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   rec_ IN BLOB ) RETURN BLOB
+IS
+   
+   FUNCTION Base (
+      rec_ IN BLOB ) RETURN BLOB
+   IS
+   BEGIN
+      RETURN rec_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   rec_ IN Stream_Data_Rec ) RETURN Stream_Data_Ret
+IS
+   
+   FUNCTION Base (
+      rec_ IN Stream_Data_Rec ) RETURN Stream_Data_Ret
+   IS
+      ret_ Stream_Data_Ret;
+   BEGIN
+      ret_.file_name := To_Ret____(rec_.file_name);
+      ret_.mime_type := To_Ret____(rec_.mime_type);
+      ret_.stream_data := To_Ret____(rec_.stream_data);
+      RETURN ret_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   arr_ IN Stream_Data_Arr ) RETURN Stream_Data_Art
+IS
+   
+   FUNCTION Base (
+      arr_ IN Stream_Data_Arr ) RETURN Stream_Data_Art
+   IS
+      ret_ Stream_Data_Art;
+   BEGIN
+         IF (arr_.count > 0) THEN
+            FOR i IN arr_.first .. arr_.last LOOP
+            ret_.extend;
+            ret_(ret_.last) := To_Ret____(arr_(i));
+            END LOOP;
+         END IF;
+         RETURN ret_;
+   END Base;
+
+BEGIN
+   RETURN Base(arr_);
+END To_Ret____;
+
+
+FUNCTION To_Boolean____ (
+   rec_ IN VARCHAR2 ) RETURN BOOLEAN
+IS
+   
+   FUNCTION Base (
+      rec_ IN VARCHAR2 ) RETURN BOOLEAN
+   IS
+   
+      FUNCTION Base (
+         rec_ IN VARCHAR2 ) RETURN BOOLEAN
+      IS
+      BEGIN
+         RETURN (CASE rec_ WHEN 'TRUE' THEN TRUE WHEN 'FALSE' THEN FALSE ELSE NULL END);
+      END Base;
+   
+   BEGIN
+      RETURN Base(rec_);
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Boolean____;
+
+
+FUNCTION To_Boolean_Arr____ (
+   arr_ IN Text_Arr ) RETURN Boolean_Arr
+IS
+   
+   FUNCTION Base (
+      arr_ IN Text_Arr ) RETURN Boolean_Arr
+   IS
+   
+      FUNCTION Base (
+         arr_ IN Text_Arr ) RETURN Boolean_Arr
+      IS
+         ret_ Boolean_Arr := Boolean_Arr();
+      BEGIN
+         IF (arr_.count > 0) THEN
+            FOR i IN arr_.first .. arr_.last LOOP
+            ret_.extend;
+            ret_(ret_.last) := To_Boolean____(arr_(i));
+            END LOOP;
+         END IF;
+         RETURN ret_;
+      END Base;
+   
+   BEGIN
+      RETURN Base(arr_);
+   END Base;
+
+BEGIN
+   RETURN Base(arr_);
+END To_Boolean_Arr____;
+
+END C_Country_Data_Handling_SVC;
+-- [END IFS COMPLETE BLOCK]
+/
+SHOW ERROR
+
+GRANT EXECUTE ON C_Country_Data_Handling_SVC TO IFSSYS
+/
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+DECLARE
+   projection_ VARCHAR2(250) := 'CCountryDataHandling';
+BEGIN
+   Fnd_Projection_API.Create_Or_Replace(projection_, description_ => 'Put some useful description here ...', categories_ => 'Users', component_ => 'PRAC', layer_  => 'Core', plsql_package_ => 'C_COUNTRY_DATA_HANDLING_SVC', api_class_ => 'Standard', deprecated_ => 'FALSE');
+   Fnd_Proj_Entity_API.Create_Or_Replace(projection_, 'CCountryData', 'CRUD', 'C_COUNTRY_DATA', 'CCountryData', 'Main', 'FALSE');
+   Fnd_Proj_Ent_Action_API.Create_Or_Replace(projection_, 'CCountryData', 'ToPlanned');
+   Fnd_Proj_Ent_Action_API.Create_Or_Replace(projection_, 'CCountryData', 'ToRelease');
+   Fnd_Proj_Ent_Action_API.Create_Or_Replace(projection_, 'CCountryData', 'ToReject');
+   Fnd_Proj_Ent_Action_API.Create_Or_Replace(projection_, 'CCountryData', 'ToApprove');
+   Fnd_Proj_Entityset_API.Create_Or_Replace(projection_, 'CCountryHandlingSet', 'Entity', 'CCountryData');
+
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------------- REFRESH DICTIONARY CACHE -------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+BEGIN
+    Dictionary_SYS.Refresh_Odata_Projection_Cache('CCountryDataHandling');
+END;
+-- [END IFS COMPLETE BLOCK]
+/

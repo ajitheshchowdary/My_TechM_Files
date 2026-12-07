@@ -1,0 +1,473 @@
+{
+    "name": "CCountryData",
+    "version": "1450125173:-2086494837",
+    "projection": {
+        "name": "CCountryDataHandling",
+        "service": "CCountryDataHandling.svc",
+        "version": "-2086494837",
+        "contains": {
+            "CCountryHandlingSet": {
+                "name": "CCountryHandlingSet",
+                "entity": "CCountryData",
+                "array": true,
+                "defaultfilter": false
+            }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entityset_Metadata:{
+        "Projection": "CCountryDataHandling",
+        "Lu": [
+            "CCountryData"
+        ]
+    }]#]
+        },
+        "enumerations": {
+            "CCountryDataState": {
+                "name": "CCountryDataState",
+                "values": [
+                    "Planned",
+                    "Released",
+                    "Rejected",
+                    "Approved"
+                ],
+                "labels": [
+                    {
+                        "value": "Planned",
+                        "label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__('Planned'):Planned]#]"
+                    },
+                    {
+                        "value": "Released",
+                        "label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__('Released'):Released]#]"
+                    },
+                    {
+                        "value": "Rejected",
+                        "label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__('Rejected'):Rejected]#]"
+                    },
+                    {
+                        "value": "Approved",
+                        "label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__('Approved'):Approved]#]"
+                    }
+                ]
+            }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Enumeration_Metadata:{
+        "Projection": "CCountryDataHandling",
+        "Lu": [
+            "CCountryData"
+        ]
+    }]#]
+        },
+        "entities": {
+            "CCountryData": {
+                "name": "CCountryData",
+                "hasETag": true,
+                "hasKeys": true,
+                "CRUD": "Create,Read,Update,Delete",
+                "luname": "CCountryData",
+                "ludependencies": [
+                    "CCountryData"
+                ],
+                "keys": [
+                    "CountryId"
+                ],
+                "attributes": {
+                    "Objstate": {
+                        "datatype": "Enumeration",
+                        "size": 50,
+                        "subtype": "CCountryDataState",
+                        "keygeneration": "Server",
+                        "required": false,
+                        "editable": false,
+                        "updatable": false,
+                        "insertable": false,
+                        "unbound": false,
+                        "multiselect": false
+                    },
+                    "Objgrants": {
+                        "datatype": "Text",
+                        "size": 2000,
+                        "keygeneration": "Server",
+                        "required": false,
+                        "editable": false,
+                        "updatable": false,
+                        "insertable": false,
+                        "unbound": false,
+                        "multiselect": false
+                    },
+                    "CountryId": {
+                        "datatype": "Text",
+                        "size": 20,
+                        "keygeneration": "User",
+                        "required": true,
+                        "editable": {
+        "==": [
+            {
+                "var": "record.etag"
+            },
+            null
+        ]
+    },
+                        "updatable": false,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    },
+                    "Name": {
+                        "datatype": "Text",
+                        "size": 40,
+                        "keygeneration": "User",
+                        "required": true,
+                        "editable": {
+        "==": [
+            {
+                "var": "record.etag"
+            },
+            null
+        ]
+    },
+                        "updatable": false,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    },
+                    "Currency": {
+                        "datatype": "Text",
+                        "size": 20,
+                        "keygeneration": "User",
+                        "required": true,
+                        "editable": {
+        "==": [
+            {
+                "var": "record.etag"
+            },
+            null
+        ]
+    },
+                        "updatable": false,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    },
+                    "NationalAnimal": {
+                        "datatype": "Text",
+                        "size": 30,
+                        "keygeneration": "User",
+                        "required": false,
+                        "editable": true,
+                        "updatable": true,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    },
+                    "NationalBird": {
+                        "datatype": "Text",
+                        "size": 30,
+                        "keygeneration": "User",
+                        "required": false,
+                        "editable": true,
+                        "updatable": true,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{
+        "Projection": "CCountryDataHandling",
+        "Lu": "CCountryData",
+        "View": "C_COUNTRY_DATA"
+    }]#]
+                },
+                "references": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CCountryDataHandling","Lu":"CCountryData"}]#]
+                },
+                "arrays": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CCountryDataHandling","Entity":"CCountryData","Lu":"CCountryData"}]#]
+                },
+                "actions": {
+                    "ToPlanned": {
+                        "name": "ToPlanned",
+                        "ludependencies": [
+                        ],
+                        "StateTransition": true
+                    },
+                    "ToRelease": {
+                        "name": "ToRelease",
+                        "ludependencies": [
+                        ],
+                        "StateTransition": true
+                    },
+                    "ToReject": {
+                        "name": "ToReject",
+                        "ludependencies": [
+                        ],
+                        "StateTransition": true
+                    },
+                    "ToApprove": {
+                        "name": "ToApprove",
+                        "ludependencies": [
+                        ],
+                        "StateTransition": true
+                    }
+                },
+                "functions": {
+                },
+                "defaultcopyapplicable": true
+            }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Type_Metadata:{
+        "Projection": "CCountryDataHandling",
+        "Lu": [
+            "CCountryData"
+        ]
+    }]#]
+        },
+        "structures": {
+            "CCountryDataCopyValues$": {
+                "name": "CCountryDataCopyValues$",
+                "attributes": {
+                    "ModifiedSource": {
+                        "datatype": "Entity",
+                        "subtype": "CCountryData",
+                        "required": false,
+                        "editable": true,
+                        "updatable": true,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    }
+                },
+                "references": {
+                },
+                "arrays": {
+                }
+            }
+        },
+        "actions": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Action_Metadata:{
+        "Projection": "CCountryDataHandling"
+    }]#]
+        },
+        "functions": {
+        },
+        "objectconnections": [#[metacallback:Dynamic_Reference_Metadata_API.Get_Json_Entities_:CCountryData]#]
+    },
+    "component": "PRAC",
+    "layout": {
+        "groups": {
+            "CCountryGroup": {
+                "name": "CCountryGroup",
+                "label": "[#[translatesys:Group Box:CCountryData.group.CCountryGroup.$this:$this:WEB:C Country Group]#]",
+                "entity": "CCountryData",
+                "content": [
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "NationalAnimal",
+                            "attribute": "NationalAnimal",
+                            "control": "field",
+                            "entity": "CCountryData",
+                            "label": "[#[translatesys:Data Field:CCountryData.group.CCountryGroup.groupcontent.field.NationalAnimal:NationalAnimal:WEB:National Animal]#]",
+                            "translationKey": "CCountryData.group.CCountryGroup.groupcontent.field.NationalAnimal",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 30,
+                            "editable": true,
+                            "required": false
+                        }
+                    },
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "NationalBird",
+                            "attribute": "NationalBird",
+                            "control": "field",
+                            "entity": "CCountryData",
+                            "label": "[#[translatesys:Data Field:CCountryData.group.CCountryGroup.groupcontent.field.NationalBird:NationalBird:WEB:National Bird]#]",
+                            "translationKey": "CCountryData.group.CCountryGroup.groupcontent.field.NationalBird",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 30,
+                            "editable": true,
+                            "required": false
+                        }
+                    }
+                ]
+            }
+        },
+        "lists": {
+            "CCountryDataLovList": {
+                "name": "CCountryDataLovList",
+                "label": "",
+                "entity": "CCountryData",
+                "content": [
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "CountryId",
+                            "attribute": "CountryId",
+                            "control": "static",
+                            "entity": "CCountryData",
+                            "label": "[#[translatesys:Data Field:CCountryData.list.CCountryDataLovList.listcontent.static.CountryId:CountryId:WEB:Country Id]#]",
+                            "translationKey": "CCountryData.list.CCountryDataLovList.listcontent.static.CountryId",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 20,
+                            "editable": false,
+                            "required": false
+                        }
+                    },
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "Objstate",
+                            "attribute": "Objstate",
+                            "control": "badge",
+                            "entity": "CCountryData",
+                            "label": "[#[translatesys:Data Field:CCountryData.list.CCountryDataLovList.listcontent.badge.Objstate:Objstate:WEB:Validity]#]",
+                            "translationKey": "CCountryData.list.CCountryDataLovList.listcontent.badge.Objstate",
+                            "showlabel": false,
+                            "style": "TextOnly",
+                            "datatype": "Enumeration",
+                            "enumeration": "CCountryDataState",
+                            "array": false,
+                            "maxlength": 50,
+                            "editable": false,
+                            "required": false
+                        }
+                    }
+                ]
+            },
+            "CCountryList": {
+                "name": "CCountryList",
+                "label": "[#[translatesys:Table Window:CCountryData.list.CCountryList.$this:$this:WEB:C Country List]#]",
+                "entity": "CCountryData",
+                "content": [
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "CountryId",
+                            "attribute": "CountryId",
+                            "control": "field",
+                            "entity": "CCountryData",
+                            "label": "[#[translatesys:Data Field:CCountryData.list.CCountryList.listcontent.field.CountryId:CountryId:WEB:Country Id]#]",
+                            "translationKey": "CCountryData.list.CCountryList.listcontent.field.CountryId",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 20,
+                            "editable": {
+                                "==": [
+                                    {
+                                        "var": "record.etag"
+                                    },
+                                    null
+                                ]
+                            },
+                            "required": true
+                        }
+                    }
+                ]
+            },
+            "CCountryDataList": {
+                "name": "CCountryDataList",
+                "label": "[#[translatesys:Table Window:CCountryData.list.CCountryDataList.$this:$this:WEB:C Country Data List]#]",
+                "entity": "CCountryData",
+                "content": [
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "Name",
+                            "attribute": "Name",
+                            "control": "field",
+                            "entity": "CCountryData",
+                            "label": "[#[translatesys:Data Field:CCountryData.list.CCountryDataList.listcontent.field.Name:Name:WEB:Name]#]",
+                            "translationKey": "CCountryData.list.CCountryDataList.listcontent.field.Name",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 40,
+                            "editable": {
+                                "==": [
+                                    {
+                                        "var": "record.etag"
+                                    },
+                                    null
+                                ]
+                            },
+                            "required": true
+                        }
+                    },
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "Currency",
+                            "attribute": "Currency",
+                            "control": "field",
+                            "entity": "CCountryData",
+                            "label": "[#[translatesys:Data Field:CCountryData.list.CCountryDataList.listcontent.field.Currency:Currency:WEB:Currency]#]",
+                            "translationKey": "CCountryData.list.CCountryDataList.listcontent.field.Currency",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 20,
+                            "editable": {
+                                "==": [
+                                    {
+                                        "var": "record.etag"
+                                    },
+                                    null
+                                ]
+                            },
+                            "required": true
+                        }
+                    }
+                ]
+            }
+        },
+        "pages": {
+            "CCountryPage": {
+                "name": "CCountryPage",
+                "contextAttributes": [
+                ],
+                "label": "[#[translatesys:Form Window:CCountryData.page.CCountryPage.$this:$this:WEB:Country Details]#]",
+                "content": [
+                    {
+                        "elementType": "tabs",
+                        "name": "tabs0",
+                        "tabs": [
+                            {
+                                "name": "tabs0_0",
+                                "label": "[#[translatesys:Tab:CCountryData.page.CCountryPage.pagecontent.tabs.tabscontent.tab.-726450312:tab:WEB:Country Details]#]",
+                                "content": [
+                                    {
+                                        "elementType": "list",
+                                        "isReference": true,
+                                        "list": "CCountryList",
+                                        "id": "CCountryList"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "tabs0_1",
+                                "label": "[#[translatesys:Tab:CCountryData.page.CCountryPage.pagecontent.tabs.tabscontent.tab.2122698:tab:WEB:Data]#]",
+                                "content": [
+                                    {
+                                        "elementType": "group",
+                                        "isReference": true,
+                                        "group": "CCountryGroup",
+                                        "id": "CCountryGroup"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "tabs0_2",
+                                "label": "[#[translatesys:Tab:CCountryData.page.CCountryPage.pagecontent.tabs.tabscontent.tab.1586273844:tab:WEB:Country Data]#]",
+                                "content": [
+                                    {
+                                        "elementType": "list",
+                                        "isReference": true,
+                                        "list": "CCountryDataList",
+                                        "id": "CCountryDataList"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "warnings": {
+            "warningsEnabled": {
+                "entities": [
+                ],
+                "actions": [
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="PRAC" type="LU" layer="Core">
+   <LogicalUnit name="CCountry">
+      <Text><![CDATA[C Country]]></Text>
+      <View ID="CCountry.C_COUNTRY">
+         <Text><![CDATA[C Country]]></Text>
+         <Column ID="CCountry.C_COUNTRY.COUNTRY_ID">
+            <Text><![CDATA[Country Id]]></Text>
+         </Column>
+         <Column ID="CCountry.C_COUNTRY.NAME">
+            <Text><![CDATA[Name]]></Text>
+         </Column>
+         <Column ID="CCountry.C_COUNTRY.CURRENCY">
+            <Text><![CDATA[Currency]]></Text>
+         </Column>
+         <Column ID="CCountry.C_COUNTRY.NATIONAL_ANIMAL">
+            <Text><![CDATA[National Animal]]></Text>
+         </Column>
+         <Column ID="CCountry.C_COUNTRY.NATIONAL_BIRD">
+            <Text><![CDATA[National Bird]]></Text>
+         </Column>
+         <Column ID="CCountry.C_COUNTRY.STATE">
+            <Text><![CDATA[State]]></Text>
+         </Column>
+      </View>
+      <State ID="Planned">
+         <Position>1</Position>
+         <Text><![CDATA[Planned]]></Text>
+      </State>
+      <State ID="Released">
+         <Position>2</Position>
+         <Text><![CDATA[Released]]></Text>
+      </State>
+      <State ID="Rejected">
+         <Position>3</Position>
+         <Text><![CDATA[Rejected]]></Text>
+      </State>
+      <State ID="Approved">
+         <Position>4</Position>
+         <Text><![CDATA[Approved]]></Text>
+      </State>
+   </LogicalUnit>
+</LogicalUnits>

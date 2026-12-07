@@ -1,0 +1,24 @@
+Secure our Business and Data Privacy Refresher
+
+1. ISG : Information Security Group.
+2. Data Privacy : An individual right to control access, use and retention of personal and sensitive information. To prevent its use that may 
+   violate his/her personal freedom.
+3. Privacy is a fluid concept. They may share to bank and may not share with a website.
+4. Data Privacy Key terms:
+   a) Privacy
+   b) Personal Data
+   c) Personal Identifiable Information & Sensitive Personal Identifiable Information.
+   d) Privacy Laws --Regulations for the use of personal info.
+   e) Data Controller --entity which determines the purpose and means of processing personal data.
+   f) Data Processor --an entity that processes personal data on behalf of a data controller.
+   g) Data subject --individual with whom the data is associated to.
+
+5. TechM 8 data principles
+   a) Processing personal data fairly and lawfully
+   b) Purpose Limitation for Processing Personal Data
+   c) Holding only adequate personal data
+   d) Maintaining accurate personal data
+   e) Retention of Personal Data
+   f) Processed in accordance with Rights of individuals
+   g) Information Security
+   h) Safeguarding personal data legally if transferred outside the European Economic Area.

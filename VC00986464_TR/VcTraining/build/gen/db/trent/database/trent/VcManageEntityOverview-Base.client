@@ -1,0 +1,101 @@
+client    CountryDetailsObj;
+component TRENT;
+layer     Base;
+
+-------------------- TRN COUNTRY --------------------------------------------
+
+
+selector TrnCountrySelector for TrnCountry {
+   label = "${CountryId}";
+   static CountryId;
+}
+
+list TrnCountryLovList for TrnCountry {
+   label = "";
+   static CountryId;
+   static Country;
+}
+-------------------- TRN AREA -----------------------------------------------
+
+
+selector TrnAreaSelector for TrnArea {
+   label = "${AreaId}";
+   static CountryId;
+   static AreaId;
+}
+
+list TrnAreaLovList for TrnArea {
+   label = "";
+   static CountryId;
+   static AreaId;
+   static Area;
+}
+
+-------------------- LOOKUP SUPPORT -----------------------------------------
+
+-------------------- REFERENCE SUPPORT --------------------------------------
+
+-------------------- STANDARD COMMANDS --------------------------------------
+
+@Final
+command Ok {
+   label = "OK";
+   enabled = [true];
+   execute {
+      exit OK;
+   }
+}
+
+@Final
+command Cancel {
+   label = "Cancel";
+   enabled = [true];
+   execute {
+      exit CANCEL;
+   }
+}
+
+@Final
+command Yes {
+   label = "Yes";
+   enabled = [true];
+   execute {
+      exit YES;
+   }
+}
+
+@Final
+command No {
+   label = "No";
+   enabled = [true];
+   execute {
+      exit NO;
+   }
+}
+
+@Final
+command Abort {
+   label = "Abort";
+   enabled = [true];
+   execute {
+      exit ABORT;
+   }
+}
+
+@Final
+command Ignore {
+   label = "Ignore";
+   enabled = [true];
+   execute {
+      exit IGNORE;
+   }
+}
+
+@Final
+command Retry {
+   label = "Retry";
+   enabled = [true];
+   execute {
+      exit RETRY;
+   }
+}

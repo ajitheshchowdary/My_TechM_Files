@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="TRENT" type="LU" layer="Core">
+   <LogicalUnit name="TrnCompany">
+      <Text><![CDATA[Trn Company]]></Text>
+      <View ID="TrnCompany.TRN_COMPANY">
+         <Text><![CDATA[Trn Company]]></Text>
+         <Column ID="TrnCompany.TRN_COMPANY.COMPANY_ID">
+            <Text><![CDATA[Company Id]]></Text>
+         </Column>
+         <Column ID="TrnCompany.TRN_COMPANY.NAME">
+            <Text><![CDATA[Name]]></Text>
+         </Column>
+         <Column ID="TrnCompany.TRN_COMPANY.COMMENTS">
+            <Text><![CDATA[Comments]]></Text>
+         </Column>
+         <Column ID="TrnCompany.TRN_COMPANY.CREATION_DATE">
+            <Text><![CDATA[Creation Date]]></Text>
+         </Column>
+      </View>
+   </LogicalUnit>
+</LogicalUnits>

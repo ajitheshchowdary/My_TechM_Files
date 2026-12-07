@@ -1,0 +1,2193 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CCountryData
+--  Type:         EntityWithState
+--  Component:    PRAC
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+-----------------------------------------------------------------------------
+-------------------- API PACKAGE IMPLEMENTATION -----------------------------
+-----------------------------------------------------------------------------
+
+PROMPT Creating C_Country_Data_API implementation
+
+-- [IFS COMPLETE BLOCK PACKAGEBODY C_Country_Data_API]
+CREATE OR REPLACE PACKAGE BODY C_Country_Data_API IS
+
+-----------------------------------------------------------------------------
+-------------------- PRIVATE DECLARATIONS -----------------------------------
+-----------------------------------------------------------------------------
+
+TYPE Indicator_Rec IS RECORD
+  (country_id                     BOOLEAN := FALSE,
+   name                           BOOLEAN := FALSE,
+   currency                       BOOLEAN := FALSE,
+   national_animal                BOOLEAN := FALSE,
+   national_bird                  BOOLEAN := FALSE);
+
+
+-----------------------------------------------------------------------------
+-------------------- IMPLEMENTATION METHOD DECLARATIONS ---------------------
+-----------------------------------------------------------------------------
+
+FUNCTION Key_Message___ (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+FUNCTION Formatted_Key___ (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+PROCEDURE Raise_Too_Many_Rows___ (
+   country_id_ IN VARCHAR2,
+   methodname_ IN VARCHAR2 );
+
+PROCEDURE Raise_Record_Not_Exist___ (
+   country_id_ IN VARCHAR2 );
+
+PROCEDURE Raise_Record_Exist___ (
+   rec_ IN c_country_data_tab%ROWTYPE );
+
+PROCEDURE Raise_Constraint_Violated___ (
+   rec_ IN c_country_data_tab%ROWTYPE,
+   constraint_ IN VARCHAR2 );
+
+PROCEDURE Raise_Item_Format___ (
+   name_ IN VARCHAR2,
+   value_ IN VARCHAR2 );
+
+PROCEDURE Raise_Record_Modified___ (
+   rec_ IN c_country_data_tab%ROWTYPE );
+
+PROCEDURE Raise_Record_Locked___ (
+   country_id_ IN VARCHAR2 );
+
+PROCEDURE Raise_Record_Removed___ (
+   country_id_ IN VARCHAR2 );
+
+FUNCTION Lock_By_Id___ (
+   objid_      IN VARCHAR2,
+   objversion_ IN VARCHAR2 ) RETURN c_country_data_tab%ROWTYPE;
+
+FUNCTION Lock_By_Keys___ (
+   country_id_ IN VARCHAR2) RETURN c_country_data_tab%ROWTYPE;
+
+FUNCTION Lock_By_Keys_Nowait___ (
+   country_id_ IN VARCHAR2) RETURN c_country_data_tab%ROWTYPE;
+
+FUNCTION Get_Object_By_Id___ (
+   objid_ IN VARCHAR2 ) RETURN c_country_data_tab%ROWTYPE;
+
+FUNCTION Get_Object_By_Keys___ (
+   country_id_ IN VARCHAR2 ) RETURN c_country_data_tab%ROWTYPE;
+
+FUNCTION Check_Exist___ (
+   country_id_ IN VARCHAR2 ) RETURN BOOLEAN;
+
+PROCEDURE Get_Version_By_Id___ (
+   objid_      IN     VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2 );
+
+PROCEDURE Get_Id_Version_By_Keys___ (
+   objid_      IN OUT NOCOPY VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2,
+   country_id_ IN VARCHAR2 );
+
+PROCEDURE Unpack___ (
+   newrec_   IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   indrec_   IN OUT NOCOPY Indicator_Rec,
+   attr_     IN OUT NOCOPY VARCHAR2 );
+
+FUNCTION Pack___ (
+   rec_ IN c_country_data_tab%ROWTYPE ) RETURN VARCHAR2;
+
+FUNCTION Pack___ (
+   rec_ IN c_country_data_tab%ROWTYPE,
+   indrec_ IN Indicator_Rec ) RETURN VARCHAR2;
+
+FUNCTION Pack_Table___ (
+   rec_ IN c_country_data_tab%ROWTYPE ) RETURN VARCHAR2;
+
+FUNCTION Public_To_Table___ (
+   public_ IN Public_Rec ) RETURN c_country_data_tab%ROWTYPE;
+
+FUNCTION Table_To_Public___ (
+   rec_ IN c_country_data_tab%ROWTYPE ) RETURN Public_Rec;
+
+PROCEDURE Reset_Indicator_Rec___ (
+   indrec_ IN OUT NOCOPY Indicator_Rec );
+
+FUNCTION Get_Indicator_Rec___ (
+   rec_ IN c_country_data_tab%ROWTYPE ) RETURN Indicator_Rec;
+
+FUNCTION Get_Indicator_Rec___ (
+   oldrec_ IN c_country_data_tab%ROWTYPE,
+   newrec_ IN c_country_data_tab%ROWTYPE ) RETURN Indicator_Rec;
+
+PROCEDURE Check_Common___ (
+   oldrec_ IN     c_country_data_tab%ROWTYPE,
+   newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   indrec_ IN OUT NOCOPY Indicator_Rec,
+   attr_   IN OUT NOCOPY VARCHAR2 );
+
+PROCEDURE Prepare_Insert___ (
+   attr_ IN OUT NOCOPY VARCHAR2 );
+
+PROCEDURE Check_Insert___ (
+   newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   indrec_ IN OUT NOCOPY Indicator_Rec,
+   attr_   IN OUT NOCOPY VARCHAR2 );
+
+PROCEDURE Insert___ (
+   objid_      OUT    VARCHAR2,
+   objversion_ OUT    VARCHAR2,
+   newrec_     IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   attr_       IN OUT NOCOPY VARCHAR2 );
+
+PROCEDURE Prepare_New___ (
+   newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE );
+
+PROCEDURE New___ (
+   newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE );
+
+PROCEDURE Check_Update___ (
+   oldrec_ IN     c_country_data_tab%ROWTYPE,
+   newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   indrec_ IN OUT NOCOPY Indicator_Rec,
+   attr_   IN OUT NOCOPY VARCHAR2 );
+
+PROCEDURE Update___ (
+   objid_      IN     VARCHAR2,
+   oldrec_     IN     c_country_data_tab%ROWTYPE,
+   newrec_     IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2,
+   by_keys_    IN     BOOLEAN DEFAULT FALSE );
+
+PROCEDURE Modify___ (
+   newrec_         IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   lock_mode_wait_ IN     BOOLEAN DEFAULT TRUE );
+
+PROCEDURE Check_Delete___ (
+   remrec_ IN c_country_data_tab%ROWTYPE );
+
+PROCEDURE Delete___ (
+   objid_  IN VARCHAR2,
+   remrec_ IN c_country_data_tab%ROWTYPE );
+
+PROCEDURE Delete___ (
+   remrec_ IN c_country_data_tab%ROWTYPE );
+
+PROCEDURE Remove___ (
+   remrec_         IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   lock_mode_wait_ IN     BOOLEAN DEFAULT TRUE );
+
+FUNCTION Get_Db_Values___ RETURN VARCHAR2 DETERMINISTIC;
+
+FUNCTION Get_Client_Values___ RETURN VARCHAR2 DETERMINISTIC;
+
+PROCEDURE Finite_State_Set___ (
+   rec_   IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   state_ IN     VARCHAR2 );
+
+PROCEDURE Finite_State_Machine___ (
+   rec_   IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   event_ IN     VARCHAR2,
+   attr_  IN OUT NOCOPY VARCHAR2 );
+
+PROCEDURE Finite_State_Add_To_Attr___ (
+   rec_  IN     c_country_data_tab%ROWTYPE,
+   attr_ IN OUT NOCOPY VARCHAR2 );
+
+PROCEDURE Finite_State_Init___ (
+   rec_  IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   attr_ IN OUT NOCOPY VARCHAR2 );
+
+-----------------------------------------------------------------------------
+-------------------- BASE METHODS -------------------------------------------
+-----------------------------------------------------------------------------
+
+--@IgnoreMissingSysinit
+FUNCTION Get_Key_By_Rowkey (
+   rowkey_ IN VARCHAR2 ) RETURN c_country_data_tab%ROWTYPE
+IS
+   
+   FUNCTION Base (
+      rowkey_ IN VARCHAR2 ) RETURN c_country_data_tab%ROWTYPE
+   IS
+      rec_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      IF (rowkey_ IS NULL) THEN
+         RETURN NULL;
+      END IF;
+      SELECT country_id
+         INTO  rec_.country_id
+         FROM  c_country_data_tab
+         WHERE rowkey = rowkey_;
+      RETURN rec_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         RETURN rec_;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(rec_.country_id, 'Get_Key_By_Rowkey');
+   END Base;
+
+BEGIN
+   RETURN Base(rowkey_);
+END Get_Key_By_Rowkey;
+
+
+--@IgnoreMissingSysinit
+PROCEDURE Exist (
+   country_id_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      country_id_ IN VARCHAR2 )
+   IS
+   BEGIN
+      IF (NOT Check_Exist___(country_id_)) THEN
+         Raise_Record_Not_Exist___(country_id_);
+      END IF;
+   END Base;
+
+BEGIN
+   Base(country_id_);
+END Exist;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Exists (
+   country_id_ IN VARCHAR2 ) RETURN BOOLEAN
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN BOOLEAN
+   IS
+   BEGIN
+      RETURN Check_Exist___(country_id_);
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Exists;
+
+
+--@IgnoreMissingSysinit
+PROCEDURE Rowkey_Exist (
+   rowkey_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      rowkey_ IN VARCHAR2 )
+   IS
+      country_id_ c_country_data_tab.country_id%TYPE;
+   BEGIN
+      IF (rowkey_ IS NULL) THEN
+         RAISE no_data_found;
+      END IF;
+      SELECT country_id
+      INTO  country_id_
+      FROM  c_country_data_tab
+      WHERE rowkey = rowkey_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         Raise_Record_Not_Exist___(country_id_);
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(country_id_, 'Rowkey_Exist___');
+   END Base;
+
+BEGIN
+   Base(rowkey_);
+END Rowkey_Exist;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Get_Name (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+      temp_ c_country_data_tab.name%TYPE;
+   BEGIN
+      IF (country_id_ IS NULL) THEN
+         RETURN NULL;
+      END IF;
+      SELECT name
+         INTO  temp_
+         FROM  c_country_data_tab
+         WHERE country_id = country_id_;
+      RETURN temp_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         RETURN NULL;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(country_id_, 'Get_Name');
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Get_Name;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Get_Currency (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+      temp_ c_country_data_tab.currency%TYPE;
+   BEGIN
+      IF (country_id_ IS NULL) THEN
+         RETURN NULL;
+      END IF;
+      SELECT currency
+         INTO  temp_
+         FROM  c_country_data_tab
+         WHERE country_id = country_id_;
+      RETURN temp_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         RETURN NULL;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(country_id_, 'Get_Currency');
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Get_Currency;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Get_National_Animal (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+      temp_ c_country_data_tab.national_animal%TYPE;
+   BEGIN
+      IF (country_id_ IS NULL) THEN
+         RETURN NULL;
+      END IF;
+      SELECT national_animal
+         INTO  temp_
+         FROM  c_country_data_tab
+         WHERE country_id = country_id_;
+      RETURN temp_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         RETURN NULL;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(country_id_, 'Get_National_Animal');
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Get_National_Animal;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Get_National_Bird (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+      temp_ c_country_data_tab.national_bird%TYPE;
+   BEGIN
+      IF (country_id_ IS NULL) THEN
+         RETURN NULL;
+      END IF;
+      SELECT national_bird
+         INTO  temp_
+         FROM  c_country_data_tab
+         WHERE country_id = country_id_;
+      RETURN temp_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         RETURN NULL;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(country_id_, 'Get_National_Bird');
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Get_National_Bird;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Get_State (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+   BEGIN
+      RETURN Finite_State_Decode__(Get_Objstate(country_id_));
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Get_State;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Get_Objstate (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+      temp_ c_country_data_tab.rowstate%TYPE;
+   BEGIN
+      IF (country_id_ IS NULL) THEN
+         RETURN NULL;
+      END IF;
+      SELECT rowstate
+         INTO  temp_
+         FROM  c_country_data_tab
+         WHERE country_id = country_id_;
+      RETURN temp_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         RETURN NULL;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(country_id_, 'Get_Objstate');
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Get_Objstate;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Get_Objevents (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+   BEGIN
+      RETURN Finite_State_Events__(Get_Objstate(country_id_));
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Get_Objevents;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Get_By_Rowkey (
+   rowkey_ IN VARCHAR2 ) RETURN Public_Rec
+IS
+   
+   FUNCTION Base (
+      rowkey_ IN VARCHAR2 ) RETURN Public_Rec
+   IS
+      rowrec_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      rowrec_ := Get_Key_By_Rowkey(rowkey_);
+      RETURN Get(rowrec_.country_id);
+   END Base;
+
+BEGIN
+   RETURN Base(rowkey_);
+END Get_By_Rowkey;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Get (
+   country_id_ IN VARCHAR2 ) RETURN Public_Rec
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN Public_Rec
+   IS
+      temp_ Public_Rec;
+   BEGIN
+      IF (country_id_ IS NULL) THEN
+         RETURN NULL;
+      END IF;
+      SELECT country_id, rowid, rowversion, rowkey, rowstate,
+             name, 
+             currency, 
+             national_animal, 
+             national_bird
+         INTO  temp_
+         FROM  c_country_data_tab
+         WHERE country_id = country_id_;
+      RETURN temp_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         RETURN NULL;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(country_id_, 'Get');
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Get;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Get_Objkey (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+      rowkey_ c_country_data_tab.rowkey%TYPE;
+   BEGIN
+      IF (country_id_ IS NULL) THEN
+         RETURN NULL;
+      END IF;
+      SELECT rowkey
+         INTO  rowkey_
+         FROM  c_country_data_tab
+         WHERE country_id = country_id_;
+      RETURN rowkey_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         RETURN NULL;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(country_id_, 'Get_Objkey');
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Get_Objkey;
+
+
+--@IgnoreMissingSysinit
+PROCEDURE Lock__ (
+   info_       OUT VARCHAR2,
+   objid_      IN  VARCHAR2,
+   objversion_ IN  VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      info_       OUT VARCHAR2,
+      objid_      IN  VARCHAR2,
+      objversion_ IN  VARCHAR2 )
+   IS
+      dummy_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      dummy_ := Lock_By_Id___(objid_, objversion_);
+      info_ := Client_SYS.Get_All_Info;
+   END Base;
+
+BEGIN
+   Base(info_, objid_, objversion_);
+END Lock__;
+
+
+PROCEDURE New__ (
+   info_       OUT    VARCHAR2,
+   objid_      OUT    VARCHAR2,
+   objversion_ OUT    VARCHAR2,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   action_     IN     VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      info_       OUT    VARCHAR2,
+      objid_      OUT    VARCHAR2,
+      objversion_ OUT    VARCHAR2,
+      attr_       IN OUT NOCOPY VARCHAR2,
+      action_     IN     VARCHAR2 )
+   IS
+      newrec_   c_country_data_tab%ROWTYPE;
+      indrec_   Indicator_Rec;
+   BEGIN
+      IF (action_ = 'PREPARE') THEN
+         Prepare_Insert___(attr_);
+      ELSIF (action_ = 'CHECK') THEN
+         Unpack___(newrec_, indrec_, attr_);
+         Check_Insert___(newrec_, indrec_, attr_);
+      ELSIF (action_ = 'DO') THEN
+         Unpack___(newrec_, indrec_, attr_);
+         Check_Insert___(newrec_, indrec_, attr_);
+         Insert___(objid_, objversion_, newrec_, attr_);
+      END IF;
+      info_ := Client_SYS.Get_All_Info;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_API.lu_name_, 'C_Country_Data_API', 'New__');
+   Base(info_, objid_, objversion_, attr_, action_);
+END New__;
+
+
+PROCEDURE Modify__ (
+   info_       OUT    VARCHAR2,
+   objid_      IN     VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   action_     IN     VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      info_       OUT    VARCHAR2,
+      objid_      IN     VARCHAR2,
+      objversion_ IN OUT NOCOPY VARCHAR2,
+      attr_       IN OUT NOCOPY VARCHAR2,
+      action_     IN     VARCHAR2 )
+   IS
+      oldrec_   c_country_data_tab%ROWTYPE;
+      newrec_   c_country_data_tab%ROWTYPE;
+      indrec_   Indicator_Rec;
+   BEGIN
+      IF (action_ = 'CHECK') THEN
+         oldrec_ := Get_Object_By_Id___(objid_);
+         newrec_ := oldrec_;
+         Unpack___(newrec_, indrec_, attr_);
+         Check_Update___(oldrec_, newrec_, indrec_, attr_);
+      ELSIF (action_ = 'DO') THEN
+         oldrec_ := Lock_By_Id___(objid_, objversion_);
+         newrec_ := oldrec_;
+         Unpack___(newrec_, indrec_, attr_);
+         Check_Update___(oldrec_, newrec_, indrec_, attr_);
+         Update___(objid_, oldrec_, newrec_, attr_, objversion_);
+      END IF;
+      info_ := Client_SYS.Get_All_Info;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_API.lu_name_, 'C_Country_Data_API', 'Modify__');
+   Base(info_, objid_, objversion_, attr_, action_);
+END Modify__;
+
+
+PROCEDURE Remove__ (
+   info_       OUT VARCHAR2,
+   objid_      IN  VARCHAR2,
+   objversion_ IN  VARCHAR2,
+   action_     IN  VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      info_       OUT VARCHAR2,
+      objid_      IN  VARCHAR2,
+      objversion_ IN  VARCHAR2,
+      action_     IN  VARCHAR2 )
+   IS
+      remrec_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      IF (action_ = 'CHECK') THEN
+         remrec_ := Get_Object_By_Id___(objid_);
+         Check_Delete___(remrec_);
+      ELSIF (action_ = 'DO') THEN
+         remrec_ := Lock_By_Id___(objid_, objversion_);
+         Check_Delete___(remrec_);
+         Delete___(objid_, remrec_);
+      END IF;
+      info_ := Client_SYS.Get_All_Info;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_API.lu_name_, 'C_Country_Data_API', 'Remove__');
+   Base(info_, objid_, objversion_, action_);
+END Remove__;
+
+
+FUNCTION Key_Message___ (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN VARCHAR2 
+   IS
+      msg_ VARCHAR2(4000) := Message_SYS.Construct('ERROR_KEY');
+   BEGIN
+      Message_SYS.Add_Attribute(msg_, 'COUNTRY_ID', country_id_);
+      RETURN msg_;
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Key_Message___;
+
+
+FUNCTION Formatted_Key___ (
+   country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+      formatted_key_ VARCHAR2(4000) := Language_SYS.Translate_Item_Prompt_(lu_name_, 'COUNTRY_ID', Fnd_Session_API.Get_Language) || ': ' || country_id_;
+   BEGIN
+      RETURN formatted_key_;
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Formatted_Key___;
+
+
+PROCEDURE Raise_Too_Many_Rows___ (
+   country_id_ IN VARCHAR2,
+   methodname_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      country_id_ IN VARCHAR2,
+      methodname_ IN VARCHAR2 )
+   IS
+   BEGIN
+      Error_SYS.Set_Key_Values(Key_Message___(country_id_),
+                               Formatted_Key___(country_id_));
+      Error_SYS.Fnd_Too_Many_Rows(C_Country_Data_API.lu_name_, NULL, methodname_);
+   END Base;
+
+BEGIN
+   Base(country_id_, methodname_);
+END Raise_Too_Many_Rows___;
+
+
+PROCEDURE Raise_Record_Not_Exist___ (
+   country_id_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      country_id_ IN VARCHAR2 )
+   IS
+   BEGIN
+      Error_SYS.Set_Key_Values(Key_Message___(country_id_),
+                               Formatted_Key___(country_id_));
+      Error_SYS.Fnd_Record_Not_Exist(C_Country_Data_API.lu_name_);
+   END Base;
+
+BEGIN
+   Base(country_id_);
+END Raise_Record_Not_Exist___;
+
+
+PROCEDURE Raise_Record_Exist___ (
+   rec_ IN c_country_data_tab%ROWTYPE )
+IS
+   
+   PROCEDURE Base (
+      rec_ IN c_country_data_tab%ROWTYPE )
+   IS
+   BEGIN
+      Error_SYS.Set_Key_Values(Key_Message___(rec_.country_id),
+                               Formatted_Key___(rec_.country_id));
+      Error_SYS.Fnd_Record_Exist(C_Country_Data_API.lu_name_);
+   END Base;
+
+BEGIN
+   Base(rec_);
+END Raise_Record_Exist___;
+
+
+PROCEDURE Raise_Constraint_Violated___ (
+   rec_ IN c_country_data_tab%ROWTYPE,
+   constraint_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      rec_ IN c_country_data_tab%ROWTYPE,
+      constraint_ IN VARCHAR2 )
+   IS
+   BEGIN
+      Error_SYS.Fnd_Record_Exist(C_Country_Data_API.lu_name_);
+   END Base;
+
+BEGIN
+   Base(rec_, constraint_);
+END Raise_Constraint_Violated___;
+
+
+PROCEDURE Raise_Item_Format___ (
+   name_ IN VARCHAR2,
+   value_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      name_ IN VARCHAR2,
+      value_ IN VARCHAR2 )
+   IS
+   BEGIN
+      Error_SYS.Fnd_Item_Format(C_Country_Data_API.lu_name_, name_, value_);
+   END Base;
+
+BEGIN
+   Base(name_, value_);
+END Raise_Item_Format___;
+
+
+PROCEDURE Raise_Record_Modified___ (
+   rec_ IN c_country_data_tab%ROWTYPE )
+IS
+   
+   PROCEDURE Base (
+      rec_ IN c_country_data_tab%ROWTYPE )
+   IS
+   BEGIN
+      Error_SYS.Set_Key_Values(Key_Message___(rec_.country_id),
+                               Formatted_Key___(rec_.country_id));
+      Error_SYS.Fnd_Record_Modified(C_Country_Data_API.lu_name_);
+   END Base;
+
+BEGIN
+   Base(rec_);
+END Raise_Record_Modified___;
+
+
+PROCEDURE Raise_Record_Locked___ (
+   country_id_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      country_id_ IN VARCHAR2 )
+   IS
+   BEGIN
+      Error_SYS.Set_Key_Values(Key_Message___(country_id_),
+                               Formatted_Key___(country_id_));
+      Error_SYS.Fnd_Record_Locked(C_Country_Data_API.lu_name_);
+   END Base;
+
+BEGIN
+   Base(country_id_);
+END Raise_Record_Locked___;
+
+
+PROCEDURE Raise_Record_Removed___ (
+   country_id_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      country_id_ IN VARCHAR2 )
+   IS
+   BEGIN
+      Error_SYS.Set_Key_Values(Key_Message___(country_id_),
+                               Formatted_Key___(country_id_));
+      Error_SYS.Fnd_Record_Removed(C_Country_Data_API.lu_name_);
+   END Base;
+
+BEGIN
+   Base(country_id_);
+END Raise_Record_Removed___;
+
+
+FUNCTION Lock_By_Id___ (
+   objid_      IN VARCHAR2,
+   objversion_ IN VARCHAR2 ) RETURN c_country_data_tab%ROWTYPE
+IS
+   
+   FUNCTION Base (
+      objid_      IN VARCHAR2,
+      objversion_ IN VARCHAR2 ) RETURN c_country_data_tab%ROWTYPE
+   IS
+      row_locked  EXCEPTION;
+      PRAGMA      EXCEPTION_INIT(row_locked, -0054);
+      rec_        c_country_data_tab%ROWTYPE;
+   BEGIN
+      SELECT *
+         INTO  rec_
+         FROM  c_country_data_tab
+         WHERE rowid = objid_
+         AND    to_char(rowversion,'YYYYMMDDHH24MISS') = objversion_
+         FOR UPDATE NOWAIT;
+      RETURN rec_;
+   EXCEPTION
+      WHEN row_locked THEN
+         Error_SYS.Fnd_Record_Locked(lu_name_);
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(NULL, 'Lock_By_Id___');
+      WHEN no_data_found THEN
+         BEGIN
+            SELECT *
+               INTO  rec_
+               FROM  c_country_data_tab
+               WHERE rowid = objid_;
+            Raise_Record_Modified___(rec_);
+         EXCEPTION
+            WHEN no_data_found THEN
+               Error_SYS.Fnd_Record_Removed(lu_name_);
+            WHEN too_many_rows THEN
+               Raise_Too_Many_Rows___(NULL, 'Lock_By_Id___');
+         END;
+   END Base;
+
+BEGIN
+   RETURN Base(objid_, objversion_);
+END Lock_By_Id___;
+
+
+FUNCTION Lock_By_Keys___ (
+   country_id_ IN VARCHAR2) RETURN c_country_data_tab%ROWTYPE
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2) RETURN c_country_data_tab%ROWTYPE
+   IS
+      rec_        c_country_data_tab%ROWTYPE;
+   BEGIN
+      BEGIN
+         SELECT *
+            INTO  rec_
+            FROM  c_country_data_tab
+            WHERE country_id = country_id_
+            FOR UPDATE;
+         RETURN rec_;
+      EXCEPTION
+         WHEN no_data_found THEN
+            Raise_Record_Removed___(country_id_);
+         WHEN too_many_rows THEN
+            Raise_Too_Many_Rows___(country_id_, 'Lock_By_Keys___');
+      END;
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Lock_By_Keys___;
+
+
+FUNCTION Lock_By_Keys_Nowait___ (
+   country_id_ IN VARCHAR2) RETURN c_country_data_tab%ROWTYPE
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2) RETURN c_country_data_tab%ROWTYPE
+   IS
+      row_locked  EXCEPTION;
+      PRAGMA      EXCEPTION_INIT(row_locked, -0054);
+      rec_        c_country_data_tab%ROWTYPE;
+   BEGIN
+      BEGIN
+         SELECT *
+            INTO  rec_
+            FROM  c_country_data_tab
+            WHERE country_id = country_id_
+            FOR UPDATE NOWAIT;
+         RETURN rec_;
+      EXCEPTION
+         WHEN row_locked THEN
+            Raise_Record_Locked___(country_id_);
+         WHEN too_many_rows THEN
+            Raise_Too_Many_Rows___(country_id_, 'Lock_By_Keys___');
+         WHEN no_data_found THEN
+            Raise_Record_Removed___(country_id_);
+      END;
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Lock_By_Keys_Nowait___;
+
+
+FUNCTION Get_Object_By_Id___ (
+   objid_ IN VARCHAR2 ) RETURN c_country_data_tab%ROWTYPE
+IS
+   
+   FUNCTION Base (
+      objid_ IN VARCHAR2 ) RETURN c_country_data_tab%ROWTYPE
+   IS
+      lu_rec_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      SELECT *
+         INTO  lu_rec_
+         FROM  c_country_data_tab
+         WHERE rowid = objid_;
+      RETURN lu_rec_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         Error_SYS.Fnd_Record_Removed(lu_name_);
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(NULL, 'Get_Object_By_Id___');
+   END Base;
+
+BEGIN
+   RETURN Base(objid_);
+END Get_Object_By_Id___;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Get_Object_By_Keys___ (
+   country_id_ IN VARCHAR2 ) RETURN c_country_data_tab%ROWTYPE
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN c_country_data_tab%ROWTYPE
+   IS
+      lu_rec_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      SELECT *
+         INTO  lu_rec_
+         FROM  c_country_data_tab
+         WHERE country_id = country_id_;
+      RETURN lu_rec_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         RETURN lu_rec_;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(country_id_, 'Get_Object_By_Keys___');
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Get_Object_By_Keys___;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Check_Exist___ (
+   country_id_ IN VARCHAR2 ) RETURN BOOLEAN
+IS
+   
+   FUNCTION Base (
+      country_id_ IN VARCHAR2 ) RETURN BOOLEAN
+   IS
+      dummy_ NUMBER;
+   BEGIN
+      IF (country_id_ IS NULL) THEN
+         RETURN FALSE;
+      END IF;
+      SELECT 1
+         INTO  dummy_
+         FROM  c_country_data_tab
+         WHERE country_id = country_id_;
+      RETURN TRUE;
+   EXCEPTION
+      WHEN no_data_found THEN
+         RETURN FALSE;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(country_id_, 'Check_Exist___');
+   END Base;
+
+BEGIN
+   RETURN Base(country_id_);
+END Check_Exist___;
+
+
+PROCEDURE Get_Version_By_Id___ (
+   objid_      IN     VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      objid_      IN     VARCHAR2,
+      objversion_ IN OUT NOCOPY VARCHAR2 )
+   IS
+   BEGIN
+      SELECT to_char(rowversion,'YYYYMMDDHH24MISS')
+         INTO  objversion_
+         FROM  c_country_data_tab
+         WHERE rowid = objid_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         objversion_ := NULL;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(NULL, 'Get_Version_By_Id___');
+   END Base;
+
+BEGIN
+   Base(objid_, objversion_);
+END Get_Version_By_Id___;
+
+
+PROCEDURE Get_Id_Version_By_Keys___ (
+   objid_      IN OUT NOCOPY VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2,
+   country_id_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      objid_      IN OUT NOCOPY VARCHAR2,
+      objversion_ IN OUT NOCOPY VARCHAR2,
+      country_id_ IN VARCHAR2 )
+   IS
+   BEGIN
+      SELECT rowid, to_char(rowversion,'YYYYMMDDHH24MISS')
+         INTO  objid_, objversion_
+         FROM  c_country_data_tab
+         WHERE country_id = country_id_;
+   EXCEPTION
+      WHEN no_data_found THEN
+         objid_      := NULL;
+         objversion_ := NULL;
+      WHEN too_many_rows THEN
+         Raise_Too_Many_Rows___(country_id_, 'Get_Id_Version_By_Keys___');
+   END Base;
+
+BEGIN
+   Base(objid_, objversion_, country_id_);
+END Get_Id_Version_By_Keys___;
+
+
+PROCEDURE Unpack___ (
+   newrec_   IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   indrec_   IN OUT NOCOPY Indicator_Rec,
+   attr_     IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      newrec_   IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      indrec_   IN OUT NOCOPY Indicator_Rec,
+      attr_     IN OUT NOCOPY VARCHAR2 )
+   IS
+      ptr_   NUMBER;
+      name_  VARCHAR2(30);
+      value_ VARCHAR2(32000);
+      msg_   VARCHAR2(32000);
+   BEGIN
+      Reset_Indicator_Rec___(indrec_);
+      Client_SYS.Clear_Attr(msg_);
+      ptr_ := NULL;
+      WHILE (Client_SYS.Get_Next_From_Attr(attr_, ptr_, name_, value_)) LOOP
+         CASE name_
+         WHEN ('COUNTRY_ID') THEN
+            newrec_.country_id := value_;
+            indrec_.country_id := TRUE;
+         WHEN ('NAME') THEN
+            newrec_.name := value_;
+            indrec_.name := TRUE;
+         WHEN ('CURRENCY') THEN
+            newrec_.currency := value_;
+            indrec_.currency := TRUE;
+         WHEN ('NATIONAL_ANIMAL') THEN
+            newrec_.national_animal := value_;
+            indrec_.national_animal := TRUE;
+         WHEN ('NATIONAL_BIRD') THEN
+            newrec_.national_bird := value_;
+            indrec_.national_bird := TRUE;
+         ELSE
+            Client_SYS.Add_To_Attr(name_, value_, msg_);
+         END CASE;
+      END LOOP;
+      attr_ := msg_;
+   EXCEPTION
+      WHEN value_error THEN
+         Raise_Item_Format___(name_, value_);
+   END Base;
+
+BEGIN
+   Base(newrec_, indrec_, attr_);
+END Unpack___;
+
+
+FUNCTION Pack___ (
+   rec_ IN c_country_data_tab%ROWTYPE ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      rec_ IN c_country_data_tab%ROWTYPE ) RETURN VARCHAR2
+   IS
+      attr_ VARCHAR2(32000);
+   BEGIN
+      Client_SYS.Clear_Attr(attr_);
+      IF (rec_.country_id IS NOT NULL) THEN
+         Client_SYS.Add_To_Attr('COUNTRY_ID', rec_.country_id, attr_);
+      END IF;
+      IF (rec_.name IS NOT NULL) THEN
+         Client_SYS.Add_To_Attr('NAME', rec_.name, attr_);
+      END IF;
+      IF (rec_.currency IS NOT NULL) THEN
+         Client_SYS.Add_To_Attr('CURRENCY', rec_.currency, attr_);
+      END IF;
+      IF (rec_.national_animal IS NOT NULL) THEN
+         Client_SYS.Add_To_Attr('NATIONAL_ANIMAL', rec_.national_animal, attr_);
+      END IF;
+      IF (rec_.national_bird IS NOT NULL) THEN
+         Client_SYS.Add_To_Attr('NATIONAL_BIRD', rec_.national_bird, attr_);
+      END IF;
+      RETURN attr_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END Pack___;
+
+
+FUNCTION Pack___ (
+   rec_ IN c_country_data_tab%ROWTYPE,
+   indrec_ IN Indicator_Rec ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      rec_ IN c_country_data_tab%ROWTYPE,
+      indrec_ IN Indicator_Rec ) RETURN VARCHAR2
+   IS
+      attr_ VARCHAR2(32000);
+   BEGIN
+      Client_SYS.Clear_Attr(attr_);
+      IF (indrec_.country_id) THEN
+         Client_SYS.Add_To_Attr('COUNTRY_ID', rec_.country_id, attr_);
+      END IF;
+      IF (indrec_.name) THEN
+         Client_SYS.Add_To_Attr('NAME', rec_.name, attr_);
+      END IF;
+      IF (indrec_.currency) THEN
+         Client_SYS.Add_To_Attr('CURRENCY', rec_.currency, attr_);
+      END IF;
+      IF (indrec_.national_animal) THEN
+         Client_SYS.Add_To_Attr('NATIONAL_ANIMAL', rec_.national_animal, attr_);
+      END IF;
+      IF (indrec_.national_bird) THEN
+         Client_SYS.Add_To_Attr('NATIONAL_BIRD', rec_.national_bird, attr_);
+      END IF;
+      RETURN attr_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_, indrec_);
+END Pack___;
+
+
+FUNCTION Pack_Table___ (
+   rec_ IN c_country_data_tab%ROWTYPE ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      rec_ IN c_country_data_tab%ROWTYPE ) RETURN VARCHAR2
+   IS
+      attr_ VARCHAR2(32000);
+   BEGIN
+      Client_SYS.Clear_Attr(attr_);
+      Client_SYS.Add_To_Attr('COUNTRY_ID', rec_.country_id, attr_);
+      Client_SYS.Add_To_Attr('NAME', rec_.name, attr_);
+      Client_SYS.Add_To_Attr('CURRENCY', rec_.currency, attr_);
+      Client_SYS.Add_To_Attr('NATIONAL_ANIMAL', rec_.national_animal, attr_);
+      Client_SYS.Add_To_Attr('NATIONAL_BIRD', rec_.national_bird, attr_);
+      Client_SYS.Add_To_Attr('ROWKEY', rec_.rowkey, attr_);
+      Client_SYS.Add_To_Attr('ROWSTATE', rec_.rowstate, attr_);
+      RETURN attr_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END Pack_Table___;
+
+
+FUNCTION Public_To_Table___ (
+   public_ IN Public_Rec ) RETURN c_country_data_tab%ROWTYPE
+IS
+   
+   FUNCTION Base (
+      public_ IN Public_Rec ) RETURN c_country_data_tab%ROWTYPE
+   IS
+      rec_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      rec_.rowversion                     := public_.rowversion;
+      rec_.rowkey                         := public_.rowkey;
+      rec_.rowstate                       := public_.rowstate;
+      rec_.country_id                     := public_.country_id;
+      rec_.name                           := public_.name;
+      rec_.currency                       := public_.currency;
+      rec_.national_animal                := public_.national_animal;
+      rec_.national_bird                  := public_.national_bird;
+      RETURN rec_;
+   END Base;
+
+BEGIN
+   RETURN Base(public_);
+END Public_To_Table___;
+
+
+FUNCTION Table_To_Public___ (
+   rec_ IN c_country_data_tab%ROWTYPE ) RETURN Public_Rec
+IS
+   
+   FUNCTION Base (
+      rec_ IN c_country_data_tab%ROWTYPE ) RETURN Public_Rec
+   IS
+      public_ Public_Rec;
+   BEGIN
+      public_.rowversion                     := rec_.rowversion;
+      public_.rowkey                         := rec_.rowkey;
+      public_.rowstate                       := rec_.rowstate;
+      public_.country_id                     := rec_.country_id;
+      public_.name                           := rec_.name;
+      public_.currency                       := rec_.currency;
+      public_.national_animal                := rec_.national_animal;
+      public_.national_bird                  := rec_.national_bird;
+      RETURN public_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END Table_To_Public___;
+
+
+PROCEDURE Reset_Indicator_Rec___ (
+   indrec_ IN OUT NOCOPY Indicator_Rec )
+IS
+   
+   PROCEDURE Base (
+      indrec_ IN OUT NOCOPY Indicator_Rec )
+   IS
+      empty_indrec_ Indicator_Rec;
+   BEGIN
+      indrec_ := empty_indrec_;
+   END Base;
+
+BEGIN
+   Base(indrec_);
+END Reset_Indicator_Rec___;
+
+
+FUNCTION Get_Indicator_Rec___ (
+   rec_ IN c_country_data_tab%ROWTYPE ) RETURN Indicator_Rec
+IS
+   
+   FUNCTION Base (
+      rec_ IN c_country_data_tab%ROWTYPE ) RETURN Indicator_Rec
+   IS
+      indrec_ Indicator_Rec;
+   BEGIN
+      indrec_.country_id := rec_.country_id IS NOT NULL;
+      indrec_.name := rec_.name IS NOT NULL;
+      indrec_.currency := rec_.currency IS NOT NULL;
+      indrec_.national_animal := rec_.national_animal IS NOT NULL;
+      indrec_.national_bird := rec_.national_bird IS NOT NULL;
+      RETURN indrec_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END Get_Indicator_Rec___;
+
+
+FUNCTION Get_Indicator_Rec___ (
+   oldrec_ IN c_country_data_tab%ROWTYPE,
+   newrec_ IN c_country_data_tab%ROWTYPE ) RETURN Indicator_Rec
+IS
+   
+   FUNCTION Base (
+      oldrec_ IN c_country_data_tab%ROWTYPE,
+      newrec_ IN c_country_data_tab%ROWTYPE ) RETURN Indicator_Rec
+   IS
+      indrec_ Indicator_Rec;
+   BEGIN
+      indrec_.country_id := Validate_SYS.Is_Changed(oldrec_.country_id, newrec_.country_id);
+      indrec_.name := Validate_SYS.Is_Changed(oldrec_.name, newrec_.name);
+      indrec_.currency := Validate_SYS.Is_Changed(oldrec_.currency, newrec_.currency);
+      indrec_.national_animal := Validate_SYS.Is_Changed(oldrec_.national_animal, newrec_.national_animal);
+      indrec_.national_bird := Validate_SYS.Is_Changed(oldrec_.national_bird, newrec_.national_bird);
+      RETURN indrec_;
+   END Base;
+
+BEGIN
+   RETURN Base(oldrec_, newrec_);
+END Get_Indicator_Rec___;
+
+
+PROCEDURE Check_Common___ (
+   oldrec_ IN     c_country_data_tab%ROWTYPE,
+   newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   indrec_ IN OUT NOCOPY Indicator_Rec,
+   attr_   IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      oldrec_ IN     c_country_data_tab%ROWTYPE,
+      newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      indrec_ IN OUT NOCOPY Indicator_Rec,
+      attr_   IN OUT NOCOPY VARCHAR2 )
+   IS
+   BEGIN
+      Error_SYS.Check_Not_Null(lu_name_, 'COUNTRY_ID', newrec_.country_id);
+      Error_SYS.Check_Not_Null(lu_name_, 'NAME', newrec_.name);
+      Error_SYS.Check_Not_Null(lu_name_, 'CURRENCY', newrec_.currency);
+   END Base;
+
+BEGIN
+   Base(oldrec_, newrec_, indrec_, attr_);
+END Check_Common___;
+
+
+PROCEDURE Prepare_Insert___ (
+   attr_ IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      attr_ IN OUT NOCOPY VARCHAR2 )
+   IS
+   BEGIN
+      Client_SYS.Clear_Attr(attr_);
+   END Base;
+
+BEGIN
+   Base(attr_);
+END Prepare_Insert___;
+
+
+PROCEDURE Check_Insert___ (
+   newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   indrec_ IN OUT NOCOPY Indicator_Rec,
+   attr_   IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      indrec_ IN OUT NOCOPY Indicator_Rec,
+      attr_   IN OUT NOCOPY VARCHAR2 )
+   IS
+      oldrec_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      Check_Common___(oldrec_, newrec_, indrec_, attr_);
+   END Base;
+
+BEGIN
+   Base(newrec_, indrec_, attr_);
+END Check_Insert___;
+
+
+PROCEDURE Insert___ (
+   objid_      OUT    VARCHAR2,
+   objversion_ OUT    VARCHAR2,
+   newrec_     IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   attr_       IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      objid_      OUT    VARCHAR2,
+      objversion_ OUT    VARCHAR2,
+      newrec_     IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      attr_       IN OUT NOCOPY VARCHAR2 )
+   IS
+      value_too_large  EXCEPTION;
+      PRAGMA           EXCEPTION_INIT(value_too_large, -12899);
+   BEGIN
+      newrec_.rowversion := sysdate;
+      newrec_.rowkey := sys_guid();
+      Client_SYS.Add_To_Attr('OBJKEY', newrec_.rowkey, attr_);
+      newrec_.rowstate := '<UNDEFINED>';
+      INSERT
+         INTO c_country_data_tab
+         VALUES newrec_
+         RETURNING rowid INTO objid_;
+      newrec_.rowstate := NULL;
+      Finite_State_Init___(newrec_, attr_);
+      objversion_ := to_char(newrec_.rowversion,'YYYYMMDDHH24MISS');
+   EXCEPTION
+      WHEN dup_val_on_index THEN
+         DECLARE
+            constraint_ VARCHAR2(4000) := Utility_SYS.Get_Constraint_From_Error_Msg(sqlerrm);
+         BEGIN
+            IF (constraint_ = 'C_COUNTRY_DATA_RK') THEN
+               Error_SYS.Fnd_Rowkey_Exist(lu_name_, newrec_.rowkey);
+            ELSIF (constraint_ = 'C_COUNTRY_DATA_PK') THEN
+               Raise_Record_Exist___(newrec_);
+            ELSE
+               Raise_Constraint_Violated___(newrec_, constraint_);
+            END IF;
+         END;
+      WHEN value_too_large THEN
+         Error_SYS.Fnd_Item_Length(lu_name_, sqlerrm);
+   END Base;
+
+BEGIN
+   Base(objid_, objversion_, newrec_, attr_);
+END Insert___;
+
+
+PROCEDURE Prepare_New___ (
+   newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE )
+IS
+   
+   PROCEDURE Base (
+      newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE )
+   IS
+      attr_    VARCHAR2(32000);
+      indrec_  Indicator_Rec;
+   BEGIN
+      attr_ := Pack___(newrec_);
+      Prepare_Insert___(attr_);
+      Unpack___(newrec_, indrec_, attr_);
+   END Base;
+
+BEGIN
+   Base(newrec_);
+END Prepare_New___;
+
+
+PROCEDURE New___ (
+   newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE )
+IS
+   
+   PROCEDURE Base (
+      newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE )
+   IS
+      objid_         VARCHAR2(20);
+      objversion_    VARCHAR2(100);
+      attr_          VARCHAR2(32000);
+      indrec_        Indicator_Rec;
+   BEGIN
+      indrec_ := Get_Indicator_Rec___(newrec_);
+      Check_Insert___(newrec_, indrec_, attr_);
+      Insert___(objid_, objversion_, newrec_, attr_);
+   END Base;
+
+BEGIN
+   Base(newrec_);
+END New___;
+
+
+PROCEDURE Check_Update___ (
+   oldrec_ IN     c_country_data_tab%ROWTYPE,
+   newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   indrec_ IN OUT NOCOPY Indicator_Rec,
+   attr_   IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      oldrec_ IN     c_country_data_tab%ROWTYPE,
+      newrec_ IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      indrec_ IN OUT NOCOPY Indicator_Rec,
+      attr_   IN OUT NOCOPY VARCHAR2 )
+   IS
+   BEGIN
+      Validate_SYS.Item_Update(lu_name_, 'COUNTRY_ID', indrec_.country_id);
+      Validate_SYS.Item_Update(lu_name_, 'NAME', indrec_.name);
+      Validate_SYS.Item_Update(lu_name_, 'CURRENCY', indrec_.currency);
+      Check_Common___(oldrec_, newrec_, indrec_, attr_);
+   END Base;
+
+BEGIN
+   Base(oldrec_, newrec_, indrec_, attr_);
+END Check_Update___;
+
+
+PROCEDURE Update___ (
+   objid_      IN     VARCHAR2,
+   oldrec_     IN     c_country_data_tab%ROWTYPE,
+   newrec_     IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2,
+   by_keys_    IN     BOOLEAN DEFAULT FALSE )
+IS
+   
+   PROCEDURE Base (
+      objid_      IN     VARCHAR2,
+      oldrec_     IN     c_country_data_tab%ROWTYPE,
+      newrec_     IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      attr_       IN OUT NOCOPY VARCHAR2,
+      objversion_ IN OUT NOCOPY VARCHAR2,
+      by_keys_    IN     BOOLEAN DEFAULT FALSE )
+   IS
+      value_too_large  EXCEPTION;
+      PRAGMA           EXCEPTION_INIT(value_too_large, -12899);
+   BEGIN
+      newrec_.rowversion := sysdate;
+      IF by_keys_ THEN
+         UPDATE c_country_data_tab
+            SET ROW = newrec_
+            WHERE country_id = newrec_.country_id;
+      ELSE
+         UPDATE c_country_data_tab
+            SET ROW = newrec_
+            WHERE rowid = objid_;
+      END IF;
+      objversion_ := to_char(newrec_.rowversion,'YYYYMMDDHH24MISS');
+   EXCEPTION
+      WHEN dup_val_on_index THEN
+         DECLARE
+            constraint_ VARCHAR2(4000) := Utility_SYS.Get_Constraint_From_Error_Msg(sqlerrm);
+         BEGIN
+            IF (constraint_ = 'C_COUNTRY_DATA_RK') THEN
+               Error_SYS.Fnd_Rowkey_Exist(C_Country_Data_API.lu_name_, newrec_.rowkey);
+            ELSIF (constraint_ = 'C_COUNTRY_DATA_PK') THEN
+               Raise_Record_Exist___(newrec_);
+            ELSE
+               Raise_Constraint_Violated___(newrec_, constraint_);
+            END IF;
+         END;
+      WHEN value_too_large THEN
+         Error_SYS.Fnd_Item_Length(lu_name_, sqlerrm);
+   END Base;
+
+BEGIN
+   Base(objid_, oldrec_, newrec_, attr_, objversion_, by_keys_);
+END Update___;
+
+
+PROCEDURE Modify___ (
+   newrec_         IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   lock_mode_wait_ IN     BOOLEAN DEFAULT TRUE )
+IS
+   
+   PROCEDURE Base (
+      newrec_         IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      lock_mode_wait_ IN     BOOLEAN DEFAULT TRUE )
+   IS
+      objid_      VARCHAR2(20);
+      objversion_ VARCHAR2(100);
+      attr_       VARCHAR2(32000);
+      indrec_     Indicator_rec;
+      oldrec_     c_country_data_tab%ROWTYPE;
+   BEGIN
+      IF (lock_mode_wait_) THEN
+         oldrec_ := Lock_By_Keys___(newrec_.country_id);
+      ELSE
+         oldrec_ := Lock_By_Keys_Nowait___(newrec_.country_id);
+      END IF;
+      indrec_ := Get_Indicator_Rec___(oldrec_, newrec_);
+      Check_Update___(oldrec_, newrec_, indrec_, attr_);
+      Update___(objid_, oldrec_, newrec_, attr_, objversion_, TRUE);
+   END Base;
+
+BEGIN
+   Base(newrec_, lock_mode_wait_);
+END Modify___;
+
+
+PROCEDURE Check_Delete___ (
+   remrec_ IN c_country_data_tab%ROWTYPE )
+IS
+   
+   PROCEDURE Base (
+      remrec_ IN c_country_data_tab%ROWTYPE )
+   IS
+      key_ VARCHAR2(2000);
+   BEGIN
+      key_ := remrec_.country_id||'^';
+      Reference_SYS.Check_Restricted_Delete(lu_name_, key_);
+   END Base;
+
+BEGIN
+   Base(remrec_);
+END Check_Delete___;
+
+
+PROCEDURE Delete___ (
+   objid_  IN VARCHAR2,
+   remrec_ IN c_country_data_tab%ROWTYPE )
+IS
+   
+   PROCEDURE Base (
+      objid_  IN VARCHAR2,
+      remrec_ IN c_country_data_tab%ROWTYPE )
+   IS
+      key_ VARCHAR2(2000);
+   BEGIN
+      key_ := remrec_.country_id||'^';
+      Reference_SYS.Do_Cascade_Delete(lu_name_, key_);
+      IF (objid_ IS NOT NULL) THEN
+         DELETE
+            FROM  c_country_data_tab
+            WHERE rowid = objid_;
+      ELSE
+         DELETE
+            FROM  c_country_data_tab
+            WHERE country_id = remrec_.country_id;
+      END IF;
+   END Base;
+
+BEGIN
+   Base(objid_, remrec_);
+END Delete___;
+
+
+PROCEDURE Delete___ (
+   remrec_ IN c_country_data_tab%ROWTYPE )
+IS
+   
+   PROCEDURE Base (
+      remrec_ IN c_country_data_tab%ROWTYPE )
+   IS
+   BEGIN
+      Delete___(NULL, remrec_);
+   END Base;
+
+BEGIN
+   Base(remrec_);
+END Delete___;
+
+
+PROCEDURE Remove___ (
+   remrec_         IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   lock_mode_wait_ IN     BOOLEAN DEFAULT TRUE )
+IS
+   
+   PROCEDURE Base (
+      remrec_         IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      lock_mode_wait_ IN     BOOLEAN DEFAULT TRUE )
+   IS
+      oldrec_     c_country_data_tab%ROWTYPE;
+   BEGIN
+      IF (lock_mode_wait_) THEN
+         oldrec_ := Lock_By_Keys___(remrec_.country_id);
+      ELSE
+         oldrec_ := Lock_By_Keys_Nowait___(remrec_.country_id);
+      END IF;
+      Check_Delete___(oldrec_);
+      Delete___(NULL, oldrec_);
+   END Base;
+
+BEGIN
+   Base(remrec_, lock_mode_wait_);
+END Remove___;
+
+-----------------------------------------------------------------------------
+-------------------- FINITE STATE MACHINE -----------------------------------
+-----------------------------------------------------------------------------
+
+PROCEDURE Finite_State_Init_ (
+   rec_  IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   attr_ IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      rec_  IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      attr_ IN OUT NOCOPY VARCHAR2 )
+   IS
+   BEGIN
+      Finite_State_Init___(rec_, attr_);
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_API.lu_name_, 'C_Country_Data_API', 'Finite_State_Init_', server_only_ => TRUE);
+   Base(rec_, attr_);
+END Finite_State_Init_;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Finite_State_Decode__ (
+   db_state_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      db_state_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+   BEGIN
+      RETURN(Domain_SYS.Decode_(Domain_SYS.Get_Translated_Values(lu_name_), Get_Db_Values___, db_state_));
+   END Base;
+
+BEGIN
+   RETURN Base(db_state_);
+END Finite_State_Decode__;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Finite_State_Encode__ (
+   client_state_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      client_state_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+   BEGIN
+      RETURN(Domain_SYS.Encode_(Domain_SYS.Get_Translated_Values(lu_name_), Get_Db_Values___, client_state_));
+   END Base;
+
+BEGIN
+   RETURN Base(client_state_);
+END Finite_State_Encode__;
+
+
+--@IgnoreMissingSysinit
+PROCEDURE Enumerate_States__ (
+   client_values_ OUT VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      client_values_ OUT VARCHAR2 )
+   IS
+   BEGIN
+      client_values_ := Domain_SYS.Enumerate_(Domain_SYS.Get_Translated_Values(lu_name_));
+   END Base;
+
+BEGIN
+   Base(client_values_);
+END Enumerate_States__;
+
+
+--@IgnoreMissingSysinit
+PROCEDURE Enumerate_States_Db__ (
+   db_values_ OUT VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      db_values_ OUT VARCHAR2 )
+   IS
+   BEGIN
+      db_values_ := Domain_SYS.Enumerate_(Get_Db_Values___);
+   END Base;
+
+BEGIN
+   Base(db_values_);
+END Enumerate_States_Db__;
+
+
+--@IgnoreMissingSysinit
+FUNCTION Finite_State_Events__ (
+   db_state_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      db_state_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+   BEGIN
+      IF (db_state_ IS NULL) THEN
+         RETURN NULL;
+      ELSIF (db_state_ = 'Approved') THEN
+         RETURN NULL;
+      ELSIF (db_state_ = 'Planned') THEN
+         RETURN 'ToRelease^';
+      ELSIF (db_state_ = 'Rejected') THEN
+         RETURN NULL;
+      ELSIF (db_state_ = 'Released') THEN
+         RETURN 'ToReject^ToApprove^';
+      ELSE
+         RETURN NULL;
+      END IF;
+   END Base;
+
+BEGIN
+   RETURN Base(db_state_);
+END Finite_State_Events__;
+
+
+--@IgnoreMissingSysinit
+PROCEDURE Enumerate_Events__ (
+   db_events_ OUT VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      db_events_ OUT VARCHAR2 )
+   IS
+   BEGIN
+      db_events_ := 'ToApprove^ToPlanned^ToReject^ToRelease^';
+   END Base;
+
+BEGIN
+   Base(db_events_);
+END Enumerate_Events__;
+
+
+PROCEDURE To_Approve__ (
+   info_       OUT    VARCHAR2,
+   objid_      IN     VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   action_     IN     VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      info_       OUT    VARCHAR2,
+      objid_      IN     VARCHAR2,
+      objversion_ IN OUT NOCOPY VARCHAR2,
+      attr_       IN OUT NOCOPY VARCHAR2,
+      action_     IN     VARCHAR2 )
+   IS
+      rec_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      IF (action_ = 'CHECK') THEN
+         NULL;
+      ELSIF (action_ = 'DO') THEN
+         rec_ := Lock_By_Id___(objid_, objversion_);
+         Finite_State_Machine___(rec_, 'ToApprove', attr_);
+         objversion_ := to_char(rec_.rowversion,'YYYYMMDDHH24MISS');
+         Finite_State_Add_To_Attr___(rec_, attr_);
+      END IF;
+      info_ := Client_SYS.Get_All_Info;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_API.lu_name_, 'C_Country_Data_API', 'To_Approve__');
+   Base(info_, objid_, objversion_, attr_, action_);
+END To_Approve__;
+
+
+PROCEDURE To_Planned__ (
+   info_       OUT    VARCHAR2,
+   objid_      IN     VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   action_     IN     VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      info_       OUT    VARCHAR2,
+      objid_      IN     VARCHAR2,
+      objversion_ IN OUT NOCOPY VARCHAR2,
+      attr_       IN OUT NOCOPY VARCHAR2,
+      action_     IN     VARCHAR2 )
+   IS
+      rec_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      IF (action_ = 'CHECK') THEN
+         NULL;
+      ELSIF (action_ = 'DO') THEN
+         rec_ := Lock_By_Id___(objid_, objversion_);
+         Finite_State_Machine___(rec_, 'ToPlanned', attr_);
+         objversion_ := to_char(rec_.rowversion,'YYYYMMDDHH24MISS');
+         Finite_State_Add_To_Attr___(rec_, attr_);
+      END IF;
+      info_ := Client_SYS.Get_All_Info;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_API.lu_name_, 'C_Country_Data_API', 'To_Planned__');
+   Base(info_, objid_, objversion_, attr_, action_);
+END To_Planned__;
+
+
+PROCEDURE To_Reject__ (
+   info_       OUT    VARCHAR2,
+   objid_      IN     VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   action_     IN     VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      info_       OUT    VARCHAR2,
+      objid_      IN     VARCHAR2,
+      objversion_ IN OUT NOCOPY VARCHAR2,
+      attr_       IN OUT NOCOPY VARCHAR2,
+      action_     IN     VARCHAR2 )
+   IS
+      rec_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      IF (action_ = 'CHECK') THEN
+         NULL;
+      ELSIF (action_ = 'DO') THEN
+         rec_ := Lock_By_Id___(objid_, objversion_);
+         Finite_State_Machine___(rec_, 'ToReject', attr_);
+         objversion_ := to_char(rec_.rowversion,'YYYYMMDDHH24MISS');
+         Finite_State_Add_To_Attr___(rec_, attr_);
+      END IF;
+      info_ := Client_SYS.Get_All_Info;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_API.lu_name_, 'C_Country_Data_API', 'To_Reject__');
+   Base(info_, objid_, objversion_, attr_, action_);
+END To_Reject__;
+
+
+PROCEDURE To_Release__ (
+   info_       OUT    VARCHAR2,
+   objid_      IN     VARCHAR2,
+   objversion_ IN OUT NOCOPY VARCHAR2,
+   attr_       IN OUT NOCOPY VARCHAR2,
+   action_     IN     VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      info_       OUT    VARCHAR2,
+      objid_      IN     VARCHAR2,
+      objversion_ IN OUT NOCOPY VARCHAR2,
+      attr_       IN OUT NOCOPY VARCHAR2,
+      action_     IN     VARCHAR2 )
+   IS
+      rec_ c_country_data_tab%ROWTYPE;
+   BEGIN
+      IF (action_ = 'CHECK') THEN
+         NULL;
+      ELSIF (action_ = 'DO') THEN
+         rec_ := Lock_By_Id___(objid_, objversion_);
+         Finite_State_Machine___(rec_, 'ToRelease', attr_);
+         objversion_ := to_char(rec_.rowversion,'YYYYMMDDHH24MISS');
+         Finite_State_Add_To_Attr___(rec_, attr_);
+      END IF;
+      info_ := Client_SYS.Get_All_Info;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Method(C_Country_Data_API.lu_name_, 'C_Country_Data_API', 'To_Release__');
+   Base(info_, objid_, objversion_, attr_, action_);
+END To_Release__;
+
+
+FUNCTION Get_Db_Values___ RETURN VARCHAR2 DETERMINISTIC
+IS
+   
+   FUNCTION Base RETURN VARCHAR2 DETERMINISTIC
+   IS
+   BEGIN
+      RETURN('Planned^Released^Rejected^Approved^');
+   END Base;
+
+BEGIN
+   RETURN Base;
+END Get_Db_Values___;
+
+
+FUNCTION Get_Client_Values___ RETURN VARCHAR2 DETERMINISTIC
+IS
+   
+   FUNCTION Base RETURN VARCHAR2 DETERMINISTIC
+   IS
+   BEGIN
+      RETURN('Planned^Released^Rejected^Approved^');
+   END Base;
+
+BEGIN
+   RETURN Base;
+END Get_Client_Values___;
+
+
+PROCEDURE Finite_State_Set___ (
+   rec_   IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   state_ IN     VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      rec_   IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      state_ IN     VARCHAR2 )
+   IS
+   BEGIN
+      rec_.rowversion := sysdate;
+      UPDATE c_country_data_tab
+         SET rowstate = state_,
+             rowversion = rec_.rowversion
+         WHERE country_id = rec_.country_id;
+      rec_.rowstate := state_;
+   END Base;
+
+BEGIN
+   Base(rec_, state_);
+END Finite_State_Set___;
+
+
+PROCEDURE Finite_State_Machine___ (
+   rec_   IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   event_ IN     VARCHAR2,
+   attr_  IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      rec_   IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      event_ IN     VARCHAR2,
+      attr_  IN OUT NOCOPY VARCHAR2 )
+   IS
+      state_ c_country_data_tab.rowstate%TYPE;
+   BEGIN
+      state_ := rec_.rowstate;
+      IF (state_ IS NULL) THEN
+         IF (event_ = 'ToPlanned') THEN
+            Finite_State_Set___(rec_, 'Planned');
+         ELSE
+            Error_SYS.State_Event_Not_Handled(lu_name_, event_, Finite_State_Decode__(state_));
+         END IF;
+      ELSIF (state_ = 'Approved') THEN
+         Error_SYS.State_Event_Not_Handled(lu_name_, event_, Finite_State_Decode__(state_));
+      ELSIF (state_ = 'Planned') THEN
+         IF (event_ = 'ToRelease') THEN
+            Finite_State_Set___(rec_, 'Released');
+         ELSE
+            Error_SYS.State_Event_Not_Handled(lu_name_, event_, Finite_State_Decode__(state_));
+         END IF;
+      ELSIF (state_ = 'Rejected') THEN
+         Error_SYS.State_Event_Not_Handled(lu_name_, event_, Finite_State_Decode__(state_));
+      ELSIF (state_ = 'Released') THEN
+         IF (event_ = 'ToApprove') THEN
+            Finite_State_Set___(rec_, 'Approved');
+         ELSIF (event_ = 'ToReject') THEN
+            Finite_State_Set___(rec_, 'Rejected');
+         ELSE
+            Error_SYS.State_Event_Not_Handled(lu_name_, event_, Finite_State_Decode__(state_));
+         END IF;
+      ELSE
+         Error_SYS.State_Not_Exist(lu_name_, Finite_State_Decode__(state_));
+      END IF;
+   END Base;
+
+BEGIN
+   Base(rec_, event_, attr_);
+END Finite_State_Machine___;
+
+
+PROCEDURE Finite_State_Add_To_Attr___ (
+   rec_  IN     c_country_data_tab%ROWTYPE,
+   attr_ IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      rec_  IN     c_country_data_tab%ROWTYPE,
+      attr_ IN OUT NOCOPY VARCHAR2 )
+   IS
+      state_ c_country_data_tab.rowstate%TYPE;
+   BEGIN
+      state_ := rec_.rowstate;
+      Client_SYS.Add_To_Attr('__OBJSTATE', state_, attr_);
+      Client_SYS.Add_To_Attr('__OBJEVENTS', Finite_State_Events__(state_), attr_);
+      Client_SYS.Add_To_Attr('STATE', Finite_State_Decode__(state_), attr_);
+   END Base;
+
+BEGIN
+   Base(rec_, attr_);
+END Finite_State_Add_To_Attr___;
+
+
+PROCEDURE Finite_State_Init___ (
+   rec_  IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+   attr_ IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      rec_  IN OUT NOCOPY c_country_data_tab%ROWTYPE,
+      attr_ IN OUT NOCOPY VARCHAR2 )
+   IS
+   BEGIN
+      Finite_State_Machine___(rec_, NULL, attr_);
+      Finite_State_Add_To_Attr___(rec_, attr_);
+   END Base;
+
+BEGIN
+   Base(rec_, attr_);
+END Finite_State_Init___;
+
+-----------------------------------------------------------------------------
+-------------------- FOUNDATION1 METHODS ------------------------------------
+-----------------------------------------------------------------------------
+
+
+--@IgnoreMissingSysinit
+PROCEDURE Language_Refreshed
+IS
+   
+   PROCEDURE Base
+   IS
+   BEGIN
+      Domain_SYS.Language_Refreshed(lu_name_, Get_Client_Values___, Get_Db_Values___, 'STATE');
+   END Base;
+
+BEGIN
+   Base;
+END Language_Refreshed;
+
+
+--@IgnoreMissingSysinit
+PROCEDURE Init
+IS
+   
+   PROCEDURE Base
+   IS
+   BEGIN
+      Domain_SYS.Load_State(lu_name_, Get_Client_Values___, Get_Db_Values___);
+   END Base;
+
+BEGIN
+   Base;
+END Init;
+
+BEGIN
+   Init;
+END C_Country_Data_API;
+-- [END IFS COMPLETE BLOCK]
+/
+SHOW ERROR
+
+GRANT EXECUTE ON C_Country_Data_API TO IFSSYS
+/

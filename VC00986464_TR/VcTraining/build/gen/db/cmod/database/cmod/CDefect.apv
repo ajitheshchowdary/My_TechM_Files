@@ -1,0 +1,98 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CDefect
+--  Type:         Entity
+--  Component:    CMOD
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+-----------------------------------------------------------------------------
+-------------------- BASE VIEW DEFINITION -----------------------------------
+-----------------------------------------------------------------------------
+
+PROMPT Creating C_DEFECT view
+
+-- [IFS COMPLETE BLOCK VIEW C_DEFECT]
+CREATE OR REPLACE VIEW C_DEFECT AS
+SELECT
+       bug_id                         bug_id,
+       jira_id                        jira_id,
+       Status_API.Decode(status) status,
+       status                         status_db,
+       description                    description,
+       tested_by                      tested_by,
+       detected_by                    detected_by,
+       assigned_to                    assigned_to,
+       Root_Cause_API.Decode(root_cause) root_cause,
+       root_cause                     root_cause_db,
+       detected_on                    detected_on,
+       detected_in_env                detected_in_env,
+       category                       category,
+       git_pr_no                      git_pr_no,
+       priority                       priority,
+       closed_in_release              closed_in_release,
+       closed_on                      closed_on,
+       remarks                        remarks,
+       sub_project_id                 sub_project_id,
+       fs_id                          fs_id,
+       dev_status                     dev_status,
+       created_by                     created_by,
+       closed_by                      closed_by,
+       last_updated_on                last_updated_on,
+       rowkey                         objkey,
+       to_char(rowversion,'YYYYMMDDHH24MISS') objversion,
+       rowid                          objid
+FROM   c_defect_tab
+WITH   READ ONLY;
+-- [END IFS COMPLETE BLOCK]
+
+COMMENT ON TABLE C_DEFECT
+   IS 'LU=CDefect^PROMPT=C Defect^MODULE=CMOD^TABLE=C_DEFECT_TAB^';
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   PROCEDURE Alter_Column_Comment (
+      view_name_   IN VARCHAR2,
+      column_name_ IN VARCHAR2,
+      comment_     IN VARCHAR2)
+   IS
+      stmt_ VARCHAR2(32767) := 'COMMENT ON COLUMN ' || view_name_ || '.' || column_name_ || ' IS ''' || REPLACE(comment_, '''', '''''') || '''';
+   BEGIN
+      EXECUTE IMMEDIATE stmt_;
+   END Alter_Column_Comment;
+BEGIN
+   Alter_Column_Comment('C_DEFECT', 'bug_id', 'FLAGS=KMI--^DATATYPE=NUMBER^PROMPT=Bug Id^');
+   Alter_Column_Comment('C_DEFECT', 'jira_id', 'FLAGS=AMI-L^DATATYPE=STRING(30)^PROMPT=Jira Id^');
+   Alter_Column_Comment('C_DEFECT', 'status', 'FLAGS=AMIUL^DATATYPE=STRING(200)^ENUMERATION=Status^PROMPT=Status^');
+   Alter_Column_Comment('C_DEFECT', 'status_db', 'FLAGS=A----^DATATYPE=STRING(20)^PROMPT=Status^');
+   Alter_Column_Comment('C_DEFECT', 'description', 'FLAGS=A-IU-^DATATYPE=STRING(500)^PROMPT=Description^');
+   Alter_Column_Comment('C_DEFECT', 'tested_by', 'FLAGS=AMI-L^DATATYPE=STRING(100)^PROMPT=Tested By^');
+   Alter_Column_Comment('C_DEFECT', 'detected_by', 'FLAGS=AMIUL^DATATYPE=STRING(100)^PROMPT=Detected By^');
+   Alter_Column_Comment('C_DEFECT', 'assigned_to', 'FLAGS=AMIUL^DATATYPE=STRING(100)^PROMPT=Assigned To^');
+   Alter_Column_Comment('C_DEFECT', 'root_cause', 'FLAGS=AMIUL^DATATYPE=STRING(200)^ENUMERATION=RootCause^PROMPT=Root Cause^');
+   Alter_Column_Comment('C_DEFECT', 'root_cause_db', 'FLAGS=A----^DATATYPE=STRING(20)^PROMPT=Root Cause^');
+   Alter_Column_Comment('C_DEFECT', 'detected_on', 'FLAGS=AMIU-^DATATYPE=DATE/DATE^PROMPT=Detected On^');
+   Alter_Column_Comment('C_DEFECT', 'detected_in_env', 'FLAGS=A-IUL^DATATYPE=STRING(100)^PROMPT=Detected In Env^');
+   Alter_Column_Comment('C_DEFECT', 'category', 'FLAGS=A-IUL^DATATYPE=STRING(100)^PROMPT=Category^');
+   Alter_Column_Comment('C_DEFECT', 'git_pr_no', 'FLAGS=A-IU-^DATATYPE=NUMBER^PROMPT=Git Pr No^');
+   Alter_Column_Comment('C_DEFECT', 'priority', 'FLAGS=AMIUL^DATATYPE=STRING(100)^PROMPT=Priority^');
+   Alter_Column_Comment('C_DEFECT', 'closed_in_release', 'FLAGS=A-IU-^DATATYPE=STRING(100)^PROMPT=Closed In Release^');
+   Alter_Column_Comment('C_DEFECT', 'closed_on', 'FLAGS=A-IU-^DATATYPE=DATE/DATE^PROMPT=Closed On^');
+   Alter_Column_Comment('C_DEFECT', 'remarks', 'FLAGS=A-IU-^DATATYPE=STRING(100)^PROMPT=Remarks^');
+   Alter_Column_Comment('C_DEFECT', 'sub_project_id', 'FLAGS=A-IU-^DATATYPE=STRING(100)^PROMPT=Sub Project Id^');
+   Alter_Column_Comment('C_DEFECT', 'fs_id', 'FLAGS=A-I--^DATATYPE=STRING(100)^PROMPT=Fs Id^');
+   Alter_Column_Comment('C_DEFECT', 'dev_status', 'FLAGS=A-IU-^DATATYPE=STRING(100)^PROMPT=Dev Status^');
+   Alter_Column_Comment('C_DEFECT', 'created_by', 'FLAGS=A-I--^DATATYPE=STRING(100)^PROMPT=Created By^');
+   Alter_Column_Comment('C_DEFECT', 'closed_by', 'FLAGS=A-I--^DATATYPE=STRING(100)^PROMPT=Closed By^');
+   Alter_Column_Comment('C_DEFECT', 'last_updated_on', 'FLAGS=A-I--^DATATYPE=DATE/DATETIME^PROMPT=Last Updated On^');
+   EXECUTE IMMEDIATE 'GRANT SELECT ON C_DEFECT TO IFSSYS';
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+

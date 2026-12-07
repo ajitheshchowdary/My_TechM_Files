@@ -1,0 +1,1425 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CPersonInforHandling
+--  Type:         Entity
+--  Component:    ENTERP
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+--Storing resulting json metadata in database splitted by indivudual objects
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   projection_ VARCHAR2(250) := 'CPersonInforHandling';
+   header_     Model_Design_SYS.Fnd_Model_Design_Rec;
+   json_       VARCHAR2(32767);
+BEGIN
+   header_ := Model_Design_SYS.Prepare_Design_Data_Load('projection', projection_, Model_Design_SYS.SERVER_METADATA,
+      'Personal Information Page');
+   json_ := '{"projection": {"Name": "CPersonInforHandling","Metadata": {"Version": "[#[generate:version]#]","Description": "Personal Information Page","Category": ["Users"]},"Container": {"EntitySets": [{"Name": "Reference_CDefect","EntityType": "CDefect"},{"Name": "CPersonInforSet","EntityType": "CPersonInfor"}[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entityset_Metadata:{"Projection": "CPersonInforHandling","Lu": ["CPersonInfor","CDefect"]}]#]],"Singletons": [],"Actions": [[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Action_Metadata:{"Projection":"CPersonInforHandling"}]#]],"Functions": []},"Enumerations": [{"Name": "RootCause","Values": [{"Identifier": "FunctionalGap","DbValue": "FUNCTIONAL_GAP"},{"Identifier": "DataError","DbValue": "DATA_ERROR"},{"Identifier": "DevelopmentGap","DbValue": "DEVELOPMENT_GAP"},{"Identifier": "NonFunctional","DbValue": "NON_FUNCTIONAL"}]},{"Name": "Status","Values": [{"Identifier": "Open","DbValue": "OPEN"},{"Identifier": "Hold","DbValue": "HOLD"},{"Identifier": "Close","DbValue": "CLOSE"}]},{"Name": "UserId","Values": [{"Identifier": "Ab001122","DbValue": "AB001122"},{"Identifier": "Ab001133","DbValue": "AB001133"},{"Identifier": "Ab001144","DbValue": "AB001144"},{"Identifier": "Ab001155","DbValue": "AB001155"},{"Identifier": "Ab001166","DbValue": "AB001166"},{"Identifier": "Ab001177","DbValue": "AB001177"}]},{"Name": "Country","Values": [{"Identifier": "Albana","DbValue": "ALBANA"},{"Identifier": "Algeria","DbValue": "ALGERIA"},{"Identifier": "Australia","DbValue": "AUSTRALIA"},{"Identifier": "Argentina","DbValue": "ARGENTINA"},{"Identifier": "Bulgaria","DbValue": "BULGARIA"},{"Identifier": "Belgium","DbValue": "BELGIUM"},{"Identifier": "Brazil","DbValue": "BRAZIL"},{"Identifier": "China","DbValue": "CHINA"},{"Identifier": "Chile","DbValue": "CHILE"},{"Identifier": "India","DbValue": "INDIA"},{"Identifier": "Japan","DbValue": "JAPAN"},{"Identifier": "UnitedStates","DbValue": "UNITEDSTATES"}]},{"Name": "DefaultLanguage","Values": [{"Identifier": "French","DbValue": "FRENCH"},{"Identifier": "German","DbValue": "GERMAN"},{"Identifier": "English","DbValue": "ENGLISH"},{"Identifier": "Telugu","DbValue": "TELUGU"},{"Identifier": "Hindi","DbValue": "HINDI"},{"Identifier": "Mandarin","DbValue": "MANDARIN"},{"Identifier": "Japanese","DbValue": "JAPANESE"},{"Identifier": "Tamil","DbValue": "TAMIL"},{"Identifier": "Korean","DbValue": "KOREAN"},{"Identifier": "Urdu","DbValue": "URDU"}]}[#[';
+   json_ := json_ || 'jsoncallback:Custom_Object_Proxy_SYS.Server_Enumeration_Metadata:{"Projection": "CPersonInforHandling","Lu": ["CPersonInfor","CDefect"]}]#]],"Structures": [{"Name": "CPersonInforCopyValues","PLSQLRecordName": "C_PERSON_INFOR_HANDLING_SVC.COPY_VALUES_REC","Attributes": [{"Name": "ModifiedSource","DataType": "Entity","SubType": "CPersonInfor","Collection": false,"Nullable": true,"AttrName": "MODIFIED_SOURCE","Execute": {"SQL": {"ImplementationType": "VARCHAR2"}}}]},{"Name": "StreamInfoRec","PLSQLRecordName": "C_PERSON_INFOR_HANDLING_SVC.STREAM_INFO_REC","Attributes": [{"Name": "FileName","DataType": "Text"},{"Name": "MimeType","DataType": "Text"}]},{"Name": "EntityDec","PLSQLRecordName": "C_PERSON_INFOR_HANDLING_SVC.ENTITY_DEC","Attributes": [{"Name": "ETag","DataType": "Text"},{"Name": "Info","DataType": "Text"},{"Name": "Attr","DataType": "Text"}]}[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Structure_Metadata:{"Projection": "CPersonInforHandling","Lu": ["CPersonInfor","CDefect"]}]#]],"Entities": [{"Name": "CPersonInfor","SupportWarnings": false,"Execute": {"SQL": {"From": "[#[callback:Custom_Object_Proxy_SYS.Server_View_Metadata:{"Projection":"CPersonInforHandling","Lu":"CPersonInfor","View":"C_PERSON_INFOR"}]#]"}},"Keys": ["Name"],"KeysWhere": "(name = :Name)","Attributes": [{"Name": "ETag","DataType": "ETag","Collection": false,"Size": 128,"Nullable": true,"Execute": {"SQL": {"Select": "''W/\"''||objid||'':''||objversion||''\"''","ImplementationType": "VARCHAR2","Alias": "etag"}}},{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"Execute": {"SQL": {"Select": "''CPersonInfor''","ImplementationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''NAME=''||name||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}},{"Name": "Objgrants","DataType": "Text","Collection": false,"Size": 2000,"Nullable": true,"Insertable": false,"Updatable": false,"AttrName": "OBJGRANTS","Keygeneration": "Server","Execute": {"SQL": {"Select": "NULL","ImplementationType": "VARCHAR2","Alias": "objgrants"}}},{"Name": "Name","DataType": "Text","Collection": false,"Size": 50,"Nullable": false,"Updatable": false,"AttrName": "NAME","Keygeneration": "User","Execute": {"SQL": {"Select": "name","ImplementationType": "VARCHAR2","Alias": "name"}}},{"Name": "PersonId","DataType": "Text","Collect';
+   json_ := json_ || 'ion": false,"Size": 40,"Nullable": true,"Updatable": false,"AttrName": "PERSON_ID","Keygeneration": "User","Execute": {"SQL": {"Select": "person_id","ImplementationType": "VARCHAR2","Alias": "person_id"}}},{"Name": "AlterName","DataType": "Text","Collection": false,"Size": 40,"Nullable": true,"Updatable": true,"AttrName": "ALTER_NAME","Keygeneration": "User","Execute": {"SQL": {"Select": "alter_name","ImplementationType": "VARCHAR2","Alias": "alter_name"}}},{"Name": "DefaultLanguage","DataType": "Enumeration","SubType": "DefaultLanguage","Collection": false,"Size": 20,"Nullable": true,"Updatable": true,"AttrName": "DEFAULT_LANGUAGE_DB","Keygeneration": "User","Execute": {"SQL": {"Select": "default_language_db","OrderBy": "default_language","ImplementationType": "VARCHAR2","Alias": "default_language"}}},{"Name": "Country","DataType": "Enumeration","SubType": "Country","Collection": false,"Size": 20,"Nullable": true,"Updatable": true,"AttrName": "COUNTRY_DB","Keygeneration": "User","Execute": {"SQL": {"Select": "country_db","OrderBy": "country","ImplementationType": "VARCHAR2","Alias": "country"}}},{"Name": "CreationDate","DataType": "Date","Collection": false,"Nullable": true,"Updatable": false,"AttrName": "CREATION_DATE","Keygeneration": "User","Execute": {"SQL": {"Select": "creation_date","ImplementationType": "DATE","Alias": "creation_date"}}},{"Name": "UserId","DataType": "Enumeration","SubType": "UserId","Collection": false,"Size": 20,"Nullable": true,"Updatable": true,"AttrName": "USER_ID_DB","Keygeneration": "User","Execute": {"SQL": {"Select": "user_id_db","OrderBy": "user_id","ImplementationType": "VARCHAR2","Alias": "user_id"}}}[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Attribute_Metadata:{"Projection":"CPersonInforHandling","Lu":"CPersonInfor","Type":"Entity","Name":"CPersonInfor","View":"C_PERSON_INFOR"}]#]],"Computed": [],"Annotations": [{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"Execute": {"SQL": {"Select": "''CPersonInfor''","ImplementationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''NAME=''||name||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}}],"Navigation": [{"Name": "CPersonInforRef","Collection": false,"Target": "CDefect","Keys": [{"ThisAttribute": "Name","TargetAttribute": "AssignedTo"}],"ParentAttributes": ["Name"],';
+   json_ := json_ || '"ChildAttributes": ["AssignedTo"],"Where": "(:parent.name = :child.assigned_to)"}[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Nav_Metadata:{"Projection":"CPersonInforHandling","Entity":"CPersonInfor","Lu":"CPersonInfor","View":"C_PERSON_INFOR"}]#]],"CRUD": [{"Name": "Default","DataType": "Entity","SubType": "CPersonInfor","Collection": false,"CollectionBound": true,"Parameters": [],"Execute": {"SQL": {"From": "TABLE(C_Person_Infor_Handling_SVC.CRUD_Default(:Attr, c_person_infor## => ''''))","Bind": [{"Kind": "ClientSYS.AttributeString","Name": "Attr","ImplementationType": "VARCHAR2"}]}}},{"Name": "DefaultCopy","DataType": "Entity","SubType": "CPersonInfor","Collection": false,"CollectionBound": true,"Parameters": [{"Name": "CopyValues","DataType": "Structure","SubType": "CPersonInforCopyValues","Collection": false,"Nullable": true}],"Execute": {"PL-SQL": {"Code": ["BEGIN"," :Return_$ := C_Person_Infor_Handling_SVC.CRUD_Default_Copy(:CopyValues, c_person_infor## => '''');","END;"],"Bind": [{"Kind": "Parameter","Name": "CopyValues","ImplementationType": "STRUCTURE","SubType": "C_PERSON_INFOR_HANDLING_SVC.COPY_VALUES_REC"},{"Kind": "EntityDec$","Name": "Return_$","ImplementationType": "STRUCTURE","SubType": "C_PERSON_INFOR_HANDLING_SVC.ENTITY_DEC","Direction": "OUT"}]}}},{"Name": "Create","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_Person_Infor_Handling_SVC.CRUD_Create(:Attr, :Action$, c_person_infor## => '''');","END;"],"Bind": [{"Kind": "ClientSYS.AttributeString","Name": "Attr","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "Update","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_Person_Infor_Handling_SVC.CRUD_Update(:ETag, :Name, :Attr, :Action$, c_person_infor## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "Name","ImplementationType": "VARCHAR2"},{"Kind": "ClientSYS.AttributeString","Name": "Attr","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "Delete","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_';
+   json_ := json_ || 'Person_Infor_Handling_SVC.CRUD_Delete(:ETag, :Name, :Action$, c_person_infor## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "Name","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}}],"Actions": [],"Functions": [{"Name": "DefaultCopy","DataType": "Entity","SubType": "CPersonInfor","Collection": false,"CrudOperation": true,"Parameters": [{"Name": "CopyValues","DataType": "Structure","SubType": "CPersonInforCopyValues","Collection": false,"Nullable": true}],"Execute": {"PL-SQL": {"Code": ["BEGIN"," :Return_$ := C_Person_Infor_Handling_SVC.CRUD_Default_Copy(:ETag, :Name, :CopyValues, c_person_infor## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "Name","ImplementationType": "VARCHAR2"},{"Kind": "Parameter","Name": "CopyValues","ImplementationType": "STRUCTURE","SubType": "C_PERSON_INFOR_HANDLING_SVC.COPY_VALUES_REC"},{"Kind": "EntityDec$","Name": "Return_$","ImplementationType": "STRUCTURE","SubType": "C_PERSON_INFOR_HANDLING_SVC.ENTITY_DEC","Direction": "OUT"}]}}}]},{"Name": "CDefect","SupportWarnings": false,"Execute": {"SQL": {"From": "[#[callback:Custom_Object_Proxy_SYS.Server_View_Metadata:{"Projection":"CPersonInforHandling","Lu":"CDefect","View":"C_DEFECT"}]#]"}},"Keys": ["BugId"],"KeysWhere": "(bug_id = :BugId)","Attributes": [{"Name": "ETag","DataType": "ETag","Collection": false,"Size": 128,"Nullable": true,"Execute": {"SQL": {"Select": "''W/\"''||objid||'':''||objversion||''\"''","ImplementationType": "VARCHAR2","Alias": "etag"}}},{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"Execute": {"SQL": {"Select": "''CDefect''","ImplementationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''BUG_ID=''||bug_id||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}},{"Name": "Objgrants","DataType": "Text","Collection": false,"Size": 2000,"Nullable": true,"Insertable": false,"Updatable": false,"AttrName": "OBJGRANTS","Keygeneration": "Server","Execute": {"SQL": {"Select": "NULL","ImplementationType": "VARCHAR2","Alias": "objgrants"}}},{"Name": "BugId","DataType": "Number","Collection": false,"Nullable": false,"Updatable": false,"AttrName": "BUG_ID","Keyge';
+   json_ := json_ || 'neration": "User","Execute": {"SQL": {"Select": "bug_id","ImplementationType": "NUMBER","Alias": "bug_id"}}},{"Name": "JiraId","DataType": "Text","Collection": false,"Size": 30,"Nullable": false,"Updatable": false,"AttrName": "JIRA_ID","Keygeneration": "User","Execute": {"SQL": {"Select": "jira_id","ImplementationType": "VARCHAR2","Alias": "jira_id"}}},{"Name": "Status","DataType": "Enumeration","SubType": "Status","Collection": false,"Size": 20,"Nullable": false,"Updatable": true,"AttrName": "STATUS_DB","Keygeneration": "User","Execute": {"SQL": {"Select": "status_db","OrderBy": "status","ImplementationType": "VARCHAR2","Alias": "status"}}},{"Name": "Description","DataType": "Text","Collection": false,"Size": 500,"Nullable": true,"Updatable": true,"AttrName": "DESCRIPTION","Keygeneration": "User","Execute": {"SQL": {"Select": "description","ImplementationType": "VARCHAR2","Alias": "description"}}},{"Name": "TestedBy","DataType": "Text","Collection": false,"Size": 100,"Nullable": false,"Updatable": false,"AttrName": "TESTED_BY","Keygeneration": "User","Execute": {"SQL": {"Select": "tested_by","ImplementationType": "VARCHAR2","Alias": "tested_by"}}},{"Name": "DetectedBy","DataType": "Text","Collection": false,"Size": 100,"Nullable": false,"Updatable": true,"AttrName": "DETECTED_BY","Keygeneration": "User","Execute": {"SQL": {"Select": "detected_by","ImplementationType": "VARCHAR2","Alias": "detected_by"}}},{"Name": "AssignedTo","DataType": "Text","Collection": false,"Size": 100,"Nullable": false,"Updatable": true,"AttrName": "ASSIGNED_TO","Keygeneration": "User","Execute": {"SQL": {"Select": "assigned_to","ImplementationType": "VARCHAR2","Alias": "assigned_to"}}},{"Name": "RootCause","DataType": "Enumeration","SubType": "RootCause","Collection": false,"Size": 20,"Nullable": false,"Updatable": true,"AttrName": "ROOT_CAUSE_DB","Keygeneration": "User","Execute": {"SQL": {"Select": "root_cause_db","OrderBy": "root_cause","ImplementationType": "VARCHAR2","Alias": "root_cause"}}},{"Name": "DetectedOn","DataType": "Date","Collection": false,"Nullable": false,"Updatable": true,"AttrName": "DETECTED_ON","Keygeneration": "User","Execute": {"SQL": {"Select": "detected_on","ImplementationType": "DATE","Alias": "detected_on"}}},{"Name": "DetectedInEnv","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "DETECTED_IN_ENV","Keygeneration": "User","Execute": {"SQL": {"Select": "';
+   json_ := json_ || 'detected_in_env","ImplementationType": "VARCHAR2","Alias": "detected_in_env"}}},{"Name": "Category","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "CATEGORY","Keygeneration": "User","Execute": {"SQL": {"Select": "category","ImplementationType": "VARCHAR2","Alias": "category"}}},{"Name": "GitPrNo","DataType": "Number","Collection": false,"Nullable": true,"Updatable": true,"AttrName": "GIT_PR_NO","Keygeneration": "User","Execute": {"SQL": {"Select": "git_pr_no","ImplementationType": "NUMBER","Alias": "git_pr_no"}}},{"Name": "Priority","DataType": "Text","Collection": false,"Size": 100,"Nullable": false,"Updatable": true,"AttrName": "PRIORITY","Keygeneration": "User","Execute": {"SQL": {"Select": "priority","ImplementationType": "VARCHAR2","Alias": "priority"}}},{"Name": "ClosedInRelease","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "CLOSED_IN_RELEASE","Keygeneration": "User","Execute": {"SQL": {"Select": "closed_in_release","ImplementationType": "VARCHAR2","Alias": "closed_in_release"}}},{"Name": "ClosedOn","DataType": "Date","Collection": false,"Nullable": true,"Updatable": true,"AttrName": "CLOSED_ON","Keygeneration": "User","Execute": {"SQL": {"Select": "closed_on","ImplementationType": "DATE","Alias": "closed_on"}}},{"Name": "Remarks","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "REMARKS","Keygeneration": "User","Execute": {"SQL": {"Select": "remarks","ImplementationType": "VARCHAR2","Alias": "remarks"}}},{"Name": "SubProjectId","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "SUB_PROJECT_ID","Keygeneration": "User","Execute": {"SQL": {"Select": "sub_project_id","ImplementationType": "VARCHAR2","Alias": "sub_project_id"}}},{"Name": "FsId","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": false,"AttrName": "FS_ID","Keygeneration": "User","Execute": {"SQL": {"Select": "fs_id","ImplementationType": "VARCHAR2","Alias": "fs_id"}}},{"Name": "DevStatus","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "DEV_STATUS","Keygeneration": "User","Execute": {"SQL": {"Select": "dev_status","ImplementationType": "VARCHAR2","Alias": "dev_status"}}},{"Name": "CreatedBy","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updat';
+   json_ := json_ || 'able": false,"AttrName": "CREATED_BY","Keygeneration": "User","Execute": {"SQL": {"Select": "created_by","ImplementationType": "VARCHAR2","Alias": "created_by"}}},{"Name": "ClosedBy","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": false,"AttrName": "CLOSED_BY","Keygeneration": "User","Execute": {"SQL": {"Select": "closed_by","ImplementationType": "VARCHAR2","Alias": "closed_by"}}},{"Name": "LastUpdatedOn","DataType": "Timestamp","Collection": false,"Nullable": true,"Updatable": false,"AttrName": "LAST_UPDATED_ON","Keygeneration": "User","Execute": {"SQL": {"Select": "last_updated_on","ImplementationType": "DATE","Alias": "last_updated_on"}}}[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Attribute_Metadata:{"Projection":"CPersonInforHandling","Lu":"CDefect","Type":"Entity","Name":"CDefect","View":"C_DEFECT"}]#]],"Computed": [],"Annotations": [{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"Execute": {"SQL": {"Select": "''CDefect''","ImplementationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''BUG_ID=''||bug_id||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}}],"Navigation": [[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Nav_Metadata:{"Projection":"CPersonInforHandling","Entity":"CDefect","Lu":"CDefect","View":"C_DEFECT"}]#]],"CRUD": [],"Actions": [],"Functions": []}[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Type_Metadata:{"Projection": "CPersonInforHandling","Lu": ["CPersonInfor","CDefect"]}]#]]}}';
+   Model_Design_SYS.Add_Model_Design_Template(header_, json_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   projection_ VARCHAR2(250) := 'CPersonInforHandling';
+   header_     Model_Design_SYS.Fnd_Model_Design_Rec;
+   json_       VARCHAR2(32767);
+BEGIN
+   header_ := Model_Design_SYS.Prepare_Design_Data_Load('projection', projection_, Model_Design_SYS.CLIENT_METADATA, '');
+   json_ := '{"name": "CPersonInforHandling","service": "CPersonInforHandling.svc","version": "-294628885","contains": {"Reference_CDefect": {"name": "Reference_CDefect","entity": "CDefect","array": true,"defaultfilter": false},"CPersonInforSet": {"name": "CPersonInforSet","entity": "CPersonInfor","array": true,"defaultfilter": false}[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entityset_Metadata:{"Projection": "CPersonInforHandling","Lu": ["CPersonInfor","CDefect"]}]#]},"enumerations": {"RootCause": {"name": "RootCause","values": ["FunctionalGap","DataError","DevelopmentGap","NonFunctional"],"labels": [{"value": "FunctionalGap","label": "[#[translateEnum:Root_Cause_API.Decode(''FUNCTIONAL_GAP''):Functional Gap]#]"},{"value": "DataError","label": "[#[translateEnum:Root_Cause_API.Decode(''DATA_ERROR''):Data Error]#]"},{"value": "DevelopmentGap","label": "[#[translateEnum:Root_Cause_API.Decode(''DEVELOPMENT_GAP''):Development Gap]#]"},{"value": "NonFunctional","label": "[#[translateEnum:Root_Cause_API.Decode(''NON_FUNCTIONAL''):Non Functional]#]"}]},"Status": {"name": "Status","values": ["Open","Hold","Close"],"labels": [{"value": "Open","label": "[#[translateEnum:Status_API.Decode(''OPEN''):OPEN]#]"},{"value": "Hold","label": "[#[translateEnum:Status_API.Decode(''HOLD''):HOLD]#]"},{"value": "Close","label": "[#[translateEnum:Status_API.Decode(''CLOSE''):CLOSE]#]"}]},"UserId": {"name": "UserId","values": ["Ab001122","Ab001133","Ab001144","Ab001155","Ab001166","Ab001177"],"labels": [{"value": "Ab001122","label": "[#[translateEnum:User_Id_API.Decode(''AB001122''):AB001122]#]"},{"value": "Ab001133","label": "[#[translateEnum:User_Id_API.Decode(''AB001133''):AB001133]#]"},{"value": "Ab001144","label": "[#[translateEnum:User_Id_API.Decode(''AB001144''):AB001144]#]"},{"value": "Ab001155","label": "[#[translateEnum:User_Id_API.Decode(''AB001155''):AB001155]#]"},{"value": "Ab001166","label": "[#[translateEnum:User_Id_API.Decode(''AB001166''):AB001166]#]"},{"value": "Ab001177","label": "[#[translateEnum:User_Id_API.Decode(''AB001177''):AB001177]#]"}]},"Country": {"name": "Country","values": ["Albana","Algeria","Australia","Argentina","Bulgaria","Belgium","Brazil","China","Chile","India","Japan","UnitedStates"],"labels": [{"value": "Albana","label": "[#[translateEnum:Country_API.Decode(''ALBANA''):ALBANA]#]"},{"value": "Algeria","label": "[#[translateEnum:Country_API.Decode(''ALGERIA''):ALGERIA]#]"},{"value": "Australia","label":';
+   json_ := json_ || ' "[#[translateEnum:Country_API.Decode(''AUSTRALIA''):AUSTRALIA]#]"},{"value": "Argentina","label": "[#[translateEnum:Country_API.Decode(''ARGENTINA''):ARGENTINA]#]"},{"value": "Bulgaria","label": "[#[translateEnum:Country_API.Decode(''BULGARIA''):BULGARIA]#]"},{"value": "Belgium","label": "[#[translateEnum:Country_API.Decode(''BELGIUM''):BELGIUM]#]"},{"value": "Brazil","label": "[#[translateEnum:Country_API.Decode(''BRAZIL''):BRAZIL]#]"},{"value": "China","label": "[#[translateEnum:Country_API.Decode(''CHINA''):CHINA]#]"},{"value": "Chile","label": "[#[translateEnum:Country_API.Decode(''CHILE''):CHILE]#]"},{"value": "India","label": "[#[translateEnum:Country_API.Decode(''INDIA''):INDIA]#]"},{"value": "Japan","label": "[#[translateEnum:Country_API.Decode(''JAPAN''):JAPAN]#]"},{"value": "UnitedStates","label": "[#[translateEnum:Country_API.Decode(''UNITEDSTATES''):UNITEDSTATES]#]"}]},"DefaultLanguage": {"name": "DefaultLanguage","values": ["French","German","English","Telugu","Hindi","Mandarin","Japanese","Tamil","Korean","Urdu"],"labels": [{"value": "French","label": "[#[translateEnum:Default_Language_API.Decode(''FRENCH''):French]#]"},{"value": "German","label": "[#[translateEnum:Default_Language_API.Decode(''GERMAN''):German]#]"},{"value": "English","label": "[#[translateEnum:Default_Language_API.Decode(''ENGLISH''):English]#]"},{"value": "Telugu","label": "[#[translateEnum:Default_Language_API.Decode(''TELUGU''):Telugu]#]"},{"value": "Hindi","label": "[#[translateEnum:Default_Language_API.Decode(''HINDI''):Hindi]#]"},{"value": "Mandarin","label": "[#[translateEnum:Default_Language_API.Decode(''MANDARIN''):Mandarin]#]"},{"value": "Japanese","label": "[#[translateEnum:Default_Language_API.Decode(''JAPANESE''):Japanese]#]"},{"value": "Tamil","label": "[#[translateEnum:Default_Language_API.Decode(''TAMIL''):Tamil]#]"},{"value": "Korean","label": "[#[translateEnum:Default_Language_API.Decode(''KOREAN''):Korean]#]"},{"value": "Urdu","label": "[#[translateEnum:Default_Language_API.Decode(''URDU''):Urdu]#]"}]}[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Enumeration_Metadata:{"Projection": "CPersonInforHandling","Lu": ["CPersonInfor","CDefect"]}]#]},"entities": {"CPersonInfor": {"name": "CPersonInfor","hasETag": true,"hasKeys": true,"CRUD": "Create,Read,Update,Delete","luname": "CPersonInfor","ludependencies": ["CPersonInfor"],"keys": ["Name"],"attributes": {"Objgrants": {"datatype": "Text","size": 2000,"keygene';
+   json_ := json_ || 'ration": "Server","required": false,"editable": false,"updatable": false,"insertable": false,"unbound": false,"multiselect": false},"Name": {"datatype": "Text","size": 50,"keygeneration": "User","required": true,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"PersonId": {"datatype": "Text","size": 40,"keygeneration": "User","required": false,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"AlterName": {"datatype": "Text","size": 40,"keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"DefaultLanguage": {"datatype": "Enumeration","size": 20,"subtype": "DefaultLanguage","keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"Country": {"datatype": "Enumeration","size": 20,"subtype": "Country","keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"CreationDate": {"datatype": "Date","keygeneration": "User","required": false,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"UserId": {"datatype": "Enumeration","size": 20,"subtype": "UserId","keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false}[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{"Projection": "CPersonInforHandling","Lu": "CPersonInfor","View": "C_PERSON_INFOR"}]#]},"references": {"CPersonInforRef": {"target": "CDefect","datasource": "CPersonInforHandling.svc/Reference_CDefect?$filter=AssignedTo eq $[Name]","mapping": {"Name": "AssignedTo"}}[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CPersonInforHandling","Lu":"CPersonInfor"}]#]},"arrays": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CPersonInforHandling","Entity":"CPersonInfor","Lu":"CPersonInfor"}]#]},"actions": {},"functions": {},"defaultcopyapplicable": true},"CDefect": {"name": "CDefect","hasETag": true,"hasKeys": true,"CRUD": "Read","luname": "CDefect","ludependencies": ["CDefect"],"keys": ["BugId"],"attributes": {"Objgrants": {"datatype": "Text","size';
+   json_ := json_ || '": 2000,"keygeneration": "Server","required": false,"editable": false,"updatable": false,"insertable": false,"unbound": false,"multiselect": false},"BugId": {"datatype": "Number","keygeneration": "User","required": true,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"JiraId": {"datatype": "Text","size": 30,"keygeneration": "User","required": true,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"Status": {"datatype": "Enumeration","size": 20,"subtype": "Status","keygeneration": "User","required": true,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"Description": {"datatype": "Text","size": 500,"keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"TestedBy": {"datatype": "Text","size": 100,"keygeneration": "User","required": true,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"DetectedBy": {"datatype": "Text","size": 100,"keygeneration": "User","required": true,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"AssignedTo": {"datatype": "Text","size": 100,"keygeneration": "User","required": true,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"RootCause": {"datatype": "Enumeration","size": 20,"subtype": "RootCause","keygeneration": "User","required": true,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"DetectedOn": {"datatype": "Date","keygeneration": "User","required": true,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"DetectedInEnv": {"datatype": "Text","size": 100,"keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"Category": {"datatype": "Text","size": 100,"keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"GitPrNo": {"datatype": "Number","keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"Priority": {"datatype": "Text"';
+   json_ := json_ || ',"size": 100,"keygeneration": "User","required": true,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"ClosedInRelease": {"datatype": "Text","size": 100,"keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"ClosedOn": {"datatype": "Date","keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"Remarks": {"datatype": "Text","size": 100,"keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"SubProjectId": {"datatype": "Text","size": 100,"keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"FsId": {"datatype": "Text","size": 100,"keygeneration": "User","required": false,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"DevStatus": {"datatype": "Text","size": 100,"keygeneration": "User","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false},"CreatedBy": {"datatype": "Text","size": 100,"keygeneration": "User","required": false,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"ClosedBy": {"datatype": "Text","size": 100,"keygeneration": "User","required": false,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false},"LastUpdatedOn": {"datatype": "Timestamp","keygeneration": "User","required": false,"editable": {"==": [{"var": "record.etag"},null]},"updatable": false,"insertable": true,"unbound": false,"multiselect": false}[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{"Projection": "CPersonInforHandling","Lu": "CDefect","View": "C_DEFECT"}]#]},"references": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CPersonInforHandling","Lu":"CDefect"}]#]},"arrays": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CPersonInforHandling","Entity":"CDefect","Lu":"CDefect"}]#]},"actions": {},"functions": {}}[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Type_Metadata:{"Projection": "CPersonInf';
+   json_ := json_ || 'orHandling","Lu": ["CPersonInfor","CDefect"]}]#]},"structures": {"CPersonInforCopyValues": {"name": "CPersonInforCopyValues","attributes": {"ModifiedSource": {"datatype": "Entity","subtype": "CPersonInfor","required": false,"editable": true,"updatable": true,"insertable": true,"unbound": false,"multiselect": false}},"references": {},"arrays": {}}},"actions": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Action_Metadata:{"Projection": "CPersonInforHandling"}]#]},"functions": {},"objectconnections": [#[metacallback:Dynamic_Reference_Metadata_API.Get_Json_Entities_:CDefect,CPersonInfor]#]}';
+   Model_Design_SYS.Add_Model_Design_Template(header_, json_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   projection_ VARCHAR2(250) := 'CPersonInforHandling';
+   header_     Model_Design_SYS.Fnd_Model_Api_Doc_Rec;
+   json_       VARCHAR2(32767);
+BEGIN
+   header_ := Model_Design_SYS.Prepare_Doc_Load('projection', projection_, Model_Design_SYS.SERVER_METADATA, 'Personal Information Page');
+   json_ := '{"projection": {"Name": "CPersonInforHandling","Metadata": {"Version": "[#[generate:version]#]","Description": "Personal Information Page","Category": ["Users"]},"Container": {"EntitySets": [{"Name": "Reference_CDefect","EntityType": "CDefect"},{"Name": "CPersonInforSet","EntityType": "CPersonInfor"}],"Singletons": [],"Actions": [],"Functions": []},"Enumerations": [{"Name": "RootCause","Values": [{"Identifier": "FunctionalGap","DbValue": "FUNCTIONAL_GAP"},{"Identifier": "DataError","DbValue": "DATA_ERROR"},{"Identifier": "DevelopmentGap","DbValue": "DEVELOPMENT_GAP"},{"Identifier": "NonFunctional","DbValue": "NON_FUNCTIONAL"}]},{"Name": "Status","Values": [{"Identifier": "Open","DbValue": "OPEN"},{"Identifier": "Hold","DbValue": "HOLD"},{"Identifier": "Close","DbValue": "CLOSE"}]},{"Name": "UserId","Values": [{"Identifier": "Ab001122","DbValue": "AB001122"},{"Identifier": "Ab001133","DbValue": "AB001133"},{"Identifier": "Ab001144","DbValue": "AB001144"},{"Identifier": "Ab001155","DbValue": "AB001155"},{"Identifier": "Ab001166","DbValue": "AB001166"},{"Identifier": "Ab001177","DbValue": "AB001177"}]},{"Name": "Country","Values": [{"Identifier": "Albana","DbValue": "ALBANA"},{"Identifier": "Algeria","DbValue": "ALGERIA"},{"Identifier": "Australia","DbValue": "AUSTRALIA"},{"Identifier": "Argentina","DbValue": "ARGENTINA"},{"Identifier": "Bulgaria","DbValue": "BULGARIA"},{"Identifier": "Belgium","DbValue": "BELGIUM"},{"Identifier": "Brazil","DbValue": "BRAZIL"},{"Identifier": "China","DbValue": "CHINA"},{"Identifier": "Chile","DbValue": "CHILE"},{"Identifier": "India","DbValue": "INDIA"},{"Identifier": "Japan","DbValue": "JAPAN"},{"Identifier": "UnitedStates","DbValue": "UNITEDSTATES"}]},{"Name": "DefaultLanguage","Values": [{"Identifier": "French","DbValue": "FRENCH"},{"Identifier": "German","DbValue": "GERMAN"},{"Identifier": "English","DbValue": "ENGLISH"},{"Identifier": "Telugu","DbValue": "TELUGU"},{"Identifier": "Hindi","DbValue": "HINDI"},{"Identifier": "Mandarin","DbValue": "MANDARIN"},{"Identifier": "Japanese","DbValue": "JAPANESE"},{"Identifier": "Tamil","DbValue": "TAMIL"},{"Identifier": "Korean","DbValue": "KOREAN"},{"Identifier": "Urdu","DbValue": "URDU"}]}],"Structures": [{"Name": "CPersonInforCopyValues","PLSQLRecordName": "C_PERSON_INFOR_HANDLING_SVC.COPY_VALUES_REC","Attributes": [{"Name": "ModifiedSource","DataType": "Entity","SubType": "CPersonInfor","Collection": false,"Nullable": true,"Attr';
+   json_ := json_ || 'Name": "MODIFIED_SOURCE","Execute": {"SQL": {"ImplementationType": "VARCHAR2"}}}]},{"Name": "StreamInfoRec","PLSQLRecordName": "C_PERSON_INFOR_HANDLING_SVC.STREAM_INFO_REC","Attributes": [{"Name": "FileName","DataType": "Text"},{"Name": "MimeType","DataType": "Text"}]},{"Name": "EntityDec","PLSQLRecordName": "C_PERSON_INFOR_HANDLING_SVC.ENTITY_DEC","Attributes": [{"Name": "ETag","DataType": "Text"},{"Name": "Info","DataType": "Text"},{"Name": "Attr","DataType": "Text"}]}],"Entities": [{"Name": "CPersonInfor","SupportWarnings": false,"Execute": {"SQL": {"From": "[#[callback:Custom_Object_Proxy_SYS.Server_View_Metadata:{"Projection":"CPersonInforHandling","Lu":"CPersonInfor","View":"C_PERSON_INFOR"}]#]"}},"Keys": ["Name"],"KeysWhere": "(name = :Name)","Attributes": [{"Name": "ETag","DataType": "ETag","Collection": false,"Size": 128,"Nullable": true,"Execute": {"SQL": {"Select": "''W/\"''||objid||'':''||objversion||''\"''","ImplementationType": "VARCHAR2","Alias": "etag"}}},{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"Execute": {"SQL": {"Select": "''CPersonInfor''","ImplementationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''NAME=''||name||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}},{"Name": "Objgrants","DataType": "Text","Collection": false,"Size": 2000,"Nullable": true,"Insertable": false,"Updatable": false,"AttrName": "OBJGRANTS","Keygeneration": "Server","Execute": {"SQL": {"Select": "NULL","ImplementationType": "VARCHAR2","Alias": "objgrants"}}},{"Name": "Name","DataType": "Text","Collection": false,"Size": 50,"Nullable": false,"Updatable": false,"AttrName": "NAME","Keygeneration": "User","Execute": {"SQL": {"Select": "name","ImplementationType": "VARCHAR2","Alias": "name"}}},{"Name": "PersonId","DataType": "Text","Collection": false,"Size": 40,"Nullable": true,"Updatable": false,"AttrName": "PERSON_ID","Keygeneration": "User","Execute": {"SQL": {"Select": "person_id","ImplementationType": "VARCHAR2","Alias": "person_id"}}},{"Name": "AlterName","DataType": "Text","Collection": false,"Size": 40,"Nullable": true,"Updatable": true,"AttrName": "ALTER_NAME","Keygeneration": "User","Execute": {"SQL": {"Select": "alter_name","ImplementationType": "VARCHAR2","Alias": "alter_name"}}},{"Name": "DefaultLanguage","DataType": "Enumeration","SubType":';
+   json_ := json_ || ' "DefaultLanguage","Collection": false,"Size": 20,"Nullable": true,"Updatable": true,"AttrName": "DEFAULT_LANGUAGE_DB","Keygeneration": "User","Execute": {"SQL": {"Select": "default_language_db","OrderBy": "default_language","ImplementationType": "VARCHAR2","Alias": "default_language"}}},{"Name": "Country","DataType": "Enumeration","SubType": "Country","Collection": false,"Size": 20,"Nullable": true,"Updatable": true,"AttrName": "COUNTRY_DB","Keygeneration": "User","Execute": {"SQL": {"Select": "country_db","OrderBy": "country","ImplementationType": "VARCHAR2","Alias": "country"}}},{"Name": "CreationDate","DataType": "Date","Collection": false,"Nullable": true,"Updatable": false,"AttrName": "CREATION_DATE","Keygeneration": "User","Execute": {"SQL": {"Select": "creation_date","ImplementationType": "DATE","Alias": "creation_date"}}},{"Name": "UserId","DataType": "Enumeration","SubType": "UserId","Collection": false,"Size": 20,"Nullable": true,"Updatable": true,"AttrName": "USER_ID_DB","Keygeneration": "User","Execute": {"SQL": {"Select": "user_id_db","OrderBy": "user_id","ImplementationType": "VARCHAR2","Alias": "user_id"}}}[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Attribute_Metadata:{"Projection":"CPersonInforHandling","Lu":"CPersonInfor","Type":"Entity","Name":"CPersonInfor","View":"C_PERSON_INFOR"}]#]],"Computed": [],"Annotations": [{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"Execute": {"SQL": {"Select": "''CPersonInfor''","ImplementationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''NAME=''||name||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}}],"Navigation": [{"Name": "CPersonInforRef","Collection": false,"Target": "CDefect","Keys": [{"ThisAttribute": "Name","TargetAttribute": "AssignedTo"}],"ParentAttributes": ["Name"],"ChildAttributes": ["AssignedTo"],"Where": "(:parent.name = :child.assigned_to)"}[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Nav_Metadata:{"Projection":"CPersonInforHandling","Entity":"CPersonInfor","Lu":"CPersonInfor","View":"C_PERSON_INFOR"}]#]],"CRUD": [{"Name": "Default","DataType": "Entity","SubType": "CPersonInfor","Collection": false,"CollectionBound": true,"Parameters": [],"Execute": {"SQL": {"From": "TABLE(C_Person_Infor_Handling_SVC.CRUD_Default(:Attr, c_person_infor## => ''''))","Bind": [{"Kind": "C';
+   json_ := json_ || 'lientSYS.AttributeString","Name": "Attr","ImplementationType": "VARCHAR2"}]}}},{"Name": "DefaultCopy","DataType": "Entity","SubType": "CPersonInfor","Collection": false,"CollectionBound": true,"Parameters": [{"Name": "CopyValues","DataType": "Structure","SubType": "CPersonInforCopyValues","Collection": false,"Nullable": true}],"Execute": {"PL-SQL": {"Code": ["BEGIN"," :Return_$ := C_Person_Infor_Handling_SVC.CRUD_Default_Copy(:CopyValues, c_person_infor## => '''');","END;"],"Bind": [{"Kind": "Parameter","Name": "CopyValues","ImplementationType": "STRUCTURE","SubType": "C_PERSON_INFOR_HANDLING_SVC.COPY_VALUES_REC"},{"Kind": "EntityDec$","Name": "Return_$","ImplementationType": "STRUCTURE","SubType": "C_PERSON_INFOR_HANDLING_SVC.ENTITY_DEC","Direction": "OUT"}]}}},{"Name": "Create","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_Person_Infor_Handling_SVC.CRUD_Create(:Attr, :Action$, c_person_infor## => '''');","END;"],"Bind": [{"Kind": "ClientSYS.AttributeString","Name": "Attr","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "Update","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_Person_Infor_Handling_SVC.CRUD_Update(:ETag, :Name, :Attr, :Action$, c_person_infor## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "Name","ImplementationType": "VARCHAR2"},{"Kind": "ClientSYS.AttributeString","Name": "Attr","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}},{"Name": "Delete","DataType": "Structure","SubType": "EntityDec","Collection": false,"Parameters": [],"Execute": {"PL-SQL": {"Code": ["BEGIN","   :Return_$ := C_Person_Infor_Handling_SVC.CRUD_Delete(:ETag, :Name, :Action$, c_person_infor## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "Name","ImplementationType": "VARCHAR2"},{"Kind": "Action","Name": "Action$","ImplementationType": "VARCHAR2"}]}}}],"Actions": [],"Functions": [{"Name": "DefaultCopy","DataType": "Entity","SubType": "CPersonInfor","Collection": false,"CrudOperation": true,"Parameters": [{"Name": "CopyValues","DataType": "Structure","SubTyp';
+   json_ := json_ || 'e": "CPersonInforCopyValues","Collection": false,"Nullable": true}],"Execute": {"PL-SQL": {"Code": ["BEGIN"," :Return_$ := C_Person_Infor_Handling_SVC.CRUD_Default_Copy(:ETag, :Name, :CopyValues, c_person_infor## => '''');","END;"],"Bind": [{"Kind": "ETag","Name": "ETag","ImplementationType": "VARCHAR2"},{"Kind": "Attribute","Name": "Name","ImplementationType": "VARCHAR2"},{"Kind": "Parameter","Name": "CopyValues","ImplementationType": "STRUCTURE","SubType": "C_PERSON_INFOR_HANDLING_SVC.COPY_VALUES_REC"},{"Kind": "EntityDec$","Name": "Return_$","ImplementationType": "STRUCTURE","SubType": "C_PERSON_INFOR_HANDLING_SVC.ENTITY_DEC","Direction": "OUT"}]}}}]},{"Name": "CDefect","SupportWarnings": false,"Execute": {"SQL": {"From": "[#[callback:Custom_Object_Proxy_SYS.Server_View_Metadata:{"Projection":"CPersonInforHandling","Lu":"CDefect","View":"C_DEFECT"}]#]"}},"Keys": ["BugId"],"KeysWhere": "(bug_id = :BugId)","Attributes": [{"Name": "ETag","DataType": "ETag","Collection": false,"Size": 128,"Nullable": true,"Execute": {"SQL": {"Select": "''W/\"''||objid||'':''||objversion||''\"''","ImplementationType": "VARCHAR2","Alias": "etag"}}},{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"Execute": {"SQL": {"Select": "''CDefect''","ImplementationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''BUG_ID=''||bug_id||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}},{"Name": "Objgrants","DataType": "Text","Collection": false,"Size": 2000,"Nullable": true,"Insertable": false,"Updatable": false,"AttrName": "OBJGRANTS","Keygeneration": "Server","Execute": {"SQL": {"Select": "NULL","ImplementationType": "VARCHAR2","Alias": "objgrants"}}},{"Name": "BugId","DataType": "Number","Collection": false,"Nullable": false,"Updatable": false,"AttrName": "BUG_ID","Keygeneration": "User","Execute": {"SQL": {"Select": "bug_id","ImplementationType": "NUMBER","Alias": "bug_id"}}},{"Name": "JiraId","DataType": "Text","Collection": false,"Size": 30,"Nullable": false,"Updatable": false,"AttrName": "JIRA_ID","Keygeneration": "User","Execute": {"SQL": {"Select": "jira_id","ImplementationType": "VARCHAR2","Alias": "jira_id"}}},{"Name": "Status","DataType": "Enumeration","SubType": "Status","Collection": false,"Size": 20,"Nullable": false,"Updatable": true,"AttrName": "STATUS_DB","Keygeneration"';
+   json_ := json_ || ': "User","Execute": {"SQL": {"Select": "status_db","OrderBy": "status","ImplementationType": "VARCHAR2","Alias": "status"}}},{"Name": "Description","DataType": "Text","Collection": false,"Size": 500,"Nullable": true,"Updatable": true,"AttrName": "DESCRIPTION","Keygeneration": "User","Execute": {"SQL": {"Select": "description","ImplementationType": "VARCHAR2","Alias": "description"}}},{"Name": "TestedBy","DataType": "Text","Collection": false,"Size": 100,"Nullable": false,"Updatable": false,"AttrName": "TESTED_BY","Keygeneration": "User","Execute": {"SQL": {"Select": "tested_by","ImplementationType": "VARCHAR2","Alias": "tested_by"}}},{"Name": "DetectedBy","DataType": "Text","Collection": false,"Size": 100,"Nullable": false,"Updatable": true,"AttrName": "DETECTED_BY","Keygeneration": "User","Execute": {"SQL": {"Select": "detected_by","ImplementationType": "VARCHAR2","Alias": "detected_by"}}},{"Name": "AssignedTo","DataType": "Text","Collection": false,"Size": 100,"Nullable": false,"Updatable": true,"AttrName": "ASSIGNED_TO","Keygeneration": "User","Execute": {"SQL": {"Select": "assigned_to","ImplementationType": "VARCHAR2","Alias": "assigned_to"}}},{"Name": "RootCause","DataType": "Enumeration","SubType": "RootCause","Collection": false,"Size": 20,"Nullable": false,"Updatable": true,"AttrName": "ROOT_CAUSE_DB","Keygeneration": "User","Execute": {"SQL": {"Select": "root_cause_db","OrderBy": "root_cause","ImplementationType": "VARCHAR2","Alias": "root_cause"}}},{"Name": "DetectedOn","DataType": "Date","Collection": false,"Nullable": false,"Updatable": true,"AttrName": "DETECTED_ON","Keygeneration": "User","Execute": {"SQL": {"Select": "detected_on","ImplementationType": "DATE","Alias": "detected_on"}}},{"Name": "DetectedInEnv","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "DETECTED_IN_ENV","Keygeneration": "User","Execute": {"SQL": {"Select": "detected_in_env","ImplementationType": "VARCHAR2","Alias": "detected_in_env"}}},{"Name": "Category","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "CATEGORY","Keygeneration": "User","Execute": {"SQL": {"Select": "category","ImplementationType": "VARCHAR2","Alias": "category"}}},{"Name": "GitPrNo","DataType": "Number","Collection": false,"Nullable": true,"Updatable": true,"AttrName": "GIT_PR_NO","Keygeneration": "User","Execute": {"SQL": {"Select": "git_pr_no","Implement';
+   json_ := json_ || 'ationType": "NUMBER","Alias": "git_pr_no"}}},{"Name": "Priority","DataType": "Text","Collection": false,"Size": 100,"Nullable": false,"Updatable": true,"AttrName": "PRIORITY","Keygeneration": "User","Execute": {"SQL": {"Select": "priority","ImplementationType": "VARCHAR2","Alias": "priority"}}},{"Name": "ClosedInRelease","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "CLOSED_IN_RELEASE","Keygeneration": "User","Execute": {"SQL": {"Select": "closed_in_release","ImplementationType": "VARCHAR2","Alias": "closed_in_release"}}},{"Name": "ClosedOn","DataType": "Date","Collection": false,"Nullable": true,"Updatable": true,"AttrName": "CLOSED_ON","Keygeneration": "User","Execute": {"SQL": {"Select": "closed_on","ImplementationType": "DATE","Alias": "closed_on"}}},{"Name": "Remarks","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "REMARKS","Keygeneration": "User","Execute": {"SQL": {"Select": "remarks","ImplementationType": "VARCHAR2","Alias": "remarks"}}},{"Name": "SubProjectId","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "SUB_PROJECT_ID","Keygeneration": "User","Execute": {"SQL": {"Select": "sub_project_id","ImplementationType": "VARCHAR2","Alias": "sub_project_id"}}},{"Name": "FsId","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": false,"AttrName": "FS_ID","Keygeneration": "User","Execute": {"SQL": {"Select": "fs_id","ImplementationType": "VARCHAR2","Alias": "fs_id"}}},{"Name": "DevStatus","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": true,"AttrName": "DEV_STATUS","Keygeneration": "User","Execute": {"SQL": {"Select": "dev_status","ImplementationType": "VARCHAR2","Alias": "dev_status"}}},{"Name": "CreatedBy","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": false,"AttrName": "CREATED_BY","Keygeneration": "User","Execute": {"SQL": {"Select": "created_by","ImplementationType": "VARCHAR2","Alias": "created_by"}}},{"Name": "ClosedBy","DataType": "Text","Collection": false,"Size": 100,"Nullable": true,"Updatable": false,"AttrName": "CLOSED_BY","Keygeneration": "User","Execute": {"SQL": {"Select": "closed_by","ImplementationType": "VARCHAR2","Alias": "closed_by"}}},{"Name": "LastUpdatedOn","DataType": "Timestamp","Collection": false,"Nullable": true,"Updatable": false,"At';
+   json_ := json_ || 'trName": "LAST_UPDATED_ON","Keygeneration": "User","Execute": {"SQL": {"Select": "last_updated_on","ImplementationType": "DATE","Alias": "last_updated_on"}}}[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Attribute_Metadata:{"Projection":"CPersonInforHandling","Lu":"CDefect","Type":"Entity","Name":"CDefect","View":"C_DEFECT"}]#]],"Computed": [],"Annotations": [{"Name": "luname","DataType": "Text","Collection": false,"Size": 80,"Nullable": true,"Execute": {"SQL": {"Select": "''CDefect''","ImplementationType": "VARCHAR2","Alias": "luname"}}},{"Name": "keyref","DataType": "Text","Collection": false,"Size": 4000,"Nullable": true,"Execute": {"SQL": {"Select": "''BUG_ID=''||bug_id||''^''","ImplementationType": "VARCHAR2","Alias": "keyref"}}}],"Navigation": [[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Nav_Metadata:{"Projection":"CPersonInforHandling","Entity":"CDefect","Lu":"CDefect","View":"C_DEFECT"}]#]],"CRUD": [],"Actions": [],"Functions": []}]}}';
+   Model_Design_SYS.Add_Model_Api_Doc_Template(header_, json_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+PROMPT Creating C_Person_Infor_Handling_SVC specification
+
+-- [IFS COMPLETE BLOCK PACKAGE C_Person_Infor_Handling_SVC]
+CREATE OR REPLACE PACKAGE C_Person_Infor_Handling_SVC IS
+
+module_  CONSTANT VARCHAR2(25)  := 'ENTERP';
+lu_name_ CONSTANT VARCHAR2(250) := 'CPersonInforHandling';
+lu_type_ CONSTANT VARCHAR2(25)  := 'Projection';
+
+-----------------------------------------------------------------------------
+---------------------------- PUBLIC DECLARATIONS ----------------------------
+-----------------------------------------------------------------------------
+
+TYPE Entity_Dec IS RECORD (
+   etag                           VARCHAR2(100),
+   info                           VARCHAR2(4000),
+   attr                           VARCHAR2(32000));
+
+TYPE Entity_Small_Dec IS RECORD (
+   etag                           VARCHAR2(100),
+   info                           VARCHAR2(4000),
+   attr                           VARCHAR2(4000));
+
+TYPE Entity_Small_Drr      IS TABLE OF Entity_Small_Dec;
+
+TYPE Entity_Drr      IS TABLE OF Entity_Dec;
+
+TYPE Objid_Arr       IS TABLE OF VARCHAR2(100);
+
+TYPE Objid_Art       IS TABLE OF VARCHAR2(100);
+
+TYPE Empty_Art       IS TABLE OF VARCHAR2(1);
+
+TYPE Alpha_Arr       IS TABLE OF DATE;
+
+TYPE Alpha_Art       IS TABLE OF DATE;
+
+TYPE Binary_Arr      IS TABLE OF BLOB;
+
+TYPE Binary_Art      IS TABLE OF BLOB;
+
+TYPE Boolean_Arr     IS TABLE OF BOOLEAN;
+
+TYPE Boolean_Art     IS TABLE OF VARCHAR2(5);
+
+TYPE Date_Arr        IS TABLE OF DATE;
+
+TYPE Date_Art        IS TABLE OF DATE;
+
+TYPE Entity_Arr      IS TABLE OF VARCHAR2(100); --List of objid's
+
+TYPE Entity_Art      IS TABLE OF VARCHAR2(100); --List of objid's
+
+TYPE Enumeration_Arr IS TABLE OF VARCHAR2(100);
+
+TYPE Enumeration_Art IS TABLE OF VARCHAR2(100);
+
+TYPE GUID_Arr        IS TABLE OF VARCHAR2(100);
+
+TYPE GUID_Art        IS TABLE OF VARCHAR2(100);
+
+TYPE Identity_Arr    IS TABLE OF NUMBER;
+
+TYPE Identity_Art    IS TABLE OF NUMBER;
+
+TYPE Integer_Arr     IS TABLE OF INTEGER;
+
+TYPE Integer_Art     IS TABLE OF INTEGER;
+
+TYPE Long_Text_Arr   IS TABLE OF CLOB;
+
+TYPE Long_Text_Art   IS TABLE OF CLOB;
+
+TYPE Lookup_Arr      IS TABLE OF VARCHAR2(100);
+
+TYPE Lookup_Art      IS TABLE OF VARCHAR2(100);
+
+TYPE Number_Arr      IS TABLE OF NUMBER;
+
+TYPE Number_Art      IS TABLE OF NUMBER;
+
+TYPE Text_Arr        IS TABLE OF VARCHAR2(4000);
+
+TYPE Text_Art        IS TABLE OF VARCHAR2(4000);
+
+TYPE Time_Arr        IS TABLE OF DATE;
+
+TYPE Time_Art        IS TABLE OF DATE;
+
+TYPE Timestamp_Arr   IS TABLE OF DATE;
+
+TYPE Timestamp_Art   IS TABLE OF DATE;
+
+TYPE Stream_Arr      IS TABLE OF BLOB;
+
+TYPE Stream_Art      IS TABLE OF BLOB;
+
+TYPE Stream_Data_Ret IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100),
+   stream_data                         BLOB);
+
+TYPE Stream_Data_Art IS TABLE OF Stream_Data_Ret;
+
+TYPE Stream_Data_Rec IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100),
+   stream_data                         BLOB);
+
+TYPE Stream_Data_Arr IS TABLE OF Stream_Data_Rec;
+
+TYPE Stream_Info_Rec IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100));
+
+TYPE Stream_Text_Data_Rec IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100),
+   stream_data                         CLOB);
+
+TYPE Copy_Values_Rec IS RECORD (
+   modified_source                VARCHAR2(32000));
+
+
+-----------------------------------------------------------------------------
+------------------------- METADATA PROVIDER METHODS -------------------------
+-----------------------------------------------------------------------------
+
+FUNCTION Verify_Metadata_Sql_Content_ (
+   metadata_version_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+PROCEDURE Verify_Metadata_Plsql_Content_ (
+   metadata_version_ IN VARCHAR2 );
+
+FUNCTION Get_Metadata_Content_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN CLOB;
+
+FUNCTION Get_Metadata_Version_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2;
+
+FUNCTION Get_Metadata_Category_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2;
+
+FUNCTION Get_Metadata_Service_Group_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2;
+
+-----------------------------------------------------------------------------
+------------------------------- GLOBAL METHODS ------------------------------
+-----------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------
+------------------------- METHODS FOR C PERSON INFOR ------------------------
+-----------------------------------------------------------------------------
+
+
+--@PoReadOnly(CRUD_Default)
+FUNCTION CRUD_Default(attr_ IN VARCHAR2 DEFAULT NULL, c_person_infor## IN VARCHAR2) RETURN Entity_Small_Drr PIPELINED;
+
+--@PoReadOnly(CRUD_Default_Copy)
+FUNCTION CRUD_Default_Copy(values_ IN Copy_Values_Rec, c_person_infor## IN VARCHAR2) RETURN Entity_Dec;
+
+FUNCTION CRUD_Default_Copy(etag_ IN VARCHAR2, name_ IN VARCHAR2, values_ IN Copy_Values_Rec, c_person_infor## IN VARCHAR2) RETURN Entity_Dec;
+
+--@PoReadOnly(CRUD_Create)
+FUNCTION CRUD_Create(attr_ IN VARCHAR2, action_ IN VARCHAR2, c_person_infor## IN VARCHAR2) RETURN Entity_Dec;
+
+--@PoReadOnly(CRUD_Update)
+FUNCTION CRUD_Update(etag_ IN VARCHAR2, name_ IN VARCHAR2, attr_ IN VARCHAR2, action$_ IN VARCHAR2, c_person_infor## IN VARCHAR2) RETURN Entity_Dec;
+
+--@PoReadOnly(CRUD_Delete)
+FUNCTION CRUD_Delete(etag_ IN VARCHAR2, name_ IN VARCHAR2, action$_ IN VARCHAR2, c_person_infor## IN VARCHAR2) RETURN Entity_Dec;
+
+-----------------------------------------------------------------------------
+---------------------------- METHODS FOR C DEFECT ---------------------------
+-----------------------------------------------------------------------------
+
+
+END C_Person_Infor_Handling_SVC;
+-- [END IFS COMPLETE BLOCK]
+/
+SHOW ERROR
+
+PROMPT Creating C_Person_Infor_Handling_SVC implementation
+
+-- [IFS COMPLETE BLOCK PACKAGEBODY C_Person_Infor_Handling_SVC]
+CREATE OR REPLACE PACKAGE BODY C_Person_Infor_Handling_SVC IS
+
+-----------------------------------------------------------------------------
+---------------------------- PRIVATE DECLARATIONS ---------------------------
+-----------------------------------------------------------------------------
+
+TYPE C_Person_Infor_Rec IS RECORD (
+   objid                          VARCHAR2(4000),
+   objversion                     VARCHAR2(4000),
+   objinfo                        VARCHAR2(4000),
+   objgrants                      VARCHAR2(2000),
+   name                           VARCHAR2(50),
+   person_id                      VARCHAR2(40),
+   alter_name                     VARCHAR2(40),
+   default_language               VARCHAR2(100),
+   country                        VARCHAR2(100),
+   creation_date                  DATE,
+   user_id                        VARCHAR2(100));
+
+TYPE C_Person_Infor_Default_Copy_Rec IS RECORD (
+   objgrants                      VARCHAR2(2000),
+   name                           VARCHAR2(50),
+   person_id                      VARCHAR2(40),
+   alter_name                     VARCHAR2(40),
+   default_language               VARCHAR2(100),
+   country                        VARCHAR2(100),
+   creation_date                  DATE,
+   user_id                        VARCHAR2(100));
+
+TYPE C_Person_Infor_Key IS RECORD (
+   name                           VARCHAR2(50));
+
+TYPE C_Defect_Rec IS RECORD (
+   objid                          VARCHAR2(4000),
+   objversion                     VARCHAR2(4000),
+   objinfo                        VARCHAR2(4000),
+   objgrants                      VARCHAR2(2000),
+   bug_id                         NUMBER,
+   jira_id                        VARCHAR2(30),
+   status                         VARCHAR2(100),
+   description                    VARCHAR2(500),
+   tested_by                      VARCHAR2(100),
+   detected_by                    VARCHAR2(100),
+   assigned_to                    VARCHAR2(100),
+   root_cause                     VARCHAR2(100),
+   detected_on                    DATE,
+   detected_in_env                VARCHAR2(100),
+   category                       VARCHAR2(100),
+   git_pr_no                      NUMBER,
+   priority                       VARCHAR2(100),
+   closed_in_release              VARCHAR2(100),
+   closed_on                      DATE,
+   remarks                        VARCHAR2(100),
+   sub_project_id                 VARCHAR2(100),
+   fs_id                          VARCHAR2(100),
+   dev_status                     VARCHAR2(100),
+   created_by                     VARCHAR2(100),
+   closed_by                      VARCHAR2(100),
+   last_updated_on                DATE);
+
+TYPE C_Defect_Default_Copy_Rec IS RECORD (
+   objgrants                      VARCHAR2(2000),
+   bug_id                         NUMBER,
+   jira_id                        VARCHAR2(30),
+   status                         VARCHAR2(100),
+   description                    VARCHAR2(500),
+   tested_by                      VARCHAR2(100),
+   detected_by                    VARCHAR2(100),
+   assigned_to                    VARCHAR2(100),
+   root_cause                     VARCHAR2(100),
+   detected_on                    DATE,
+   detected_in_env                VARCHAR2(100),
+   category                       VARCHAR2(100),
+   git_pr_no                      NUMBER,
+   priority                       VARCHAR2(100),
+   closed_in_release              VARCHAR2(100),
+   closed_on                      DATE,
+   remarks                        VARCHAR2(100),
+   sub_project_id                 VARCHAR2(100),
+   fs_id                          VARCHAR2(100),
+   dev_status                     VARCHAR2(100),
+   created_by                     VARCHAR2(100),
+   closed_by                      VARCHAR2(100),
+   last_updated_on                DATE);
+
+TYPE C_Defect_Key IS RECORD (
+   bug_id                         NUMBER);
+
+
+-----------------------------------------------------------------------------
+------------------------- METADATA PROVIDER METHODS -------------------------
+-----------------------------------------------------------------------------
+
+FUNCTION Verify_Metadata_Sql_Content_ (
+   metadata_version_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+BEGIN
+   Verify_Metadata_Plsql_Content_(metadata_version_);
+   RETURN 'OK';
+END Verify_Metadata_Sql_Content_;
+
+
+PROCEDURE Verify_Metadata_Plsql_Content_ (
+   metadata_version_ IN VARCHAR2 )
+IS
+BEGIN
+   IF (metadata_version_ != Get_Metadata_Version_) THEN
+      Raise_Application_Error(-20187, 'OLDMETA: Metadata mismatch, reload with C_Person_Infor_Handling_SVC.Get_Metadata_Content_ and execute again.');
+   END IF;
+END Verify_Metadata_Plsql_Content_;
+
+
+FUNCTION Get_Metadata_Content_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN CLOB
+IS
+BEGIN
+   IF (context_ IS NULL) THEN
+      RETURN Model_Design_SYS.Get_Data_Content_(Model_Design_SYS.SERVER_METADATA, 'projection', 'CPersonInforHandling', language_ => Fnd_Session_API.Get_Language);
+   ELSE
+      RETURN Model_Design_SYS.Get_Data_Content_(Model_Design_SYS.SERVER_METADATA, 'projection', 'CPersonInforHandling', language_ => Fnd_Session_API.Get_Language, scope_id_ => context_);
+   END IF;
+END Get_Metadata_Content_;
+
+
+FUNCTION Get_Metadata_Category_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2
+IS
+   projection_category_  VARCHAR2(100);
+BEGIN
+   projection_category_ := 'Users';
+   RETURN projection_category_;
+END Get_Metadata_Category_;
+
+
+FUNCTION Get_Metadata_Service_Group_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2
+IS
+   projection_service_group_  VARCHAR2(100);
+BEGIN
+   projection_service_group_ := 'Default';
+   RETURN projection_service_group_;
+END Get_Metadata_Service_Group_;
+
+
+FUNCTION Get_Metadata_Version_ (
+   context_ IN VARCHAR2 DEFAULT NULL ) RETURN VARCHAR2
+IS
+BEGIN
+   RETURN Model_Design_SYS.Get_Data_Version_(Model_Design_SYS.SERVER_METADATA, 'projection', 'CPersonInforHandling');
+END Get_Metadata_Version_;
+
+
+-----------------------------------------------------------------------------
+--------------------- IMPLEMENTATION METHOD DECLARATIONS --------------------
+-----------------------------------------------------------------------------
+
+FUNCTION Get_Objid_From_Etag___ (
+   etag_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+FUNCTION Get_Objversion_From_Etag___ (
+   etag_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+FUNCTION Get_Etag___ (
+   objid_      IN VARCHAR2,
+   objversion_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+FUNCTION Combine_Value_Unit___ (
+   value_ IN VARCHAR2,
+   unit_  IN VARCHAR2 ) RETURN VARCHAR2;
+
+PROCEDURE Cf_CRUD___(
+   lu_name_   IN     VARCHAR2,
+   lu_type_   IN     VARCHAR2,
+   info_         OUT VARCHAR2,
+   objid_     IN     VARCHAR2,
+   attr_cf_   IN OUT NOCOPY VARCHAR2,
+   attr_      IN     VARCHAR2,
+   action_    IN     VARCHAR2,
+   operation_ IN     VARCHAR2);
+
+FUNCTION To_Ret____ (
+   rec_ IN BOOLEAN ) RETURN VARCHAR2;
+
+FUNCTION To_Ret____ (
+   rec_ IN DATE ) RETURN DATE;
+
+FUNCTION To_Ret____ (
+   rec_ IN VARCHAR2 ) RETURN VARCHAR2;
+
+FUNCTION To_Ret____ (
+   rec_ IN CLOB ) RETURN CLOB;
+
+FUNCTION To_Ret____ (
+   rec_ IN BLOB ) RETURN BLOB;
+
+FUNCTION To_Ret____ (
+   rec_ IN Stream_Data_Rec ) RETURN Stream_Data_Ret;
+
+FUNCTION To_Ret____ (
+   arr_ IN Stream_Data_Arr ) RETURN Stream_Data_Art;
+
+FUNCTION To_Boolean____ (
+   rec_ IN VARCHAR2 ) RETURN BOOLEAN;
+
+FUNCTION To_Boolean_Arr____ (
+   arr_ IN Text_Arr ) RETURN Boolean_Arr;
+
+PROCEDURE Add_To_Attr_From_Rec___ (
+   rec_  IN     C_Person_Infor_Rec,
+   attr_ IN OUT NOCOPY VARCHAR2 );
+
+PROCEDURE Add_To_Rec_From_Attr___ (
+   attr_ IN     VARCHAR2,
+   rec_  IN OUT NOCOPY C_Person_Infor_Rec );
+
+PROCEDURE Add_Keys_To_Rec_From_Attr___ (
+   attr_ IN  VARCHAR2,
+   rec_ IN OUT NOCOPY C_Person_Infor_Rec );
+
+FUNCTION Add_To_Rec_From_Default_Copy_Rec___(
+   default_copy_rec_ IN     C_Person_Infor_Default_Copy_Rec) RETURN C_Person_Infor_Rec;
+
+FUNCTION Get_Record_By_Objid___ (
+   objid_ IN VARCHAR2,
+   c_person_infor## IN VARCHAR2 ) RETURN C_Person_Infor_Rec;
+
+PROCEDURE Get_Objid_Objversion___ (
+   objid_         OUT VARCHAR2,
+   objversion_    OUT VARCHAR2,
+   key_        IN     C_Person_Infor_Key );
+
+PROCEDURE CRUD_Default___ (
+   key_  IN     C_Person_Infor_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2 );
+
+PROCEDURE CRUD_Default___ (
+   rec_  IN OUT NOCOPY C_Person_Infor_Rec );
+
+PROCEDURE CRUD_Default_Copy___ (
+   objid_  IN     VARCHAR2,
+   key_    IN     C_Person_Infor_Key,
+   values_ IN     Copy_Values_Rec,
+   attr_      OUT VARCHAR2,
+   info_      OUT VARCHAR2 );
+
+PROCEDURE CRUD_Default_Copy___ (
+   rec_  IN OUT NOCOPY C_Person_Infor_Rec );
+
+PROCEDURE CRUD_Create___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN OUT NOCOPY C_Person_Infor_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 );
+
+PROCEDURE CRUD_Update___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN OUT NOCOPY C_Person_Infor_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 );
+
+PROCEDURE CRUD_Delete___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Person_Infor_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 );
+
+-----------------------------------------------------------------------------
+-------------------- PRIVATE METHODS FOR C PERSON INFOR ---------------------
+-----------------------------------------------------------------------------
+
+FUNCTION CRUD_Default(attr_ IN VARCHAR2 DEFAULT NULL, c_person_infor## IN VARCHAR2 ) RETURN Entity_Small_Drr PIPELINED
+IS
+   ret_ Entity_Small_Dec;
+   key_ C_Person_Infor_Key;
+BEGIN
+   Log_SYS.Init_Method('C_Person_Infor_Handling_SVC', 'CRUD_Default');
+   ret_.attr := attr_;
+   CRUD_Default___(key_, ret_.attr, ret_.info);
+   IF Component_FNDCOB_SYS.INSTALLED THEN
+      DECLARE
+         save_info_ VARCHAR2(4000) := Client_SYS.Get_All_Info;
+         objid_     VARCHAR2(4000) := Get_Objid_From_Etag___(ret_.etag);
+         attr_cf_   VARCHAR2(4000) := attr_;
+      BEGIN
+         Custom_Object_Proxy_SYS.Cf_Crud(C_Person_Infor_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, attr_cf_, '', 'PREPARE', 'P');
+         ret_.attr := ret_.attr || attr_cf_;
+         Client_SYS.Merge_Info(save_info_);
+      END;
+   END IF;
+   PIPE ROW (ret_);
+END CRUD_Default;
+
+
+
+--@IgnoreMissingSysinit
+FUNCTION CRUD_Default_Copy(values_ IN Copy_Values_Rec, c_person_infor## IN VARCHAR2 ) RETURN Entity_Dec
+IS
+   
+   FUNCTION Base(values_ IN Copy_Values_Rec, c_person_infor## IN VARCHAR2 ) RETURN Entity_Dec
+   IS
+      ret_ Entity_Dec;
+      key_ C_Person_Infor_Key;
+      objid_  VARCHAR2(10) := NULL;
+   BEGIN
+      Log_SYS.Init_Method('C_Person_Infor_Handling_SVC', 'CRUD_Default_Copy');
+      CRUD_Default_Copy___(objid_, key_, values_, ret_.attr, ret_.info);
+      RETURN ret_;
+   END Base;
+
+BEGIN
+   RETURN Base(values_, c_person_infor##);
+END CRUD_Default_Copy;
+
+
+--@IgnoreMissingSysinit
+FUNCTION CRUD_Default_Copy(etag_ IN VARCHAR2, name_ IN VARCHAR2, values_ IN Copy_Values_Rec, c_person_infor## IN VARCHAR2) RETURN Entity_Dec
+IS
+   
+   FUNCTION Base(etag_ IN VARCHAR2, name_ IN VARCHAR2, values_ IN Copy_Values_Rec, c_person_infor## IN VARCHAR2) RETURN Entity_Dec
+   IS
+      ret_ Entity_Dec;
+      key_ C_Person_Infor_Key;
+      objid_  VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+   BEGIN
+      Log_SYS.Init_Method('C_Person_Infor_Handling_SVC', 'CRUD_Default_Copy');
+      key_.name := name_;
+      CRUD_Default_Copy___(objid_, key_, values_, ret_.attr, ret_.info);
+      IF Component_FNDCOB_SYS.INSTALLED THEN
+         DECLARE
+            save_info_ VARCHAR2(4000) := Client_SYS.Get_All_Info;
+         BEGIN
+            Custom_Object_Proxy_SYS.Cf_Crud(C_Person_Infor_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, ret_.attr, '', 'COPY', 'D');
+            Client_SYS.Merge_Info(save_info_);
+         END;
+      END IF;
+      RETURN ret_;
+   END Base;
+
+BEGIN
+   RETURN Base(etag_, name_, values_, c_person_infor##);
+END CRUD_Default_Copy;
+
+
+FUNCTION CRUD_Create(attr_ IN VARCHAR2, action_ IN VARCHAR2, c_person_infor## IN VARCHAR2) RETURN Entity_Dec
+IS
+   
+   FUNCTION Base(attr_ IN VARCHAR2, action_ IN VARCHAR2, c_person_infor## IN VARCHAR2) RETURN Entity_Dec
+   IS
+      ret_ Entity_Dec;
+      key_ C_Person_Infor_Key;
+   BEGIN
+      Log_SYS.Init_Method('C_Person_Infor_Handling_SVC', 'CRUD_Create');
+      ret_.attr := attr_;
+      CRUD_Create___(ret_.etag, key_, ret_.attr, ret_.info, action_);
+      IF Component_FNDCOB_SYS.INSTALLED THEN
+         DECLARE
+            save_info_ VARCHAR2(4000)  := Client_SYS.Get_All_Info;
+            objid_     VARCHAR2(4000)  := Get_Objid_From_Etag___(ret_.etag);
+            attr_cf_   VARCHAR2(32000) := attr_;
+         BEGIN
+            Custom_Object_Proxy_SYS.Cf_Crud(C_Person_Infor_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, attr_cf_, '', action_, 'C');
+            Client_SYS.Merge_Info(save_info_);
+         END;
+      END IF;
+      Client_SYS.Set_Item_Value('NAME', key_.name, ret_.attr);
+      return ret_;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Projection_Method(C_Person_Infor_Handling_SVC.lu_name_, 'C_Person_Infor_Handling_SVC', 'CRUD_Create');
+   RETURN Base(attr_, action_, c_person_infor##);
+END CRUD_Create;
+
+
+FUNCTION CRUD_Update(etag_ IN VARCHAR2, name_ IN VARCHAR2, attr_ IN VARCHAR2, action$_ IN VARCHAR2, c_person_infor## IN VARCHAR2) RETURN Entity_Dec
+IS
+   
+   FUNCTION Base(etag_ IN VARCHAR2, name_ IN VARCHAR2, attr_ IN VARCHAR2, action$_ IN VARCHAR2, c_person_infor## IN VARCHAR2) RETURN Entity_Dec
+   IS
+      ret_ Entity_Dec;
+      key_ C_Person_Infor_Key;
+   BEGIN
+      Log_SYS.Init_Method('C_Person_Infor_Handling_SVC', 'CRUD_Update');
+      ret_.etag := etag_;
+      ret_.attr := attr_;
+      key_.name := name_;
+      CRUD_Update___(ret_.etag, key_, ret_.attr, ret_.info, action$_);
+      IF Component_FNDCOB_SYS.INSTALLED THEN
+         DECLARE
+            save_info_ VARCHAR2(4000)  := Client_SYS.Get_All_Info;
+            objid_     VARCHAR2(4000)  := Get_Objid_From_Etag___(ret_.etag);
+            attr_cf_   VARCHAR2(32000) := attr_;
+         BEGIN
+            Custom_Object_Proxy_SYS.Cf_Crud(C_Person_Infor_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, attr_cf_, '', action$_, 'U');
+            Client_SYS.Merge_Info(save_info_);
+         END;
+      END IF;
+      Client_SYS.Set_Item_Value('NAME', key_.name, ret_.attr);
+      return ret_;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Projection_Method(C_Person_Infor_Handling_SVC.lu_name_, 'C_Person_Infor_Handling_SVC', 'CRUD_Update');
+   RETURN Base(etag_, name_, attr_, action$_, c_person_infor##);
+END CRUD_Update;
+
+
+FUNCTION CRUD_Delete(etag_ IN VARCHAR2, name_ IN VARCHAR2, action$_ IN VARCHAR2, c_person_infor## IN VARCHAR2) RETURN Entity_Dec
+IS
+   
+   FUNCTION Base(etag_ IN VARCHAR2, name_ IN VARCHAR2, action$_ IN VARCHAR2, c_person_infor## IN VARCHAR2) RETURN Entity_Dec
+   IS
+      ret_ Entity_Dec;
+      key_ C_Person_Infor_Key;
+   BEGIN
+      Log_SYS.Init_Method('C_Person_Infor_Handling_SVC', 'CRUD_Delete');
+      ret_.etag := etag_;
+      key_.name := name_;
+      CRUD_Delete___(ret_.etag, key_, ret_.info, action$_);
+      return ret_;
+   END Base;
+
+BEGIN
+   General_SYS.Init_Projection_Method(C_Person_Infor_Handling_SVC.lu_name_, 'C_Person_Infor_Handling_SVC', 'CRUD_Delete');
+   RETURN Base(etag_, name_, action$_, c_person_infor##);
+END CRUD_Delete;
+
+
+PROCEDURE Add_To_Attr_From_Rec___ (
+   rec_  IN     C_Person_Infor_Rec,
+   attr_ IN OUT NOCOPY VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      rec_  IN     C_Person_Infor_Rec,
+      attr_ IN OUT NOCOPY VARCHAR2 )
+   IS
+   BEGIN
+      IF (rec_.objgrants IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('OBJGRANTS', rec_.objgrants, attr_);
+      END IF;
+      IF (rec_.name IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('NAME', rec_.name, attr_);
+      END IF;
+      IF (rec_.person_id IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('PERSON_ID', rec_.person_id, attr_);
+      END IF;
+      IF (rec_.alter_name IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('ALTER_NAME', rec_.alter_name, attr_);
+      END IF;
+      IF (rec_.default_language IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('DEFAULT_LANGUAGE_DB', rec_.default_language, attr_);
+      END IF;
+      IF (rec_.country IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('COUNTRY_DB', rec_.country, attr_);
+      END IF;
+      IF (rec_.creation_date IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('CREATION_DATE', rec_.creation_date, attr_);
+      END IF;
+      IF (rec_.user_id IS NOT NULL) THEN
+         Client_SYS.Set_Item_Value('USER_ID_DB', rec_.user_id, attr_);
+      END IF;
+   END Base;
+
+BEGIN
+   Base(rec_, attr_);
+END Add_To_Attr_From_Rec___;
+
+
+PROCEDURE Add_To_Rec_From_Attr___ (
+   attr_ IN     VARCHAR2,
+   rec_  IN OUT NOCOPY C_Person_Infor_Rec )
+IS
+   
+   PROCEDURE Base (
+      attr_ IN     VARCHAR2,
+      rec_  IN OUT NOCOPY C_Person_Infor_Rec )
+   IS
+   BEGIN
+      IF (Client_SYS.Item_Exist('OBJGRANTS', attr_)) THEN
+         rec_.objgrants := Client_SYS.Get_Item_Value('OBJGRANTS', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('NAME', attr_)) THEN
+         rec_.name := Client_SYS.Get_Item_Value('NAME', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('PERSON_ID', attr_)) THEN
+         rec_.person_id := Client_SYS.Get_Item_Value('PERSON_ID', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('ALTER_NAME', attr_)) THEN
+         rec_.alter_name := Client_SYS.Get_Item_Value('ALTER_NAME', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('DEFAULT_LANGUAGE_DB', attr_)) THEN
+         rec_.default_language := Client_SYS.Get_Item_Value('DEFAULT_LANGUAGE_DB', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('COUNTRY_DB', attr_)) THEN
+         rec_.country := Client_SYS.Get_Item_Value('COUNTRY_DB', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('CREATION_DATE', attr_)) THEN
+         rec_.creation_date := Client_SYS.Get_Item_Value_To_Date('CREATION_DATE', attr_, lu_name_);
+      END IF;
+      IF (Client_SYS.Item_Exist('USER_ID_DB', attr_)) THEN
+         rec_.user_id := Client_SYS.Get_Item_Value('USER_ID_DB', attr_);
+      END IF;
+   END Base;
+
+BEGIN
+   Base(attr_, rec_);
+END Add_To_Rec_From_Attr___;
+
+
+PROCEDURE Add_Keys_To_Rec_From_Attr___ (
+   attr_ IN  VARCHAR2,
+   rec_ IN OUT NOCOPY C_Person_Infor_Rec )
+IS
+   
+   PROCEDURE Base (
+      attr_ IN  VARCHAR2,
+      rec_ IN OUT NOCOPY C_Person_Infor_Rec )
+   IS
+   BEGIN
+      IF (Client_SYS.Item_Exist('NAME', attr_)) THEN
+         rec_.name := Client_SYS.Get_Item_Value('NAME', attr_);
+      END IF;
+   END Base;
+
+BEGIN
+   Base(attr_, rec_);
+END Add_Keys_To_Rec_From_Attr___;
+
+
+FUNCTION Add_To_Rec_From_Default_Copy_Rec___(
+   default_copy_rec_ IN     C_Person_Infor_Default_Copy_Rec) RETURN C_Person_Infor_Rec
+IS
+   
+   FUNCTION Base(
+      default_copy_rec_ IN     C_Person_Infor_Default_Copy_Rec) RETURN C_Person_Infor_Rec
+   IS
+      rec_ C_Person_Infor_Rec;
+   BEGIN
+      rec_.objgrants := default_copy_rec_.objgrants;
+      rec_.name := default_copy_rec_.name;
+      rec_.person_id := default_copy_rec_.person_id;
+      rec_.alter_name := default_copy_rec_.alter_name;
+      rec_.default_language := default_copy_rec_.default_language;
+      rec_.country := default_copy_rec_.country;
+      rec_.creation_date := default_copy_rec_.creation_date;
+      rec_.user_id := default_copy_rec_.user_id;
+      RETURN rec_;
+   END Base;
+
+BEGIN
+   RETURN Base(default_copy_rec_);
+END Add_To_Rec_From_Default_Copy_Rec___;
+
+
+FUNCTION Get_Record_By_Objid___ (
+   objid_ IN VARCHAR2,
+   c_person_infor## IN VARCHAR2 ) RETURN C_Person_Infor_Rec
+IS
+   
+   FUNCTION Base (
+      objid_ IN VARCHAR2,
+      c_person_infor## IN VARCHAR2 ) RETURN C_Person_Infor_Rec
+   IS
+      default_copy_rec_ C_Person_Infor_Default_Copy_Rec;
+      rec_ C_Person_Infor_Rec;
+   BEGIN
+      SELECT
+         NULL objgrants,
+         name name,
+         person_id person_id,
+         alter_name alter_name,
+         default_language_db default_language,
+         country_db country,
+         creation_date creation_date,
+         user_id_db user_id   INTO default_copy_rec_
+      FROM C_PERSON_INFOR
+      WHERE
+       objid = objid_;
+   
+      rec_ := Add_To_Rec_From_Default_Copy_Rec___(default_copy_rec_);
+      RETURN rec_;
+   EXCEPTION
+      WHEN NO_DATA_FOUND THEN
+         Error_SYS.Record_Not_Exist(lu_name_);
+   END Base;
+
+BEGIN
+   RETURN Base(objid_, c_person_infor##);
+END Get_Record_By_Objid___;
+
+
+PROCEDURE Get_Objid_Objversion___ (
+   objid_         OUT VARCHAR2,
+   objversion_    OUT VARCHAR2,
+   key_        IN     C_Person_Infor_Key )
+IS
+   
+   PROCEDURE Base (
+      objid_         OUT VARCHAR2,
+      objversion_    OUT VARCHAR2,
+      key_        IN     C_Person_Infor_Key )
+   IS
+   BEGIN
+      SELECT objid, objversion
+         INTO  objid_, objversion_
+         FROM  C_PERSON_INFOR
+         WHERE name = key_.name;
+   EXCEPTION
+      WHEN NO_DATA_FOUND THEN
+         Error_SYS.Odp_Record_Not_Exist(C_Person_Infor_API.lu_name_);
+   END Base;
+
+BEGIN
+   Base(objid_, objversion_, key_);
+END Get_Objid_Objversion___;
+
+
+PROCEDURE CRUD_Default___ (
+   key_  IN     C_Person_Infor_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      key_  IN     C_Person_Infor_Key,
+      attr_ IN OUT NOCOPY VARCHAR2,
+      info_    OUT VARCHAR2 )
+   IS
+      rec_        C_Person_Infor_Rec;
+      objid_      VARCHAR2(2000);
+      objversion_ VARCHAR2(2000);
+   BEGIN
+      C_Person_Infor_API.New__(info_, objid_, objversion_, attr_, 'PREPARE');
+      IF (Client_SYS.Item_Exist('DEFAULT_LANGUAGE', attr_)) THEN
+         IF (NOT Client_SYS.Item_Exist('DEFAULT_LANGUAGE_DB', attr_)) THEN
+            Client_SYS.Add_To_Attr('DEFAULT_LANGUAGE_DB', Default_Language_API.Encode(Client_SYS.Get_Item_Value('DEFAULT_LANGUAGE', attr_)), attr_);
+         END IF;
+         attr_ := Client_SYS.Remove_Attr('DEFAULT_LANGUAGE', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('COUNTRY', attr_)) THEN
+         IF (NOT Client_SYS.Item_Exist('COUNTRY_DB', attr_)) THEN
+            Client_SYS.Add_To_Attr('COUNTRY_DB', Country_API.Encode(Client_SYS.Get_Item_Value('COUNTRY', attr_)), attr_);
+         END IF;
+         attr_ := Client_SYS.Remove_Attr('COUNTRY', attr_);
+      END IF;
+      IF (Client_SYS.Item_Exist('USER_ID', attr_)) THEN
+         IF (NOT Client_SYS.Item_Exist('USER_ID_DB', attr_)) THEN
+            Client_SYS.Add_To_Attr('USER_ID_DB', User_Id_API.Encode(Client_SYS.Get_Item_Value('USER_ID', attr_)), attr_);
+         END IF;
+         attr_ := Client_SYS.Remove_Attr('USER_ID', attr_);
+      END IF;
+      Add_To_Rec_From_Attr___(attr_, rec_);
+      CRUD_Default___(rec_);
+      Add_To_Attr_From_Rec___(rec_, attr_);
+   END Base;
+
+BEGIN
+   Base(key_, attr_, info_);
+END CRUD_Default___;
+
+
+PROCEDURE CRUD_Default___ (
+   rec_  IN OUT NOCOPY C_Person_Infor_Rec )
+IS
+   
+   PROCEDURE Base (
+      rec_  IN OUT NOCOPY C_Person_Infor_Rec )
+   IS
+   BEGIN
+       NULL;
+   END Base;
+
+BEGIN
+   Base(rec_);
+END CRUD_Default___;
+
+
+--@IgnoreMissingSysinit
+PROCEDURE CRUD_Default_Copy___ (
+   objid_  IN     VARCHAR2,
+   key_    IN     C_Person_Infor_Key,
+   values_ IN     Copy_Values_Rec,
+   attr_      OUT VARCHAR2,
+   info_      OUT VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      objid_  IN     VARCHAR2,
+      key_    IN     C_Person_Infor_Key,
+      values_ IN     Copy_Values_Rec,
+      attr_      OUT VARCHAR2,
+      info_      OUT VARCHAR2 )
+   IS
+      rec_            C_Person_Infor_Rec;
+      default_dec_    Entity_Small_Dec;
+   BEGIN
+      IF objid_ IS NOT NULL THEN
+         rec_ := Get_Record_By_Objid___(objid_, c_person_infor## => '');
+      END IF;
+      Add_To_Rec_From_Attr___(values_.modified_source, rec_);
+      SELECT * INTO default_dec_ FROM TABLE(C_Person_Infor_Handling_SVC.CRUD_Default('', c_person_infor## => ''));
+      Client_SYS.Merge_Info(default_dec_.info);
+      Add_Keys_To_Rec_From_Attr___(default_dec_.attr, rec_);
+      attr_ := default_dec_.attr;
+      CRUD_Default_Copy___(rec_);
+      Add_To_Attr_From_Rec___(rec_, attr_);
+      info_ := Client_SYS.Get_All_Info();
+   END Base;
+
+BEGIN
+   Base(objid_, key_, values_, attr_, info_);
+END CRUD_Default_Copy___;
+
+
+PROCEDURE CRUD_Default_Copy___ (
+   rec_  IN OUT NOCOPY C_Person_Infor_Rec )
+IS
+   
+   PROCEDURE Base (
+      rec_  IN OUT NOCOPY C_Person_Infor_Rec )
+   IS
+   BEGIN
+       NULL;
+   END Base;
+
+BEGIN
+   Base(rec_);
+END CRUD_Default_Copy___;
+
+
+PROCEDURE CRUD_Create___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN OUT NOCOPY C_Person_Infor_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      etag_ IN OUT NOCOPY VARCHAR2,
+      key_  IN OUT NOCOPY C_Person_Infor_Key,
+      attr_ IN OUT NOCOPY VARCHAR2,
+      info_    OUT VARCHAR2,
+      action_ IN VARCHAR2 )
+   IS
+      objid_      VARCHAR2(2000);
+      objversion_ VARCHAR2(2000);
+   BEGIN
+      C_Person_Infor_API.New__(info_, objid_, objversion_, attr_, action_);
+      IF (action_ = 'DO') THEN
+      etag_ := Get_Etag___(objid_, objversion_);
+      SELECT name
+         INTO key_.name
+         FROM C_PERSON_INFOR
+         WHERE objid = objid_;
+      END IF;
+   END Base;
+
+BEGIN
+   Base(etag_, key_, attr_, info_, action_);
+END CRUD_Create___;
+
+
+PROCEDURE CRUD_Update___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN OUT NOCOPY C_Person_Infor_Key,
+   attr_ IN OUT NOCOPY VARCHAR2,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      etag_ IN OUT NOCOPY VARCHAR2,
+      key_  IN OUT NOCOPY C_Person_Infor_Key,
+      attr_ IN OUT NOCOPY VARCHAR2,
+      info_    OUT VARCHAR2,
+      action_ IN VARCHAR2 )
+   IS
+      objid_               VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+      objversion_          VARCHAR2(2000) := Get_Objversion_From_Etag___(etag_);
+      objid_from_key_      VARCHAR2(2000);
+      objversion_from_key_ VARCHAR2(2000);
+   BEGIN
+      IF (etag_ IS NULL) THEN
+         Error_SYS.System_General('ODATA_TO_PLSQL_PROTOCOL: ETag must have a value');
+      END IF;
+      Get_Objid_Objversion___(objid_from_key_, objversion_from_key_, key_);
+      IF (etag_ = '*') THEN
+         objid_ := objid_from_key_;
+         objversion_ := objversion_from_key_;
+      ELSIF (objid_ IS NULL OR objid_from_key_ != objid_) THEN
+         Error_SYS.Record_General(lu_name_,'ETAG_INCORRECT: ETag is incorrect');
+      END IF;
+      C_Person_Infor_API.Modify__(info_, objid_, objversion_, attr_, action_);
+      etag_ := Get_Etag___(objid_, objversion_);
+   END Base;
+
+BEGIN
+   Base(etag_, key_, attr_, info_, action_);
+END CRUD_Update___;
+
+
+PROCEDURE CRUD_Delete___ (
+   etag_ IN OUT NOCOPY VARCHAR2,
+   key_  IN     C_Person_Infor_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   
+   PROCEDURE Base (
+      etag_ IN OUT NOCOPY VARCHAR2,
+      key_  IN     C_Person_Infor_Key,
+      info_    OUT VARCHAR2,
+      action_ IN VARCHAR2 )
+   IS
+      objid_               VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+      objversion_          VARCHAR2(2000) := Get_Objversion_From_Etag___(etag_);
+      objid_from_key_      VARCHAR2(2000);
+      objversion_from_key_ VARCHAR2(2000);
+   BEGIN
+      IF (etag_ IS NULL) THEN
+         Error_SYS.System_General('ODATA_TO_PLSQL_PROTOCOL: ETag must have a value');
+      END IF;
+      Get_Objid_Objversion___(objid_from_key_, objversion_from_key_, key_);
+      IF (etag_ = '*') THEN
+         objid_ := objid_from_key_;
+         objversion_ := objversion_from_key_;
+      ELSIF (objid_from_key_ != objid_) THEN
+         Error_SYS.Record_General(lu_name_,'ETAG_INCORRECT: ETag is incorrect');
+      END IF;
+      C_Person_Infor_API.Remove__(info_, objid_, objversion_, action_);
+      etag_ := NULL;
+   END Base;
+
+BEGIN
+   Base(etag_, key_, info_, action_);
+END CRUD_Delete___;
+
+-----------------------------------------------------------------------------
+-------------------- HELPER METHODS -----------------------------------------
+-----------------------------------------------------------------------------
+
+FUNCTION Get_Objid_From_Etag___ (
+   etag_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      etag_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+      delim_pos_ INTEGER := instr(etag_, ':');
+   BEGIN
+      RETURN substr(etag_, 4, delim_pos_-4);
+   END Base;
+
+BEGIN
+   RETURN Base(etag_);
+END Get_Objid_From_Etag___;
+
+
+FUNCTION Get_Objversion_From_Etag___ (
+   etag_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      etag_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+      delim_pos_ INTEGER := instr(etag_, ':');
+   BEGIN
+      RETURN substr(etag_, delim_pos_+1, length(etag_)-delim_pos_-1);
+   END Base;
+
+BEGIN
+   RETURN Base(etag_);
+END Get_Objversion_From_Etag___;
+
+
+FUNCTION Get_Etag___ (
+   objid_      IN VARCHAR2,
+   objversion_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      objid_      IN VARCHAR2,
+      objversion_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+   BEGIN
+      RETURN 'W/"'||objid_||':'||objversion_||'"';
+   END Base;
+
+BEGIN
+   RETURN Base(objid_, objversion_);
+END Get_Etag___;
+
+
+FUNCTION Combine_Value_Unit___ (
+   value_ IN VARCHAR2,
+   unit_  IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      value_ IN VARCHAR2,
+      unit_  IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+   BEGIN
+      IF (value_ IS NULL) THEN
+         RETURN NULL;
+      ELSE
+         RETURN value_||'|'||unit_;
+      END IF;
+   END Base;
+
+BEGIN
+   RETURN Base(value_, unit_);
+END Combine_Value_Unit___;
+
+
+PROCEDURE Cf_CRUD___(
+   lu_name_   IN     VARCHAR2,
+   lu_type_   IN     VARCHAR2,
+   info_         OUT VARCHAR2,
+   objid_     IN     VARCHAR2,
+   attr_cf_   IN OUT NOCOPY VARCHAR2,
+   attr_      IN     VARCHAR2,
+   action_    IN     VARCHAR2,
+   operation_ IN     VARCHAR2)
+IS
+   
+   PROCEDURE Base(
+      lu_name_   IN     VARCHAR2,
+      lu_type_   IN     VARCHAR2,
+      info_         OUT VARCHAR2,
+      objid_     IN     VARCHAR2,
+      attr_cf_   IN OUT NOCOPY VARCHAR2,
+      attr_      IN     VARCHAR2,
+      action_    IN     VARCHAR2,
+      operation_ IN     VARCHAR2)
+   IS
+   BEGIN
+      Custom_Object_Proxy_SYS.Cf_Crud(lu_name_, lu_type_, info_, objid_, attr_cf_, attr_, action_, operation_);
+   END Base;
+
+BEGIN
+   Base(lu_name_, lu_type_, info_, objid_, attr_cf_, attr_, action_, operation_);
+END Cf_CRUD___;
+
+-----------------------------------------------------------------------------
+-------------------- CONVERSION METHODS -------------------------------------
+-----------------------------------------------------------------------------
+
+FUNCTION To_Ret____ (
+   rec_ IN BOOLEAN ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      rec_ IN BOOLEAN ) RETURN VARCHAR2
+   IS
+   BEGIN
+      RETURN (CASE rec_ WHEN TRUE THEN 'TRUE' WHEN FALSE THEN 'FALSE' ELSE NULL END);
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   rec_ IN DATE ) RETURN DATE
+IS
+   
+   FUNCTION Base (
+      rec_ IN DATE ) RETURN DATE
+   IS
+   BEGIN
+      RETURN rec_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   rec_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   
+   FUNCTION Base (
+      rec_ IN VARCHAR2 ) RETURN VARCHAR2
+   IS
+   BEGIN
+      RETURN rec_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   rec_ IN CLOB ) RETURN CLOB
+IS
+   
+   FUNCTION Base (
+      rec_ IN CLOB ) RETURN CLOB
+   IS
+   BEGIN
+      RETURN rec_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   rec_ IN BLOB ) RETURN BLOB
+IS
+   
+   FUNCTION Base (
+      rec_ IN BLOB ) RETURN BLOB
+   IS
+   BEGIN
+      RETURN rec_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   rec_ IN Stream_Data_Rec ) RETURN Stream_Data_Ret
+IS
+   
+   FUNCTION Base (
+      rec_ IN Stream_Data_Rec ) RETURN Stream_Data_Ret
+   IS
+      ret_ Stream_Data_Ret;
+   BEGIN
+      ret_.file_name := To_Ret____(rec_.file_name);
+      ret_.mime_type := To_Ret____(rec_.mime_type);
+      ret_.stream_data := To_Ret____(rec_.stream_data);
+      RETURN ret_;
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Ret____;
+
+
+FUNCTION To_Ret____ (
+   arr_ IN Stream_Data_Arr ) RETURN Stream_Data_Art
+IS
+   
+   FUNCTION Base (
+      arr_ IN Stream_Data_Arr ) RETURN Stream_Data_Art
+   IS
+      ret_ Stream_Data_Art;
+   BEGIN
+         IF (arr_.count > 0) THEN
+            FOR i IN arr_.first .. arr_.last LOOP
+            ret_.extend;
+            ret_(ret_.last) := To_Ret____(arr_(i));
+            END LOOP;
+         END IF;
+         RETURN ret_;
+   END Base;
+
+BEGIN
+   RETURN Base(arr_);
+END To_Ret____;
+
+
+FUNCTION To_Boolean____ (
+   rec_ IN VARCHAR2 ) RETURN BOOLEAN
+IS
+   
+   FUNCTION Base (
+      rec_ IN VARCHAR2 ) RETURN BOOLEAN
+   IS
+   
+      FUNCTION Base (
+         rec_ IN VARCHAR2 ) RETURN BOOLEAN
+      IS
+      BEGIN
+         RETURN (CASE rec_ WHEN 'TRUE' THEN TRUE WHEN 'FALSE' THEN FALSE ELSE NULL END);
+      END Base;
+   
+   BEGIN
+      RETURN Base(rec_);
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Boolean____;
+
+
+FUNCTION To_Boolean_Arr____ (
+   arr_ IN Text_Arr ) RETURN Boolean_Arr
+IS
+   
+   FUNCTION Base (
+      arr_ IN Text_Arr ) RETURN Boolean_Arr
+   IS
+   
+      FUNCTION Base (
+         arr_ IN Text_Arr ) RETURN Boolean_Arr
+      IS
+         ret_ Boolean_Arr := Boolean_Arr();
+      BEGIN
+         IF (arr_.count > 0) THEN
+            FOR i IN arr_.first .. arr_.last LOOP
+            ret_.extend;
+            ret_(ret_.last) := To_Boolean____(arr_(i));
+            END LOOP;
+         END IF;
+         RETURN ret_;
+      END Base;
+   
+   BEGIN
+      RETURN Base(arr_);
+   END Base;
+
+BEGIN
+   RETURN Base(arr_);
+END To_Boolean_Arr____;
+
+END C_Person_Infor_Handling_SVC;
+-- [END IFS COMPLETE BLOCK]
+/
+SHOW ERROR
+
+GRANT EXECUTE ON C_Person_Infor_Handling_SVC TO IFSSYS
+/
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+DECLARE
+   projection_ VARCHAR2(250) := 'CPersonInforHandling';
+BEGIN
+   Fnd_Projection_API.Create_Or_Replace(projection_, description_ => 'Personal Information Page', categories_ => 'Users', component_ => 'ENTERP', layer_  => 'Core', plsql_package_ => 'C_PERSON_INFOR_HANDLING_SVC', api_class_ => 'Standard', deprecated_ => 'FALSE');
+   Fnd_Proj_Entity_API.Create_Or_Replace(projection_, 'CPersonInfor', 'CRUD', 'C_PERSON_INFOR', 'CPersonInfor', 'Main', 'FALSE');
+   Fnd_Proj_Entity_API.Create_Or_Replace(projection_, 'CDefect', 'R', 'C_DEFECT', 'CDefect', 'Main', 'FALSE');
+   Fnd_Proj_Entityset_API.Create_Or_Replace(projection_, 'Reference_CDefect', 'Entity', 'CDefect');
+   Fnd_Proj_Entityset_API.Create_Or_Replace(projection_, 'CPersonInforSet', 'Entity', 'CPersonInfor');
+
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------------- REFRESH DICTIONARY CACHE -------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+BEGIN
+    Dictionary_SYS.Refresh_Odata_Projection_Cache('CPersonInforHandling');
+END;
+-- [END IFS COMPLETE BLOCK]
+/

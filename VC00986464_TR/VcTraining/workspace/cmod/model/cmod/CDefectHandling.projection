@@ -1,0 +1,64 @@
+projection CDefectHandling;
+component CMOD;
+layer Core;
+description "Defect Portal Projection";
+category Users;
+
+--------------------------------- FRAGMENTS ---------------------------------
+
+----------------------------- MAIN ENTRY POINTS -----------------------------
+entityset CDefectSet for CDefect;
+
+
+------------------------------ ENTITY DETAILS -------------------------------
+@Override
+entity CDefect {
+  -- crud = Read, Update;
+   attribute BugId Number;
+   attribute JiraId Text;
+   attribute Status Enumeration(Status);
+   attribute Description Text;
+   attribute TestedBy Text;
+   attribute DetectedBy Text;
+   attribute AssignedTo Text;
+   attribute RootCause Enumeration(RootCause);
+   attribute DetectedOn Date;
+   attribute DetectedInEnv Text;
+   attribute Category Text;
+   attribute GitPrNo Number;
+   attribute Priority Text;
+   attribute ClosedInRelease Text;
+   attribute ClosedOn Date;
+   attribute Remarks Text;
+   attribute SubProjectId Text;
+   attribute FsId Text;
+   attribute DevStatus Text;
+   attribute CreatedBy Text;
+   attribute ClosedBy Text;
+   attribute LastUpdatedOn Timestamp;
+}
+
+
+
+------------------------------- ENUMERATIONS --------------------------------
+
+
+---------------------------------- QUERIES ----------------------------------
+
+
+---------------------------------- ACTIONS ----------------------------------
+
+
+--------------------------------- FUNCTIONS ---------------------------------
+
+
+-------------------------------- STRUCTURES ---------------------------------
+
+
+--------------------------------- VIRTUALS ----------------------------------
+
+
+--------------------------------- SUMMARIES ---------------------------------
+
+
+-------------------------------- SINGLETONS ---------------------------------

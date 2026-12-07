@@ -1,0 +1,9 @@
+
+PL/SQL procedure successfully completed.
+
+
+OBJECT_TYPE		OBJECT_NAME
+----------------------- --------------------------------------------------------------------------------------------------------------------------------
+PACKAGE BODY		INSTRUCTION_MANUAL_REFERENCE_TYPE_HANDLING_SVC
+PACKAGE BODY		C_TOUR_ELIG_MASTER_API
+

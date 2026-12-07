@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="CMOD" type="LU" layer="Core">
+   <LogicalUnit name="Status">
+      <Text><![CDATA[Status]]></Text>
+      <IidElement ID="OPEN">
+         <Position>1</Position>
+         <Text><![CDATA[OPEN]]></Text>
+      </IidElement>
+      <IidElement ID="HOLD">
+         <Position>2</Position>
+         <Text><![CDATA[HOLD]]></Text>
+      </IidElement>
+      <IidElement ID="CLOSE">
+         <Position>3</Position>
+         <Text><![CDATA[CLOSE]]></Text>
+      </IidElement>
+   </LogicalUnit>
+</LogicalUnits>

@@ -1,0 +1,33 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CStandard
+--  Component:    MYPRAC
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio 24.1.0093
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+layer Base;
+
+-------------------- TABLE DEFINITIONS --------------------------------------
+
+TABLE c_standard_tab IS (
+   standard                       NUMBER         NOT NULL,
+   teacher                        NUMBER         NOT NULL,
+   rowversion                     DATE           NOT NULL,
+   rowkey                         VARCHAR2(50)   DEFAULT sys_guid() NOT NULL);
+
+
+PRIMARY KEY c_standard_pk IS c_standard_tab (
+   standard);
+
+
+UNIQUE CONSTRAINT c_standard_rk IS c_standard_tab (
+   rowkey);
+
+-------------------- OTHER DEFINITIONS --------------------------------------
+

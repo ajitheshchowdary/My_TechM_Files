@@ -1,0 +1,920 @@
+{
+    "name": "VcManageEntityOverview",
+    "version": "1599184168:-1587106901",
+    "projection": {
+        "name": "CountryDetailsObj",
+        "service": "CountryDetailsObj.svc",
+        "version": "-1587106901",
+        "contains": {
+            "Reference_TrnArea": {
+                "name": "Reference_TrnArea",
+                "entity": "TrnArea",
+                "array": true,
+                "defaultfilter": false
+            },
+            "TrnCountries": {
+                "name": "TrnCountries",
+                "entity": "TrnCountry",
+                "array": true,
+                "defaultfilter": false
+            },
+            "TrnAreas": {
+                "name": "TrnAreas",
+                "entity": "TrnArea",
+                "array": true,
+                "defaultfilter": false
+            }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entityset_Metadata:{
+        "Projection": "CountryDetailsObj",
+        "Lu": [
+            "TrnCountry",
+            "TrnArea"
+        ]
+    }]#]
+        },
+        "enumerations": {[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Enumeration_Metadata:{
+        "Projection": "CountryDetailsObj",
+        "Lu": [
+            "TrnCountry",
+            "TrnArea"
+        ]
+    }]#]
+        },
+        "entities": {
+            "TrnCountry": {
+                "name": "TrnCountry",
+                "hasETag": true,
+                "hasKeys": true,
+                "CRUD": "Create,Read,Update,Delete",
+                "luname": "TrnCountry",
+                "ludependencies": [
+                    "TrnCountry"
+                ],
+                "keys": [
+                    "CountryId"
+                ],
+                "attributes": {
+                    "Objgrants": {
+                        "datatype": "Text",
+                        "size": 2000,
+                        "keygeneration": "Server",
+                        "required": false,
+                        "editable": false,
+                        "updatable": false,
+                        "insertable": false,
+                        "unbound": false,
+                        "multiselect": false
+                    },
+                    "CountryId": {
+                        "datatype": "Text",
+                        "size": 10,
+                        "keygeneration": "User",
+                        "required": true,
+                        "editable": {
+        "==": [
+            {
+                "var": "record.etag"
+            },
+            null
+        ]
+    },
+                        "updatable": false,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    },
+                    "Country": {
+                        "datatype": "Text",
+                        "size": 1000,
+                        "keygeneration": "User",
+                        "required": true,
+                        "editable": true,
+                        "updatable": true,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{
+        "Projection": "CountryDetailsObj",
+        "Lu": "TrnCountry",
+        "View": "TRN_COUNTRY"
+    }]#]
+                },
+                "references": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnCountry"}]#]
+                },
+                "arrays": {
+                    "RefArea": {
+                        "target": "TrnArea",
+                        "datasource": null,
+                        "mapping": {
+                            "CountryId": "CountryId"
+                        }
+                    }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CountryDetailsObj","Entity":"TrnCountry","Lu":"TrnCountry"}]#]
+                },
+                "actions": {
+                },
+                "functions": {
+                },
+                "defaultcopyapplicable": true
+            },
+            "TrnArea": {
+                "name": "TrnArea",
+                "hasETag": true,
+                "hasKeys": true,
+                "CRUD": "Create,Read,Update,Delete",
+                "luname": "TrnArea",
+                "ludependencies": [
+                    "TrnArea"
+                ],
+                "keys": [
+                    "CountryId",
+                    "AreaId"
+                ],
+                "attributes": {
+                    "Objgrants": {
+                        "datatype": "Text",
+                        "size": 2000,
+                        "keygeneration": "Server",
+                        "required": false,
+                        "editable": false,
+                        "updatable": false,
+                        "insertable": false,
+                        "unbound": false,
+                        "multiselect": false
+                    },
+                    "CountryId": {
+                        "datatype": "Text",
+                        "size": 10,
+                        "keygeneration": "User",
+                        "required": true,
+                        "editable": {
+        "==": [
+            {
+                "var": "record.etag"
+            },
+            null
+        ]
+    },
+                        "updatable": false,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    },
+                    "AreaId": {
+                        "datatype": "Text",
+                        "size": 1000,
+                        "keygeneration": "User",
+                        "required": true,
+                        "editable": {
+        "==": [
+            {
+                "var": "record.etag"
+            },
+            null
+        ]
+    },
+                        "updatable": false,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    },
+                    "Area": {
+                        "datatype": "Text",
+                        "size": 1000,
+                        "keygeneration": "User",
+                        "required": true,
+                        "editable": true,
+                        "updatable": true,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{
+        "Projection": "CountryDetailsObj",
+        "Lu": "TrnArea",
+        "View": "TRN_AREA"
+    }]#]
+                },
+                "references": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnArea"}]#]
+                },
+                "arrays": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CountryDetailsObj","Entity":"TrnArea","Lu":"TrnArea"}]#]
+                },
+                "actions": {
+                },
+                "functions": {
+                },
+                "defaultcopyapplicable": true
+            }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Type_Metadata:{
+        "Projection": "CountryDetailsObj",
+        "Lu": [
+            "TrnCountry",
+            "TrnArea"
+        ]
+    }]#]
+        },
+        "structures": {
+            "TrnCountryCopyValues$": {
+                "name": "TrnCountryCopyValues$",
+                "attributes": {
+                    "ModifiedSource": {
+                        "datatype": "Entity",
+                        "subtype": "TrnCountry",
+                        "required": false,
+                        "editable": true,
+                        "updatable": true,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    }
+                },
+                "references": {
+                },
+                "arrays": {
+                }
+            },
+            "TrnAreaCopyValues$": {
+                "name": "TrnAreaCopyValues$",
+                "attributes": {
+                    "ModifiedSource": {
+                        "datatype": "Entity",
+                        "subtype": "TrnArea",
+                        "required": false,
+                        "editable": true,
+                        "updatable": true,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    }
+                },
+                "references": {
+                },
+                "arrays": {
+                }
+            },
+            "Population": {
+                "name": "Population",
+                "attributes": {
+                    "Population": {
+                        "datatype": "Number",
+                        "required": false,
+                        "editable": true,
+                        "updatable": true,
+                        "insertable": true,
+                        "unbound": false,
+                        "multiselect": false
+                    }
+                },
+                "references": {
+                },
+                "arrays": {
+                }
+            }
+        },
+        "actions": {
+            "ValidateCountry": {
+                "name": "ValidateCountry",
+                "ludependencies": [
+                ],
+                "returnType": {
+                    "dataType": "Number",
+                    "collection": false
+                },
+                "parameters": [
+                    {
+                        "Name": "CountryId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Nullable": true
+                    }
+                ]
+            }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Action_Metadata:{
+        "Projection": "CountryDetailsObj"
+    }]#]
+        },
+        "functions": {
+        },
+        "objectconnections": [#[metacallback:Dynamic_Reference_Metadata_API.Get_Json_Entities_:TrnArea,TrnCountry]#]
+    },
+    "component": "TRENT",
+    "layout": {
+        "dialogs": {
+            "PopulationDialog": {
+                "name": "PopulationDialog",
+                "contextAttributes": [
+                ],
+                "label": "[#[translatesys:Dialog Box:VcManageEntityOverview.dialog.PopulationDialog.$this:$this:WEB:Enter Population]#]",
+                "structure": "Population",
+                "entity": "Population",
+                "content": [
+                    {
+                        "elementType": "group",
+                        "isReference": true,
+                        "group": "PopulationGroup",
+                        "id": "PopulationGroup"
+                    }
+                ],
+                "commands": [
+                    "PopulationDialog_Ok",
+                    "PopulationDialog_Cancel",
+                    "PopulationDialog_EnterPopulation"
+                ],
+                "commandgroups": [
+                    {
+                        "type": "commandgroup",
+                        "commands": [
+                            "PopulationDialog_Ok"
+                        ],
+                        "content": [
+                            {
+                                "type": "command",
+                                "name": "PopulationDialog_Ok"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "commandgroup",
+                        "commands": [
+                            "PopulationDialog_Cancel"
+                        ],
+                        "content": [
+                            {
+                                "type": "command",
+                                "name": "PopulationDialog_Cancel"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "commandgroup",
+                        "commands": [
+                            "PopulationDialog_EnterPopulation"
+                        ],
+                        "content": [
+                            {
+                                "type": "command",
+                                "name": "PopulationDialog_EnterPopulation"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "groups": {
+            "TrnCountryGroup": {
+                "name": "TrnCountryGroup",
+                "label": "[#[translatesys:Group Box:VcManageEntityOverview.group.TrnCountryGroup.$this:$this:WEB:Country]#]",
+                "entity": "TrnCountry",
+                "content": [
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "CountryId",
+                            "attribute": "CountryId",
+                            "control": "field",
+                            "entity": "TrnCountry",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.group.TrnCountryGroup.groupcontent.field.CountryId:CountryId:WEB:Country Id]#]",
+                            "translationKey": "VcManageEntityOverview.group.TrnCountryGroup.groupcontent.field.CountryId",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 10,
+                            "editable": {
+                                "==": [
+                                    {
+                                        "var": "record.etag"
+                                    },
+                                    null
+                                ]
+                            },
+                            "required": true
+                        }
+                    },
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "Country",
+                            "attribute": "Country",
+                            "control": "field",
+                            "entity": "TrnCountry",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.group.TrnCountryGroup.groupcontent.field.Country:Country:WEB:Country]#]",
+                            "translationKey": "VcManageEntityOverview.group.TrnCountryGroup.groupcontent.field.Country",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 1000,
+                            "editable": true,
+                            "required": true
+                        }
+                    }
+                ]
+            },
+            "PopulationGroup": {
+                "name": "PopulationGroup",
+                "label": "[#[translatesys:Group Box:VcManageEntityOverview.group.PopulationGroup.$this:$this:WEB:Population Group]#]",
+                "structure": "Population",
+                "entity": "Population",
+                "content": [
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "Population",
+                            "attribute": "Population",
+                            "control": "field",
+                            "structure": "Population",
+                            "entity": "Population",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.group.PopulationGroup.groupcontent.field.Population:Population:WEB:Population]#]",
+                            "translationKey": "VcManageEntityOverview.group.PopulationGroup.groupcontent.field.Population",
+                            "datatype": "Number",
+                            "array": false,
+                            "editable": true,
+                            "required": false
+                        }
+                    }
+                ]
+            }
+        },
+        "lists": {
+            "TrnCountryLovList": {
+                "name": "TrnCountryLovList",
+                "label": "",
+                "entity": "TrnCountry",
+                "content": [
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "CountryId",
+                            "attribute": "CountryId",
+                            "control": "static",
+                            "entity": "TrnCountry",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnCountryLovList.listcontent.static.CountryId:CountryId:WEB:Country Id]#]",
+                            "translationKey": "VcManageEntityOverview.list.TrnCountryLovList.listcontent.static.CountryId",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 10,
+                            "editable": false,
+                            "required": false
+                        }
+                    },
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "Country",
+                            "attribute": "Country",
+                            "control": "static",
+                            "entity": "TrnCountry",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnCountryLovList.listcontent.static.Country:Country:WEB:Country]#]",
+                            "translationKey": "VcManageEntityOverview.list.TrnCountryLovList.listcontent.static.Country",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 1000,
+                            "editable": false,
+                            "required": false
+                        }
+                    }
+                ]
+            },
+            "TrnAreaLovList": {
+                "name": "TrnAreaLovList",
+                "label": "",
+                "entity": "TrnArea",
+                "content": [
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "CountryId",
+                            "attribute": "CountryId",
+                            "control": "static",
+                            "entity": "TrnArea",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.CountryId:CountryId:WEB:Country Id]#]",
+                            "translationKey": "VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.CountryId",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 10,
+                            "editable": false,
+                            "required": false
+                        }
+                    },
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "AreaId",
+                            "attribute": "AreaId",
+                            "control": "static",
+                            "entity": "TrnArea",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.AreaId:AreaId:WEB:Area Id]#]",
+                            "translationKey": "VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.AreaId",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 1000,
+                            "editable": false,
+                            "required": false
+                        }
+                    },
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "Area",
+                            "attribute": "Area",
+                            "control": "static",
+                            "entity": "TrnArea",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.Area:Area:WEB:Area]#]",
+                            "translationKey": "VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.Area",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 1000,
+                            "editable": false,
+                            "required": false
+                        }
+                    }
+                ]
+            },
+            "TrnCountryList": {
+                "name": "TrnCountryList",
+                "label": "[#[translatesys:Table Window:VcManageEntityOverview.list.TrnCountryList.$this:$this:WEB:Trn Country List]#]",
+                "entity": "TrnCountry",
+                "content": [
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "CountryId",
+                            "attribute": "CountryId",
+                            "control": "field",
+                            "entity": "TrnCountry",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnCountryList.listcontent.field.CountryId:CountryId:WEB:Country Id]#]",
+                            "translationKey": "VcManageEntityOverview.list.TrnCountryList.listcontent.field.CountryId",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 10,
+                            "editable": {
+                                "==": [
+                                    {
+                                        "var": "record.etag"
+                                    },
+                                    null
+                                ]
+                            },
+                            "required": true
+                        }
+                    },
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "Country",
+                            "attribute": "Country",
+                            "control": "field",
+                            "entity": "TrnCountry",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnCountryList.listcontent.field.Country:Country:WEB:Country]#]",
+                            "translationKey": "VcManageEntityOverview.list.TrnCountryList.listcontent.field.Country",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 1000,
+                            "editable": true,
+                            "required": true
+                        }
+                    }
+                ],
+                "commands": [
+                    "TrnCountryList_NavToCountry",
+                    "TrnCountryList_ShowContinent"
+                ],
+                "commandgroups": [
+                    {
+                        "type": "commandgroup",
+                        "commands": [
+                            "TrnCountryList_NavToCountry"
+                        ],
+                        "content": [
+                            {
+                                "type": "command",
+                                "name": "TrnCountryList_NavToCountry"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "commandgroup",
+                        "commands": [
+                            "TrnCountryList_ShowContinent"
+                        ],
+                        "content": [
+                            {
+                                "type": "command",
+                                "name": "TrnCountryList_ShowContinent"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "TrnAreaList": {
+                "name": "TrnAreaList",
+                "label": "[#[translatesys:Table Window:VcManageEntityOverview.list.TrnAreaList.$this:$this:WEB:Areas]#]",
+                "entity": "TrnArea",
+                "content": [
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "AreaId",
+                            "attribute": "AreaId",
+                            "control": "field",
+                            "entity": "TrnArea",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnAreaList.listcontent.field.AreaId:AreaId:WEB:Area Id]#]",
+                            "translationKey": "VcManageEntityOverview.list.TrnAreaList.listcontent.field.AreaId",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 1000,
+                            "editable": {
+                                "==": [
+                                    {
+                                        "var": "record.etag"
+                                    },
+                                    null
+                                ]
+                            },
+                            "required": true
+                        }
+                    },
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "Area",
+                            "attribute": "Area",
+                            "control": "field",
+                            "entity": "TrnArea",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnAreaList.listcontent.field.Area:Area:WEB:Area]#]",
+                            "translationKey": "VcManageEntityOverview.list.TrnAreaList.listcontent.field.Area",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 1000,
+                            "editable": true,
+                            "required": true
+                        }
+                    }
+                ]
+            }
+        },
+        "pages": {
+            "TrnCountryOverviewPage": {
+                "name": "TrnCountryOverviewPage",
+                "contextAttributes": [
+                ],
+                "label": "[#[translatesys:Form Window:VcManageEntityOverview.page.TrnCountryOverviewPage.$this:$this:WEB:Countries]#]",
+                "datasourceProjection": "CountryDetailsObj",
+                "datasourceEntitySet": "TrnCountries",
+                "entity": "TrnCountry",
+                "content": [
+                    {
+                        "elementType": "list",
+                        "isReference": true,
+                        "list": "TrnCountryList",
+                        "id": "TrnCountryList"
+                    }
+                ]
+            },
+            "TrnCountryDetailPage": {
+                "name": "TrnCountryDetailPage",
+                "contextAttributes": [
+                ],
+                "label": "[#[translatesys:Form Window:VcManageEntityOverview.page.TrnCountryDetailPage.$this:$this:WEB:Country Details]#]",
+                "datasourceProjection": "CountryDetailsObj",
+                "datasourceEntitySet": "TrnCountries",
+                "entity": "TrnCountry",
+                "content": [
+                    {
+                        "elementType": "selector",
+                        "isReference": true,
+                        "selector": "TrnCountryDetSelector",
+                        "id": "TrnCountryDetSelector"
+                    },
+                    {
+                        "elementType": "group",
+                        "isReference": true,
+                        "group": "TrnCountryGroup",
+                        "id": "TrnCountryGroup",
+                        "binding": {
+                            "bindname": "TrnCountryDetSelector"
+                        }
+                    },
+                    {
+                        "elementType": "list",
+                        "isReference": true,
+                        "list": "TrnAreaList",
+                        "id": "TrnAreaList",
+                        "binding": {
+                            "bindname": "TrnCountryDetSelector",
+                            "property": "RefArea"
+                        }
+                    }
+                ]
+            }
+        },
+        "selectors": {
+            "TrnCountryDetSelector": {
+                "name": "TrnCountryDetSelector",
+                "selectAttributes": [
+                    "Country",
+                    "CountryId"
+                ],
+                "label": "[#[translatesys:Menu Item:VcManageEntityOverview.selector.TrnCountryDetSelector.$this:$this:WEB:Country Id-${CountryId},$Country-${Country}]#]",
+                "entity": "TrnCountry",
+                "content": [
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "CountryId",
+                            "attribute": "CountryId",
+                            "control": "static",
+                            "entity": "TrnCountry",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.selector.TrnCountryDetSelector.selectorcontent.static.CountryId:CountryId:WEB:Country Id]#]",
+                            "translationKey": "VcManageEntityOverview.selector.TrnCountryDetSelector.selectorcontent.static.CountryId",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 10,
+                            "editable": false,
+                            "required": false
+                        }
+                    },
+                    {
+                        "elementType": "field",
+                        "field": {
+                            "name": "Country",
+                            "attribute": "Country",
+                            "control": "static",
+                            "entity": "TrnCountry",
+                            "label": "[#[translatesys:Data Field:VcManageEntityOverview.selector.TrnCountryDetSelector.selectorcontent.static.Country:Country:WEB:Country]#]",
+                            "translationKey": "VcManageEntityOverview.selector.TrnCountryDetSelector.selectorcontent.static.Country",
+                            "datatype": "Text",
+                            "array": false,
+                            "maxlength": 1000,
+                            "editable": false,
+                            "required": false
+                        }
+                    }
+                ]
+            }
+        },
+        "commands": {
+            "PopulationDialog_Cancel": {
+                "name": "PopulationDialog_Cancel",
+                "label": "[#[translatesys:Command:VcManageEntityOverview.command.Cancel.$this:$this:WEB:Cancel]#]",
+                "enabled": true,
+                "autosave": true,
+                "vars": {
+                },
+                "context": "record",
+                "execute": [
+                    {
+                        "call": {
+                            "method": "exit",
+                            "args": {
+                                "return": "CANCEL"
+                            }
+                        }
+                    }
+                ]
+            },
+            "PopulationDialog_EnterPopulation": {
+                "name": "PopulationDialog_EnterPopulation",
+                "selectAttributes": [
+                    "Population"
+                ],
+                "label": "[#[translatesys:Command:VcManageEntityOverview.command.EnterPopulation.$this:$this:WEB:Enter Population]#]",
+                "autosave": true,
+                "vars": {
+                },
+                "context": "record",
+                "execute": [
+                    {
+                        "call": {
+                            "method": "dialog",
+                            "args": {
+                                "name": "PopulationDialog",
+                                "input": {
+                                    "Population": "${Population}"
+                                },
+                                "output": {
+                                    "Population": "${Population}"
+                                },
+                                "projection": "CountryDetailsObj",
+                                "client": "VcManageEntityOverview"
+                            }
+                        },
+                        "result": {
+                            "OK": [
+                                {
+                                    "call": {
+                                        "method": "toast",
+                                        "args": {
+                                            "type": "success",
+                                            "msg": "[#[translatesys:Message:VcManageEntityOverview.command.EnterPopulation.execute.executeaction.executedialogaction.PopulationDialog.whenokaction.executeaction.executesuccessaction.message:executesuccessaction:WEB:Population Entered]#]"
+                                        }
+                                    }
+                                }
+                            ],
+                            "CANCEL": [
+                                {
+                                    "call": {
+                                        "method": "alert",
+                                        "args": {
+                                            "msg": "[#[translatesys:Message:VcManageEntityOverview.command.EnterPopulation.execute.executeaction.executedialogaction.PopulationDialog.whencancelaction.executeaction.executealertaction.message:executealertaction:WEB:Not Entered]#]"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "PopulationDialog_Ok": {
+                "name": "PopulationDialog_Ok",
+                "label": "[#[translatesys:Command:VcManageEntityOverview.command.Ok.$this:$this:WEB:OK]#]",
+                "enabled": true,
+                "autosave": true,
+                "vars": {
+                },
+                "context": "record",
+                "execute": [
+                    {
+                        "call": {
+                            "method": "exit",
+                            "args": {
+                                "return": "OK"
+                            }
+                        }
+                    }
+                ]
+            },
+            "TrnCountryList_NavToCountry": {
+                "name": "TrnCountryList_NavToCountry",
+                "selectAttributes": [
+                    "CountryId"
+                ],
+                "label": "[#[translatesys:Command:VcManageEntityOverview.command.NavToCountry.$this:$this:WEB:Navigate details...]#]",
+                "autosave": true,
+                "vars": {
+                },
+                "context": "record",
+                "execute": [
+                    {
+                        "call": {
+                            "method": "navigate",
+                            "args": {
+                                "url": "page/VcManageEntityOverview/TrnCountryDetailPage?$filter=CountryId eq $[CountryId]"
+                            }
+                        }
+                    }
+                ]
+            },
+            "TrnCountryList_ShowContinent": {
+                "name": "TrnCountryList_ShowContinent",
+                "selectAttributes": [
+                    "CountryId"
+                ],
+                "label": "[#[translatesys:Command:VcManageEntityOverview.command.ShowContinent.$this:$this:WEB:Show Continent..]#]",
+                "grants": {
+                    "or": [
+                        {
+                            "==": [
+                                {
+                                    "var": "record.Objgrants"
+                                },
+                                null
+                            ]
+                        },
+                        {
+                            "method": [
+                                "api.contains",
+                                [
+                                    "ValidateCountry",
+                                    {
+                                        "var": "record.Objgrants"
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                },
+                "enabled": true,
+                "autosave": true,
+                "vars": {
+                },
+                "context": "record",
+                "execute": [
+                    {
+                        "call": {
+                            "method": "action",
+                            "args": {
+                                "name": "ValidateCountry",
+                                "projection": "CountryDetailsObj",
+                                "bound": false,
+                                "params": {
+                                    "CountryId": "${CountryId}"
+                                }
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "warnings": {
+            "warningsEnabled": {
+                "entities": [
+                ],
+                "actions": [
+                ]
+            }
+        }
+    }
+}

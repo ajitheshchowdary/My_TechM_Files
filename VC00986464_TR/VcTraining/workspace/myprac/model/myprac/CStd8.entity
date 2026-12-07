@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ENTITY xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:ifsworld-com:schemas:entity_entity">
+   <NAME>CStd8</NAME>
+   <COMPONENT>MYPRAC</COMPONENT>
+   <ATTRIBUTES>
+      <ATTRIBUTE>
+         <NAME>Key</NAME>
+         <IS_PRIMARY_KEY>1</IS_PRIMARY_KEY>
+         <IS_MANDATORY>1</IS_MANDATORY>
+         <IS_UPDATE_ALLOWED>0</IS_UPDATE_ALLOWED>
+         <IS_DEFAULT_LOV>1</IS_DEFAULT_LOV>
+         <DATATYPE>NUMBER</DATATYPE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+         <NAME>Value</NAME>
+         <DATATYPE>NUMBER</DATATYPE>
+      </ATTRIBUTE>
+   </ATTRIBUTES>
+</ENTITY>

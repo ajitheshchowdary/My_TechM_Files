@@ -1,0 +1,1564 @@
+{
+    "projection": {
+        "Name": "CountryDetailsObj",
+        "Metadata": {
+            "Version": "[#[generate:version]#]",
+            "Description": "TRNENT Related Information",
+            "Category": [
+                "Users"
+            ]
+        },
+        "Container": {
+            "EntitySets": [
+                {
+                    "Name": "Reference_TrnCountry",
+                    "EntityType": "TrnCountry"
+                },
+                {
+                    "Name": "Reference_TrnArea",
+                    "EntityType": "TrnArea"
+                },
+                {
+                    "Name": "Reference_TrnCompany",
+                    "EntityType": "TrnCompany"
+                },
+                {
+                    "Name": "TrnCountries",
+                    "EntityType": "TrnCountry"
+                },
+                {
+                    "Name": "TrnAreas",
+                    "EntityType": "TrnArea"
+                },
+                {
+                    "Name": "TrnBranches",
+                    "EntityType": "TrnBranch"
+                }
+            ],
+            "Singletons": [
+            ],
+            "Actions": [
+                {
+                    "Name": "ValidateCountry",
+                    "DataType": "Number",
+                    "Collection": false,
+                    "Parameters": [
+                        {
+                            "Name": "CountryId",
+                            "DataType": "Text",
+                            "Collection": false,
+                            "Nullable": true
+                        }
+                    ],
+                    "Execute": {
+                        "PL-SQL": {
+                            "MethodCall": "Country_Details_Obj_SVC.Do_Validate_Country(:CountryId, unbound## => '')",
+                            "ReturnType": "Country_Details_Obj_SVC.Number_Art",
+                            "Bind": [
+                                {
+                                    "Kind": "Parameter",
+                                    "Name": "CountryId",
+                                    "ImplementationType": "VARCHAR2"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ],
+            "Functions": [
+            ]
+        },
+        "Enumerations": [
+        ],
+        "Structures": [
+            {
+                "Name": "TrnCountryCopyValues",
+                "PLSQLRecordName": "COUNTRY_DETAILS_OBJ_SVC.COPY_VALUES_REC",
+                "Attributes": [
+                    {
+                        "Name": "ModifiedSource",
+                        "DataType": "Entity",
+                        "SubType": "TrnCountry",
+                        "Collection": false,
+                        "Nullable": true,
+                        "AttrName": "MODIFIED_SOURCE",
+                        "Execute": {
+                            "SQL": {
+                                "ImplementationType": "VARCHAR2"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "TrnAreaCopyValues",
+                "PLSQLRecordName": "COUNTRY_DETAILS_OBJ_SVC.COPY_VALUES_REC",
+                "Attributes": [
+                    {
+                        "Name": "ModifiedSource",
+                        "DataType": "Entity",
+                        "SubType": "TrnArea",
+                        "Collection": false,
+                        "Nullable": true,
+                        "AttrName": "MODIFIED_SOURCE",
+                        "Execute": {
+                            "SQL": {
+                                "ImplementationType": "VARCHAR2"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "TrnBranchCopyValues",
+                "PLSQLRecordName": "COUNTRY_DETAILS_OBJ_SVC.COPY_VALUES_REC",
+                "Attributes": [
+                    {
+                        "Name": "ModifiedSource",
+                        "DataType": "Entity",
+                        "SubType": "TrnBranch",
+                        "Collection": false,
+                        "Nullable": true,
+                        "AttrName": "MODIFIED_SOURCE",
+                        "Execute": {
+                            "SQL": {
+                                "ImplementationType": "VARCHAR2"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "Population",
+                "PLSQLRecordName": "COUNTRY_DETAILS_OBJ_SVC.POPULATION_REC",
+                "Attributes": [
+                    {
+                        "Name": "Population",
+                        "DataType": "Number",
+                        "Collection": false,
+                        "Nullable": true,
+                        "AttrName": "POPULATION",
+                        "Execute": {
+                            "SQL": {
+                                "ImplementationType": "NUMBER"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "StreamInfoRec",
+                "PLSQLRecordName": "COUNTRY_DETAILS_OBJ_SVC.STREAM_INFO_REC",
+                "Attributes": [
+                    {
+                        "Name": "FileName",
+                        "DataType": "Text"
+                    },
+                    {
+                        "Name": "MimeType",
+                        "DataType": "Text"
+                    }
+                ]
+            },
+            {
+                "Name": "EntityDec",
+                "PLSQLRecordName": "COUNTRY_DETAILS_OBJ_SVC.ENTITY_DEC",
+                "Attributes": [
+                    {
+                        "Name": "ETag",
+                        "DataType": "Text"
+                    },
+                    {
+                        "Name": "Info",
+                        "DataType": "Text"
+                    },
+                    {
+                        "Name": "Attr",
+                        "DataType": "Text"
+                    }
+                ]
+            }
+        ],
+        "Entities": [
+            {
+                "Name": "TrnCountry",
+                "SupportWarnings": false,
+                "Execute": {
+                    "SQL": {
+                        "From": "[#[callback:Custom_Object_Proxy_SYS.Server_View_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnCountry","View":"TRN_COUNTRY"}]#]"
+                    }
+                },
+                "Keys": [
+                    "CountryId"
+                ],
+                "KeysWhere": "(country_id = :CountryId)",
+                "Attributes": [
+                    {
+                        "Name": "ETag",
+                        "DataType": "ETag",
+                        "Collection": false,
+                        "Size": 128,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'W/\"'||objid||':'||objversion||'\"'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "etag"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "luname",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 80,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'TrnCountry'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "luname"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "keyref",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 4000,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'COUNTRY_ID='||country_id||'^'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "keyref"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Objgrants",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 2000,
+                        "Nullable": true,
+                        "Insertable": false,
+                        "Updatable": false,
+                        "AttrName": "OBJGRANTS",
+                        "Keygeneration": "Server",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "NULL",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "objgrants"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "CountryId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 10,
+                        "Nullable": false,
+                        "Updatable": false,
+                        "AttrName": "COUNTRY_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "country_id",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "country_id"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Country",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 1000,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "COUNTRY",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "country",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "country"
+                            }
+                        }
+                    }[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Attribute_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnCountry","Type":"Entity","Name":"TrnCountry","View":"TRN_COUNTRY"}]#]
+                ],
+                "Computed": [
+                ],
+                "Annotations": [
+                    {
+                        "Name": "luname",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 80,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'TrnCountry'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "luname"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "keyref",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 4000,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'COUNTRY_ID='||country_id||'^'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "keyref"
+                            }
+                        }
+                    }
+                ],
+                "Navigation": [
+                    {
+                        "Name": "RefArea",
+                        "Collection": true,
+                        "Target": "TrnArea",
+                        "Keys": [
+                            {
+                                "ThisAttribute": "CountryId",
+                                "TargetAttribute": "CountryId"
+                            }
+                        ],
+                        "ParentAttributes": [
+                            "CountryId"
+                        ],
+                        "ChildAttributes": [
+                            "CountryId"
+                        ],
+                        "Where": "(:parent.country_id = :child.country_id)"
+                    }[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Nav_Metadata:{"Projection":"CountryDetailsObj","Entity":"TrnCountry","Lu":"TrnCountry","View":"TRN_COUNTRY"}]#]
+                ],
+                "CRUD": [
+                    {
+                        "Name": "Default",
+                        "DataType": "Entity",
+                        "SubType": "TrnCountry",
+                        "Collection": false,
+                        "CollectionBound": true,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "SQL": {
+                                "From": "TABLE(Country_Details_Obj_SVC.CRUD_Default(:Attr, trn_country## => ''))",
+                                "Bind": [
+                                    {
+                                        "Kind": "ClientSYS.AttributeString",
+                                        "Name": "Attr",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "DefaultCopy",
+                        "DataType": "Entity",
+                        "SubType": "TrnCountry",
+                        "Collection": false,
+                        "CollectionBound": true,
+                        "Parameters": [
+                            {
+                                "Name": "CopyValues",
+                                "DataType": "Structure",
+                                "SubType": "TrnCountryCopyValues",
+                                "Collection": false,
+                                "Nullable": true
+                            }
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    " :Return_$ := Country_Details_Obj_SVC.CRUD_Default_Copy(:CopyValues, trn_country## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "Parameter",
+                                        "Name": "CopyValues",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.COPY_VALUES_REC"
+                                    },
+                                    {
+                                        "Kind": "EntityDec$",
+                                        "Name": "Return_$",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.ENTITY_DEC",
+                                        "Direction": "OUT"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Create",
+                        "DataType": "Structure",
+                        "SubType": "EntityDec",
+                        "Collection": false,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    "   :Return_$ := Country_Details_Obj_SVC.CRUD_Create(:Attr, :Action$, trn_country## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ClientSYS.AttributeString",
+                                        "Name": "Attr",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Action",
+                                        "Name": "Action$",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Update",
+                        "DataType": "Structure",
+                        "SubType": "EntityDec",
+                        "Collection": false,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    "   :Return_$ := Country_Details_Obj_SVC.CRUD_Update(:ETag, :CountryId, :Attr, :Action$, trn_country## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ETag",
+                                        "Name": "ETag",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "CountryId",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "ClientSYS.AttributeString",
+                                        "Name": "Attr",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Action",
+                                        "Name": "Action$",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Delete",
+                        "DataType": "Structure",
+                        "SubType": "EntityDec",
+                        "Collection": false,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    "   :Return_$ := Country_Details_Obj_SVC.CRUD_Delete(:ETag, :CountryId, :Action$, trn_country## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ETag",
+                                        "Name": "ETag",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "CountryId",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Action",
+                                        "Name": "Action$",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "Actions": [
+                ],
+                "Functions": [
+                    {
+                        "Name": "DefaultCopy",
+                        "DataType": "Entity",
+                        "SubType": "TrnCountry",
+                        "Collection": false,
+                        "CrudOperation": true,
+                        "Parameters": [
+                            {
+                                "Name": "CopyValues",
+                                "DataType": "Structure",
+                                "SubType": "TrnCountryCopyValues",
+                                "Collection": false,
+                                "Nullable": true
+                            }
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    " :Return_$ := Country_Details_Obj_SVC.CRUD_Default_Copy(:ETag, :CountryId, :CopyValues, trn_country## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ETag",
+                                        "Name": "ETag",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "CountryId",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Parameter",
+                                        "Name": "CopyValues",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.COPY_VALUES_REC"
+                                    },
+                                    {
+                                        "Kind": "EntityDec$",
+                                        "Name": "Return_$",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.ENTITY_DEC",
+                                        "Direction": "OUT"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "TrnArea",
+                "SupportWarnings": false,
+                "Execute": {
+                    "SQL": {
+                        "From": "[#[callback:Custom_Object_Proxy_SYS.Server_View_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnArea","View":"TRN_AREA"}]#]"
+                    }
+                },
+                "Keys": [
+                    "CountryId",
+                    "AreaId"
+                ],
+                "KeysWhere": "(country_id = :CountryId AND area_id = :AreaId)",
+                "Attributes": [
+                    {
+                        "Name": "ETag",
+                        "DataType": "ETag",
+                        "Collection": false,
+                        "Size": 128,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'W/\"'||objid||':'||objversion||'\"'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "etag"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "luname",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 80,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'TrnArea'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "luname"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "keyref",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 4000,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'AREA_ID='||area_id||'^'||'COUNTRY_ID='||country_id||'^'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "keyref"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Objgrants",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 2000,
+                        "Nullable": true,
+                        "Insertable": false,
+                        "Updatable": false,
+                        "AttrName": "OBJGRANTS",
+                        "Keygeneration": "Server",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "NULL",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "objgrants"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "CountryId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 10,
+                        "Nullable": false,
+                        "Updatable": false,
+                        "AttrName": "COUNTRY_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "country_id",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "country_id"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "AreaId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 1000,
+                        "Nullable": false,
+                        "Updatable": false,
+                        "AttrName": "AREA_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "area_id",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "area_id"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Area",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 1000,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "AREA",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "area",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "area"
+                            }
+                        }
+                    }[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Attribute_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnArea","Type":"Entity","Name":"TrnArea","View":"TRN_AREA"}]#]
+                ],
+                "Computed": [
+                ],
+                "Annotations": [
+                    {
+                        "Name": "luname",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 80,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'TrnArea'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "luname"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "keyref",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 4000,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'AREA_ID='||area_id||'^'||'COUNTRY_ID='||country_id||'^'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "keyref"
+                            }
+                        }
+                    }
+                ],
+                "Navigation": [[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Nav_Metadata:{"Projection":"CountryDetailsObj","Entity":"TrnArea","Lu":"TrnArea","View":"TRN_AREA"}]#]
+                ],
+                "CRUD": [
+                    {
+                        "Name": "Default",
+                        "DataType": "Entity",
+                        "SubType": "TrnArea",
+                        "Collection": false,
+                        "CollectionBound": true,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "SQL": {
+                                "From": "TABLE(Country_Details_Obj_SVC.CRUD_Default(:Attr, trn_area## => ''))",
+                                "Bind": [
+                                    {
+                                        "Kind": "ClientSYS.AttributeString",
+                                        "Name": "Attr",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "DefaultCopy",
+                        "DataType": "Entity",
+                        "SubType": "TrnArea",
+                        "Collection": false,
+                        "CollectionBound": true,
+                        "Parameters": [
+                            {
+                                "Name": "CopyValues",
+                                "DataType": "Structure",
+                                "SubType": "TrnAreaCopyValues",
+                                "Collection": false,
+                                "Nullable": true
+                            }
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    " :Return_$ := Country_Details_Obj_SVC.CRUD_Default_Copy(:CopyValues, trn_area## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "Parameter",
+                                        "Name": "CopyValues",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.COPY_VALUES_REC"
+                                    },
+                                    {
+                                        "Kind": "EntityDec$",
+                                        "Name": "Return_$",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.ENTITY_DEC",
+                                        "Direction": "OUT"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Create",
+                        "DataType": "Structure",
+                        "SubType": "EntityDec",
+                        "Collection": false,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    "   :Return_$ := Country_Details_Obj_SVC.CRUD_Create(:Attr, :Action$, trn_area## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ClientSYS.AttributeString",
+                                        "Name": "Attr",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Action",
+                                        "Name": "Action$",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Update",
+                        "DataType": "Structure",
+                        "SubType": "EntityDec",
+                        "Collection": false,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    "   :Return_$ := Country_Details_Obj_SVC.CRUD_Update(:ETag, :CountryId, :AreaId, :Attr, :Action$, trn_area## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ETag",
+                                        "Name": "ETag",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "CountryId",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "AreaId",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "ClientSYS.AttributeString",
+                                        "Name": "Attr",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Action",
+                                        "Name": "Action$",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Delete",
+                        "DataType": "Structure",
+                        "SubType": "EntityDec",
+                        "Collection": false,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    "   :Return_$ := Country_Details_Obj_SVC.CRUD_Delete(:ETag, :CountryId, :AreaId, :Action$, trn_area## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ETag",
+                                        "Name": "ETag",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "CountryId",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "AreaId",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Action",
+                                        "Name": "Action$",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "Actions": [
+                ],
+                "Functions": [
+                    {
+                        "Name": "DefaultCopy",
+                        "DataType": "Entity",
+                        "SubType": "TrnArea",
+                        "Collection": false,
+                        "CrudOperation": true,
+                        "Parameters": [
+                            {
+                                "Name": "CopyValues",
+                                "DataType": "Structure",
+                                "SubType": "TrnAreaCopyValues",
+                                "Collection": false,
+                                "Nullable": true
+                            }
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    " :Return_$ := Country_Details_Obj_SVC.CRUD_Default_Copy(:ETag, :CountryId, :AreaId, :CopyValues, trn_area## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ETag",
+                                        "Name": "ETag",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "CountryId",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "AreaId",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Parameter",
+                                        "Name": "CopyValues",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.COPY_VALUES_REC"
+                                    },
+                                    {
+                                        "Kind": "EntityDec$",
+                                        "Name": "Return_$",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.ENTITY_DEC",
+                                        "Direction": "OUT"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "TrnBranch",
+                "SupportWarnings": false,
+                "Execute": {
+                    "SQL": {
+                        "From": "[#[callback:Custom_Object_Proxy_SYS.Server_View_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnBranch","View":"TRN_BRANCH"}]#]"
+                    }
+                },
+                "Keys": [
+                    "CompanyId",
+                    "BranchId"
+                ],
+                "KeysWhere": "(company_id = :CompanyId AND branch_id = :BranchId)",
+                "Attributes": [
+                    {
+                        "Name": "ETag",
+                        "DataType": "ETag",
+                        "Collection": false,
+                        "Size": 128,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'W/\"'||objid||':'||objversion||'\"'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "etag"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "luname",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 80,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'TrnBranch'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "luname"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "keyref",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 4000,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'BRANCH_ID='||branch_id||'^'||'COMPANY_ID='||company_id||'^'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "keyref"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Objgrants",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 2000,
+                        "Nullable": true,
+                        "Insertable": false,
+                        "Updatable": false,
+                        "AttrName": "OBJGRANTS",
+                        "Keygeneration": "Server",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "NULL",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "objgrants"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "CompanyId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 20,
+                        "Nullable": false,
+                        "Updatable": false,
+                        "AttrName": "COMPANY_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "company_id",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "company_id"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "BranchId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 30,
+                        "Nullable": false,
+                        "Updatable": false,
+                        "AttrName": "BRANCH_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "branch_id",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "branch_id"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Name",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 1000,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "NAME",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "name",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "name"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "TimeOffset",
+                        "DataType": "Number",
+                        "Collection": false,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "TIME_OFFSET",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "time_offset",
+                                "ImplementationType": "NUMBER",
+                                "Alias": "time_offset"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "CountryId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 10,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "COUNTRY_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "country_id",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "country_id"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "AreaId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 10,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "AREA_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "area_id",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "area_id"
+                            }
+                        }
+                    }[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Attribute_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnBranch","Type":"Entity","Name":"TrnBranch","View":"TRN_BRANCH"}]#]
+                ],
+                "Computed": [
+                ],
+                "Annotations": [
+                    {
+                        "Name": "luname",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 80,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'TrnBranch'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "luname"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "keyref",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 4000,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'BRANCH_ID='||branch_id||'^'||'COMPANY_ID='||company_id||'^'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "keyref"
+                            }
+                        }
+                    }
+                ],
+                "Navigation": [
+                    {
+                        "Name": "CompanyRef",
+                        "Collection": false,
+                        "Target": "TrnCompany",
+                        "Keys": [
+                            {
+                                "ThisAttribute": "CompanyId",
+                                "TargetAttribute": "CompanyId"
+                            }
+                        ],
+                        "ParentAttributes": [
+                            "CompanyId"
+                        ],
+                        "ChildAttributes": [
+                            "CompanyId"
+                        ],
+                        "Where": "(:parent.company_id = :child.company_id)"
+                    },
+                    {
+                        "Name": "CountryRef",
+                        "Collection": false,
+                        "Target": "TrnCountry",
+                        "Keys": [
+                            {
+                                "ThisAttribute": "CountryId",
+                                "TargetAttribute": "CountryId"
+                            }
+                        ],
+                        "ParentAttributes": [
+                            "CountryId"
+                        ],
+                        "ChildAttributes": [
+                            "CountryId"
+                        ],
+                        "Where": "(:parent.country_id = :child.country_id)"
+                    },
+                    {
+                        "Name": "AreaRef",
+                        "Collection": false,
+                        "Target": "TrnArea",
+                        "Keys": [
+                            {
+                                "ThisAttribute": "CountryId",
+                                "TargetAttribute": "CountryId"
+                            },
+                            {
+                                "ThisAttribute": "AreaId",
+                                "TargetAttribute": "AreaId"
+                            }
+                        ],
+                        "ParentAttributes": [
+                            "CountryId",
+                            "AreaId"
+                        ],
+                        "ChildAttributes": [
+                            "CountryId",
+                            "AreaId"
+                        ],
+                        "Where": "(:parent.country_id = :child.country_id AND :parent.area_id = :child.area_id)"
+                    }[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Nav_Metadata:{"Projection":"CountryDetailsObj","Entity":"TrnBranch","Lu":"TrnBranch","View":"TRN_BRANCH"}]#]
+                ],
+                "CRUD": [
+                    {
+                        "Name": "Default",
+                        "DataType": "Entity",
+                        "SubType": "TrnBranch",
+                        "Collection": false,
+                        "CollectionBound": true,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "SQL": {
+                                "From": "TABLE(Country_Details_Obj_SVC.CRUD_Default(:Attr, trn_branch## => ''))",
+                                "Bind": [
+                                    {
+                                        "Kind": "ClientSYS.AttributeString",
+                                        "Name": "Attr",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "DefaultCopy",
+                        "DataType": "Entity",
+                        "SubType": "TrnBranch",
+                        "Collection": false,
+                        "CollectionBound": true,
+                        "Parameters": [
+                            {
+                                "Name": "CopyValues",
+                                "DataType": "Structure",
+                                "SubType": "TrnBranchCopyValues",
+                                "Collection": false,
+                                "Nullable": true
+                            }
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    " :Return_$ := Country_Details_Obj_SVC.CRUD_Default_Copy(:CopyValues, trn_branch## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "Parameter",
+                                        "Name": "CopyValues",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.COPY_VALUES_REC"
+                                    },
+                                    {
+                                        "Kind": "EntityDec$",
+                                        "Name": "Return_$",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.ENTITY_DEC",
+                                        "Direction": "OUT"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Create",
+                        "DataType": "Structure",
+                        "SubType": "EntityDec",
+                        "Collection": false,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    "   :Return_$ := Country_Details_Obj_SVC.CRUD_Create(:Attr, :Action$, trn_branch## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ClientSYS.AttributeString",
+                                        "Name": "Attr",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Action",
+                                        "Name": "Action$",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "Actions": [
+                ],
+                "Functions": [
+                    {
+                        "Name": "DefaultCopy",
+                        "DataType": "Entity",
+                        "SubType": "TrnBranch",
+                        "Collection": false,
+                        "CrudOperation": true,
+                        "Parameters": [
+                            {
+                                "Name": "CopyValues",
+                                "DataType": "Structure",
+                                "SubType": "TrnBranchCopyValues",
+                                "Collection": false,
+                                "Nullable": true
+                            }
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    " :Return_$ := Country_Details_Obj_SVC.CRUD_Default_Copy(:ETag, :CompanyId, :BranchId, :CopyValues, trn_branch## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ETag",
+                                        "Name": "ETag",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "CompanyId",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "BranchId",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Parameter",
+                                        "Name": "CopyValues",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.COPY_VALUES_REC"
+                                    },
+                                    {
+                                        "Kind": "EntityDec$",
+                                        "Name": "Return_$",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "COUNTRY_DETAILS_OBJ_SVC.ENTITY_DEC",
+                                        "Direction": "OUT"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "TrnCompany",
+                "SupportWarnings": false,
+                "Execute": {
+                    "SQL": {
+                        "From": "[#[callback:Custom_Object_Proxy_SYS.Server_View_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnCompany","View":"TRN_COMPANY"}]#]"
+                    }
+                },
+                "Keys": [
+                    "CompanyId"
+                ],
+                "KeysWhere": "(company_id = :CompanyId)",
+                "Attributes": [
+                    {
+                        "Name": "ETag",
+                        "DataType": "ETag",
+                        "Collection": false,
+                        "Size": 128,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'W/\"'||objid||':'||objversion||'\"'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "etag"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "luname",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 80,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'TrnCompany'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "luname"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "keyref",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 4000,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'COMPANY_ID='||company_id||'^'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "keyref"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Objgrants",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 2000,
+                        "Nullable": true,
+                        "Insertable": false,
+                        "Updatable": false,
+                        "AttrName": "OBJGRANTS",
+                        "Keygeneration": "Server",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "NULL",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "objgrants"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "CompanyId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 20,
+                        "Nullable": false,
+                        "Updatable": false,
+                        "AttrName": "COMPANY_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "company_id",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "company_id"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Name",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 1000,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "NAME",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "name",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "name"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Comments",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 2000,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "COMMENTS",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "comments",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "comments"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "CreationDate",
+                        "DataType": "Date",
+                        "Collection": false,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "CREATION_DATE",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "creation_date",
+                                "ImplementationType": "DATE",
+                                "Alias": "creation_date"
+                            }
+                        }
+                    }[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Attribute_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnCompany","Type":"Entity","Name":"TrnCompany","View":"TRN_COMPANY"}]#]
+                ],
+                "Computed": [
+                ],
+                "Annotations": [
+                    {
+                        "Name": "luname",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 80,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'TrnCompany'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "luname"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "keyref",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 4000,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'COMPANY_ID='||company_id||'^'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "keyref"
+                            }
+                        }
+                    }
+                ],
+                "Navigation": [[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Nav_Metadata:{"Projection":"CountryDetailsObj","Entity":"TrnCompany","Lu":"TrnCompany","View":"TRN_COMPANY"}]#]
+                ],
+                "CRUD": [
+                ],
+                "Actions": [
+                ],
+                "Functions": [
+                ]
+            }
+        ]
+    }
+}

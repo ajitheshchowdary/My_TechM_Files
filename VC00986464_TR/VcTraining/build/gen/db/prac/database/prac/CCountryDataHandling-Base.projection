@@ -1,0 +1,133 @@
+projection CCountryDataHandling;
+component  PRAC;
+layer      Base;
+description "";
+
+
+
+entity CCountryData {
+   crud = Create,Read,Update,Delete;
+   from = "C_COUNTRY_DATA";
+   exec = "C_Country_Data_API";
+   basetable = "C_COUNTRY_DATA_TAB";
+   keys = CountryId {
+      where = "country_id = :CountryId";
+   }
+   statemachine {
+      event ToPlanned {
+         label = "To Planned";
+         enabled = [Objstate = "{start}"];
+      }
+      event ToRelease {
+         label = "To Release";
+         enabled = [Objstate = "Planned"];
+      }
+      event ToReject {
+         label = "To Reject";
+         enabled = [Objstate = "Released"];
+      }
+      event ToApprove {
+         label = "To Approve";
+         enabled = [Objstate = "Released"];
+      }
+   }
+   attribute Objstate Enumeration(CCountryDataState) {
+      fetch     = "objstate";
+      label     = "State";
+      maxlength = 50;
+      editable  = [false];
+      insertable = [false];
+      updatable  = [false];
+   }
+   attribute Objgrants Text {
+      fetch     = "NULL";
+      label     = "Granted access";
+      maxlength = 2000;
+      editable  = [false];
+      insertable = [false];
+      updatable  = [false];
+   }
+   attribute CountryId Text {
+      fetch      = "country_id";
+      dbcolumn = "country_id";
+      label      = "Country Id";
+      maxlength  = 20;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      lovcolumn        = [true];
+      implementationtype = "VARCHAR2(20)";
+   }
+   attribute Name Text {
+      fetch      = "name";
+      dbcolumn = "name";
+      label      = "Name";
+      maxlength  = 40;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      implementationtype = "VARCHAR2(40)";
+   }
+   attribute Currency Text {
+      fetch      = "currency";
+      dbcolumn = "currency";
+      label      = "Currency";
+      maxlength  = 20;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      implementationtype = "VARCHAR2(20)";
+   }
+   attribute NationalAnimal Text {
+      fetch      = "national_animal";
+      dbcolumn = "national_animal";
+      label      = "National Animal";
+      maxlength  = 30;
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "VARCHAR2(30)";
+   }
+   attribute NationalBird Text {
+      fetch      = "national_bird";
+      dbcolumn = "national_bird";
+      label      = "National Bird";
+      maxlength  = 30;
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "VARCHAR2(30)";
+   }
+   function DefaultCopy Entity(CCountryData) {
+      parameter CopyValues Structure(CCountryDataCopyValues);
+   }
+}
+
+enumeration CCountryDataState {
+   enumerationtype = EntityState;
+   exec = "C_Country_Data_API";
+   value = "Planned" {
+      identifier = "Planned";
+      label = "Planned";
+   }
+   value = "Released" {
+      identifier = "Released";
+      label = "Released";
+   }
+   value = "Rejected" {
+      identifier = "Rejected";
+      label = "Rejected";
+   }
+   value = "Approved" {
+      identifier = "Approved";
+      label = "Approved";
+   }
+}
+
+structure CCountryDataCopyValues$ {
+   attribute ModifiedSource Entity(CCountryData) {
+      implementationtype = "VARCHAR2";
+   }
+}
+

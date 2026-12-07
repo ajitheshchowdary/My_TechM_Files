@@ -1,0 +1,3 @@
+For adding attachments in IFS Aurena,
+1. Go to IEE and in Object Connections, add the LU name, view, package and service list and save.
+ 

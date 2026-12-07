@@ -1,0 +1,822 @@
+{
+    "projection": {
+        "Name": "CDefectHandling",
+        "Metadata": {
+            "Version": "[#[generate:version]#]",
+            "Description": "Defect Portal Projection",
+            "Category": [
+                "Users"
+            ]
+        },
+        "Container": {
+            "EntitySets": [
+                {
+                    "Name": "CDefectSet",
+                    "EntityType": "CDefect"
+                }
+            ],
+            "Singletons": [
+            ],
+            "Actions": [
+            ],
+            "Functions": [
+            ]
+        },
+        "Enumerations": [
+            {
+                "Name": "RootCause",
+                "Values": [
+                    {
+                        "Identifier": "FunctionalGap",
+                        "DbValue": "FUNCTIONAL_GAP"
+                    },
+                    {
+                        "Identifier": "DataError",
+                        "DbValue": "DATA_ERROR"
+                    },
+                    {
+                        "Identifier": "DevelopmentGap",
+                        "DbValue": "DEVELOPMENT_GAP"
+                    },
+                    {
+                        "Identifier": "NonFunctional",
+                        "DbValue": "NON_FUNCTIONAL"
+                    }
+                ]
+            },
+            {
+                "Name": "Status",
+                "Values": [
+                    {
+                        "Identifier": "Open",
+                        "DbValue": "OPEN"
+                    },
+                    {
+                        "Identifier": "Hold",
+                        "DbValue": "HOLD"
+                    },
+                    {
+                        "Identifier": "Close",
+                        "DbValue": "CLOSE"
+                    }
+                ]
+            }
+        ],
+        "Structures": [
+            {
+                "Name": "CDefectCopyValues",
+                "PLSQLRecordName": "C_DEFECT_HANDLING_SVC.COPY_VALUES_REC",
+                "Attributes": [
+                    {
+                        "Name": "ModifiedSource",
+                        "DataType": "Entity",
+                        "SubType": "CDefect",
+                        "Collection": false,
+                        "Nullable": true,
+                        "AttrName": "MODIFIED_SOURCE",
+                        "Execute": {
+                            "SQL": {
+                                "ImplementationType": "VARCHAR2"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "Name": "StreamInfoRec",
+                "PLSQLRecordName": "C_DEFECT_HANDLING_SVC.STREAM_INFO_REC",
+                "Attributes": [
+                    {
+                        "Name": "FileName",
+                        "DataType": "Text"
+                    },
+                    {
+                        "Name": "MimeType",
+                        "DataType": "Text"
+                    }
+                ]
+            },
+            {
+                "Name": "EntityDec",
+                "PLSQLRecordName": "C_DEFECT_HANDLING_SVC.ENTITY_DEC",
+                "Attributes": [
+                    {
+                        "Name": "ETag",
+                        "DataType": "Text"
+                    },
+                    {
+                        "Name": "Info",
+                        "DataType": "Text"
+                    },
+                    {
+                        "Name": "Attr",
+                        "DataType": "Text"
+                    }
+                ]
+            }
+        ],
+        "Entities": [
+            {
+                "Name": "CDefect",
+                "SupportWarnings": false,
+                "Execute": {
+                    "SQL": {
+                        "From": "[#[callback:Custom_Object_Proxy_SYS.Server_View_Metadata:{"Projection":"CDefectHandling","Lu":"CDefect","View":"C_DEFECT"}]#]"
+                    }
+                },
+                "Keys": [
+                    "BugId"
+                ],
+                "KeysWhere": "(bug_id = :BugId)",
+                "Attributes": [
+                    {
+                        "Name": "ETag",
+                        "DataType": "ETag",
+                        "Collection": false,
+                        "Size": 128,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'W/\"'||objid||':'||objversion||'\"'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "etag"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "luname",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 80,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'CDefect'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "luname"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "keyref",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 4000,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'BUG_ID='||bug_id||'^'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "keyref"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Objgrants",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 2000,
+                        "Nullable": true,
+                        "Insertable": false,
+                        "Updatable": false,
+                        "AttrName": "OBJGRANTS",
+                        "Keygeneration": "Server",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "NULL",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "objgrants"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "BugId",
+                        "DataType": "Number",
+                        "Collection": false,
+                        "Nullable": false,
+                        "Updatable": false,
+                        "AttrName": "BUG_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "bug_id",
+                                "ImplementationType": "NUMBER",
+                                "Alias": "bug_id"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "JiraId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 30,
+                        "Nullable": false,
+                        "Updatable": false,
+                        "AttrName": "JIRA_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "jira_id",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "jira_id"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Status",
+                        "DataType": "Enumeration",
+                        "SubType": "Status",
+                        "Collection": false,
+                        "Size": 20,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "STATUS_DB",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "status_db",
+                                "OrderBy": "status",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "status"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Description",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 500,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "DESCRIPTION",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "description",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "description"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "TestedBy",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": false,
+                        "Updatable": false,
+                        "AttrName": "TESTED_BY",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "tested_by",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "tested_by"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "DetectedBy",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "DETECTED_BY",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "detected_by",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "detected_by"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "AssignedTo",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "ASSIGNED_TO",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "assigned_to",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "assigned_to"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "RootCause",
+                        "DataType": "Enumeration",
+                        "SubType": "RootCause",
+                        "Collection": false,
+                        "Size": 20,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "ROOT_CAUSE_DB",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "root_cause_db",
+                                "OrderBy": "root_cause",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "root_cause"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "DetectedOn",
+                        "DataType": "Date",
+                        "Collection": false,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "DETECTED_ON",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "detected_on",
+                                "ImplementationType": "DATE",
+                                "Alias": "detected_on"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "DetectedInEnv",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "DETECTED_IN_ENV",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "detected_in_env",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "detected_in_env"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Category",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "CATEGORY",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "category",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "category"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "GitPrNo",
+                        "DataType": "Number",
+                        "Collection": false,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "GIT_PR_NO",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "git_pr_no",
+                                "ImplementationType": "NUMBER",
+                                "Alias": "git_pr_no"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Priority",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": false,
+                        "Updatable": true,
+                        "AttrName": "PRIORITY",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "priority",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "priority"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "ClosedInRelease",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "CLOSED_IN_RELEASE",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "closed_in_release",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "closed_in_release"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "ClosedOn",
+                        "DataType": "Date",
+                        "Collection": false,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "CLOSED_ON",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "closed_on",
+                                "ImplementationType": "DATE",
+                                "Alias": "closed_on"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Remarks",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "REMARKS",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "remarks",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "remarks"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "SubProjectId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "SUB_PROJECT_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "sub_project_id",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "sub_project_id"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "FsId",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": true,
+                        "Updatable": false,
+                        "AttrName": "FS_ID",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "fs_id",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "fs_id"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "DevStatus",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": true,
+                        "Updatable": true,
+                        "AttrName": "DEV_STATUS",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "dev_status",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "dev_status"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "CreatedBy",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": true,
+                        "Updatable": false,
+                        "AttrName": "CREATED_BY",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "created_by",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "created_by"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "ClosedBy",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 100,
+                        "Nullable": true,
+                        "Updatable": false,
+                        "AttrName": "CLOSED_BY",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "closed_by",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "closed_by"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "LastUpdatedOn",
+                        "DataType": "Timestamp",
+                        "Collection": false,
+                        "Nullable": true,
+                        "Updatable": false,
+                        "AttrName": "LAST_UPDATED_ON",
+                        "Keygeneration": "User",
+                        "Execute": {
+                            "SQL": {
+                                "Select": "last_updated_on",
+                                "ImplementationType": "DATE",
+                                "Alias": "last_updated_on"
+                            }
+                        }
+                    }[#[jsoncallback:Custom_Object_Proxy_SYS.Server_Attribute_Metadata:{"Projection":"CDefectHandling","Lu":"CDefect","Type":"Entity","Name":"CDefect","View":"C_DEFECT"}]#]
+                ],
+                "Computed": [
+                ],
+                "Annotations": [
+                    {
+                        "Name": "luname",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 80,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'CDefect'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "luname"
+                            }
+                        }
+                    },
+                    {
+                        "Name": "keyref",
+                        "DataType": "Text",
+                        "Collection": false,
+                        "Size": 4000,
+                        "Nullable": true,
+                        "Execute": {
+                            "SQL": {
+                                "Select": "'BUG_ID='||bug_id||'^'",
+                                "ImplementationType": "VARCHAR2",
+                                "Alias": "keyref"
+                            }
+                        }
+                    }
+                ],
+                "Navigation": [[#[jsoncallback:Custom_Object_Proxy_Sys.Server_Entity_Nav_Metadata:{"Projection":"CDefectHandling","Entity":"CDefect","Lu":"CDefect","View":"C_DEFECT"}]#]
+                ],
+                "CRUD": [
+                    {
+                        "Name": "Default",
+                        "DataType": "Entity",
+                        "SubType": "CDefect",
+                        "Collection": false,
+                        "CollectionBound": true,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "SQL": {
+                                "From": "TABLE(C_Defect_Handling_SVC.CRUD_Default(:Attr, c_defect## => ''))",
+                                "Bind": [
+                                    {
+                                        "Kind": "ClientSYS.AttributeString",
+                                        "Name": "Attr",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "DefaultCopy",
+                        "DataType": "Entity",
+                        "SubType": "CDefect",
+                        "Collection": false,
+                        "CollectionBound": true,
+                        "Parameters": [
+                            {
+                                "Name": "CopyValues",
+                                "DataType": "Structure",
+                                "SubType": "CDefectCopyValues",
+                                "Collection": false,
+                                "Nullable": true
+                            }
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    " :Return_$ := C_Defect_Handling_SVC.CRUD_Default_Copy(:CopyValues, c_defect## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "Parameter",
+                                        "Name": "CopyValues",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "C_DEFECT_HANDLING_SVC.COPY_VALUES_REC"
+                                    },
+                                    {
+                                        "Kind": "EntityDec$",
+                                        "Name": "Return_$",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "C_DEFECT_HANDLING_SVC.ENTITY_DEC",
+                                        "Direction": "OUT"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Create",
+                        "DataType": "Structure",
+                        "SubType": "EntityDec",
+                        "Collection": false,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    "   :Return_$ := C_Defect_Handling_SVC.CRUD_Create(:Attr, :Action$, c_defect## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ClientSYS.AttributeString",
+                                        "Name": "Attr",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Action",
+                                        "Name": "Action$",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Update",
+                        "DataType": "Structure",
+                        "SubType": "EntityDec",
+                        "Collection": false,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    "   :Return_$ := C_Defect_Handling_SVC.CRUD_Update(:ETag, :BugId, :Attr, :Action$, c_defect## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ETag",
+                                        "Name": "ETag",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "BugId",
+                                        "ImplementationType": "NUMBER"
+                                    },
+                                    {
+                                        "Kind": "ClientSYS.AttributeString",
+                                        "Name": "Attr",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Action",
+                                        "Name": "Action$",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "Name": "Delete",
+                        "DataType": "Structure",
+                        "SubType": "EntityDec",
+                        "Collection": false,
+                        "Parameters": [
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    "   :Return_$ := C_Defect_Handling_SVC.CRUD_Delete(:ETag, :BugId, :Action$, c_defect## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ETag",
+                                        "Name": "ETag",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "BugId",
+                                        "ImplementationType": "NUMBER"
+                                    },
+                                    {
+                                        "Kind": "Action",
+                                        "Name": "Action$",
+                                        "ImplementationType": "VARCHAR2"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "Actions": [
+                ],
+                "Functions": [
+                    {
+                        "Name": "DefaultCopy",
+                        "DataType": "Entity",
+                        "SubType": "CDefect",
+                        "Collection": false,
+                        "CrudOperation": true,
+                        "Parameters": [
+                            {
+                                "Name": "CopyValues",
+                                "DataType": "Structure",
+                                "SubType": "CDefectCopyValues",
+                                "Collection": false,
+                                "Nullable": true
+                            }
+                        ],
+                        "Execute": {
+                            "PL-SQL": {
+                                "Code": [
+                                    "BEGIN",
+                                    " :Return_$ := C_Defect_Handling_SVC.CRUD_Default_Copy(:ETag, :BugId, :CopyValues, c_defect## => '');",
+                                    "END;"
+                                ],
+                                "Bind": [
+                                    {
+                                        "Kind": "ETag",
+                                        "Name": "ETag",
+                                        "ImplementationType": "VARCHAR2"
+                                    },
+                                    {
+                                        "Kind": "Attribute",
+                                        "Name": "BugId",
+                                        "ImplementationType": "NUMBER"
+                                    },
+                                    {
+                                        "Kind": "Parameter",
+                                        "Name": "CopyValues",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "C_DEFECT_HANDLING_SVC.COPY_VALUES_REC"
+                                    },
+                                    {
+                                        "Kind": "EntityDec$",
+                                        "Name": "Return_$",
+                                        "ImplementationType": "STRUCTURE",
+                                        "SubType": "C_DEFECT_HANDLING_SVC.ENTITY_DEC",
+                                        "Direction": "OUT"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

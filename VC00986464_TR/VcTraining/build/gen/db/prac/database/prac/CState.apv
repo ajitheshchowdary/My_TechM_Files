@@ -1,0 +1,60 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CState
+--  Type:         Entity
+--  Component:    PRAC
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+-----------------------------------------------------------------------------
+-------------------- BASE VIEW DEFINITION -----------------------------------
+-----------------------------------------------------------------------------
+
+PROMPT Creating C_STATE view
+
+-- [IFS COMPLETE BLOCK VIEW C_STATE]
+CREATE OR REPLACE VIEW C_STATE AS
+SELECT
+       country_id                     country_id,
+       state_id                       state_id,
+       state_name                     state_name,
+       language                       language,
+       area_no                        area_no,
+       rowkey                         objkey,
+       to_char(rowversion,'YYYYMMDDHH24MISS') objversion,
+       rowid                          objid
+FROM   c_state_tab
+WITH   READ ONLY;
+-- [END IFS COMPLETE BLOCK]
+
+COMMENT ON TABLE C_STATE
+   IS 'LU=CState^PROMPT=C State^MODULE=PRAC^TABLE=C_STATE_TAB^';
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   PROCEDURE Alter_Column_Comment (
+      view_name_   IN VARCHAR2,
+      column_name_ IN VARCHAR2,
+      comment_     IN VARCHAR2)
+   IS
+      stmt_ VARCHAR2(32767) := 'COMMENT ON COLUMN ' || view_name_ || '.' || column_name_ || ' IS ''' || REPLACE(comment_, '''', '''''') || '''';
+   BEGIN
+      EXECUTE IMMEDIATE stmt_;
+   END Alter_Column_Comment;
+BEGIN
+   Alter_Column_Comment('C_STATE', 'country_id', 'FLAGS=PMI-L^DATATYPE=STRING(30)^PROMPT=Country Id^REF=CCountry^');
+   Alter_Column_Comment('C_STATE', 'state_id', 'FLAGS=KMI--^DATATYPE=STRING(30)^PROMPT=State Id^');
+   Alter_Column_Comment('C_STATE', 'state_name', 'FLAGS=AMIU-^DATATYPE=STRING(30)^PROMPT=State Name^');
+   Alter_Column_Comment('C_STATE', 'language', 'FLAGS=AMIU-^DATATYPE=STRING(30)^PROMPT=Language^');
+   Alter_Column_Comment('C_STATE', 'area_no', 'FLAGS=AMIU-^DATATYPE=STRING(30)^PROMPT=Area No^');
+   EXECUTE IMMEDIATE 'GRANT SELECT ON C_STATE TO IFSSYS';
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+

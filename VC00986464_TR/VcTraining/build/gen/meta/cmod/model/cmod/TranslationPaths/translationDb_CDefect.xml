@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="CMOD" type="LU" layer="Core">
+   <LogicalUnit name="CDefect">
+      <Text><![CDATA[C Defect]]></Text>
+      <View ID="CDefect.C_DEFECT">
+         <Text><![CDATA[C Defect]]></Text>
+         <Column ID="CDefect.C_DEFECT.BUG_ID">
+            <Text><![CDATA[Bug Id]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.JIRA_ID">
+            <Text><![CDATA[Jira Id]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.STATUS">
+            <Text><![CDATA[Status]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.STATUS_DB">
+            <Text><![CDATA[Status]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.DESCRIPTION">
+            <Text><![CDATA[Description]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.TESTED_BY">
+            <Text><![CDATA[Tested By]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.DETECTED_BY">
+            <Text><![CDATA[Detected By]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.ASSIGNED_TO">
+            <Text><![CDATA[Assigned To]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.ROOT_CAUSE">
+            <Text><![CDATA[Root Cause]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.ROOT_CAUSE_DB">
+            <Text><![CDATA[Root Cause]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.DETECTED_ON">
+            <Text><![CDATA[Detected On]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.DETECTED_IN_ENV">
+            <Text><![CDATA[Detected In Env]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.CATEGORY">
+            <Text><![CDATA[Category]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.GIT_PR_NO">
+            <Text><![CDATA[Git Pr No]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.PRIORITY">
+            <Text><![CDATA[Priority]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.CLOSED_IN_RELEASE">
+            <Text><![CDATA[Closed In Release]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.CLOSED_ON">
+            <Text><![CDATA[Closed On]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.REMARKS">
+            <Text><![CDATA[Remarks]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.SUB_PROJECT_ID">
+            <Text><![CDATA[Sub Project Id]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.FS_ID">
+            <Text><![CDATA[Fs Id]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.DEV_STATUS">
+            <Text><![CDATA[Dev Status]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.CREATED_BY">
+            <Text><![CDATA[Created By]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.CLOSED_BY">
+            <Text><![CDATA[Closed By]]></Text>
+         </Column>
+         <Column ID="CDefect.C_DEFECT.LAST_UPDATED_ON">
+            <Text><![CDATA[Last Updated On]]></Text>
+         </Column>
+      </View>
+   </LogicalUnit>
+</LogicalUnits>

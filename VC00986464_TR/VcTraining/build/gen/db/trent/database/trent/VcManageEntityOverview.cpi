@@ -1,0 +1,137 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: VcManageEntityOverview
+--  Type:         ClientMeta
+--  Component:    TRENT
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+--Storing resulting json metadata in database splitted by indivudual visual objects
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   client_     VARCHAR2(250) := 'VcManageEntityOverview';
+   projection_ VARCHAR2(250) := 'CountryDetailsObj';
+   header_     Model_Design_SYS.Fnd_Model_Design_Rec;
+   data_       Model_Design_SYS.Fnd_Model_Design_Data_Rec;
+   clob_       CLOB := to_clob(' ');
+   json_       VARCHAR2(32767);
+BEGIN
+   header_ := Model_Design_SYS.Prepare_Design_Data_Load('client', client_, Model_Design_SYS.CLIENT_METADATA,
+      'Pages for Manage Entity');
+   Model_Design_SYS.Add_Model_Design_Template(header_,
+      '{"name":"'||client_||'",'
+      ||'"component": "TRENT",'
+      ||'"version":"[#[generate:version]#]",'
+      ||'"id":"'||Model_Design_SYS.CLIENT_METADATA||'.client:'||client_||'",'
+      ||'"projection":[#[reference:projection:'||projection_||']#],'
+      ||'"layout":{'
+         ||'[#[jsonnamedcontentbydata:]#]'
+         ||''
+      ||'}}');
+   Model_Design_SYS.Add_Model_Design_Data_Ref(header_, 'projection', projection_, Model_Design_SYS.CLIENT_METADATA);
+   json_ := '{"name": "PopulationDialog","contextAttributes": [],"label": "[#[translatesys:Dialog Box:VcManageEntityOverview.dialog.PopulationDialog.$this:$this:WEB:Enter Population]#]","structure": "Population","entity": "Population","content": [{"elementType": "group","isReference": true,"group": "PopulationGroup","id": "PopulationGroup"}],"commands": ["PopulationDialog_Ok","PopulationDialog_Cancel","PopulationDialog_EnterPopulation"],"commandgroups": [{"type": "commandgroup","commands": ["PopulationDialog_Ok"],"content": [{"type": "command","name": "PopulationDialog_Ok"}]},{"type": "commandgroup","commands": ["PopulationDialog_Cancel"],"content": [{"type": "command","name": "PopulationDialog_Cancel"}]},{"type": "commandgroup","commands": ["PopulationDialog_EnterPopulation"],"content": [{"type": "command","name": "PopulationDialog_EnterPopulation"}]}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'dialog', 'PopulationDialog', 0, NULL, json_);
+   json_ := '{"name": "TrnCountryGroup","label": "[#[translatesys:Group Box:VcManageEntityOverview.group.TrnCountryGroup.$this:$this:WEB:Country]#]","entity": "TrnCountry","content": [{"elementType": "field","field": {"name": "CountryId","attribute": "CountryId","control": "field","entity": "TrnCountry","label": "[#[translatesys:Data Field:VcManageEntityOverview.group.TrnCountryGroup.groupcontent.field.CountryId:CountryId:WEB:Country Id]#]","translationKey": "VcManageEntityOverview.group.TrnCountryGroup.groupcontent.field.CountryId","datatype": "Text","array": false,"maxlength": 10,"editable": {"==": [{"var": "record.etag"},null]},"required": true}},{"elementType": "field","field": {"name": "Country","attribute": "Country","control": "field","entity": "TrnCountry","label": "[#[translatesys:Data Field:VcManageEntityOverview.group.TrnCountryGroup.groupcontent.field.Country:Country:WEB:Country]#]","translationKey": "VcManageEntityOverview.group.TrnCountryGroup.groupcontent.field.Country","datatype": "Text","array": false,"maxlength": 1000,"editable": true,"required": true}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'group', 'TrnCountryGroup', 1, NULL, json_);
+   json_ := '{"name": "PopulationGroup","label": "[#[translatesys:Group Box:VcManageEntityOverview.group.PopulationGroup.$this:$this:WEB:Population Group]#]","structure": "Population","entity": "Population","content": [{"elementType": "field","field": {"name": "Population","attribute": "Population","control": "field","structure": "Population","entity": "Population","label": "[#[translatesys:Data Field:VcManageEntityOverview.group.PopulationGroup.groupcontent.field.Population:Population:WEB:Population]#]","translationKey": "VcManageEntityOverview.group.PopulationGroup.groupcontent.field.Population","datatype": "Number","array": false,"editable": true,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'group', 'PopulationGroup', 2, NULL, json_);
+   json_ := '{"name": "TrnCountryLovList","label": "","entity": "TrnCountry","content": [{"elementType": "field","field": {"name": "CountryId","attribute": "CountryId","control": "static","entity": "TrnCountry","label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnCountryLovList.listcontent.static.CountryId:CountryId:WEB:Country Id]#]","translationKey": "VcManageEntityOverview.list.TrnCountryLovList.listcontent.static.CountryId","datatype": "Text","array": false,"maxlength": 10,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Country","attribute": "Country","control": "static","entity": "TrnCountry","label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnCountryLovList.listcontent.static.Country:Country:WEB:Country]#]","translationKey": "VcManageEntityOverview.list.TrnCountryLovList.listcontent.static.Country","datatype": "Text","array": false,"maxlength": 1000,"editable": false,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'list', 'TrnCountryLovList', 3, NULL, json_);
+   json_ := '{"name": "TrnAreaLovList","label": "","entity": "TrnArea","content": [{"elementType": "field","field": {"name": "CountryId","attribute": "CountryId","control": "static","entity": "TrnArea","label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.CountryId:CountryId:WEB:Country Id]#]","translationKey": "VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.CountryId","datatype": "Text","array": false,"maxlength": 10,"editable": false,"required": false}},{"elementType": "field","field": {"name": "AreaId","attribute": "AreaId","control": "static","entity": "TrnArea","label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.AreaId:AreaId:WEB:Area Id]#]","translationKey": "VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.AreaId","datatype": "Text","array": false,"maxlength": 1000,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Area","attribute": "Area","control": "static","entity": "TrnArea","label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.Area:Area:WEB:Area]#]","translationKey": "VcManageEntityOverview.list.TrnAreaLovList.listcontent.static.Area","datatype": "Text","array": false,"maxlength": 1000,"editable": false,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'list', 'TrnAreaLovList', 4, NULL, json_);
+   json_ := '{"name": "TrnCountryList","label": "[#[translatesys:Table Window:VcManageEntityOverview.list.TrnCountryList.$this:$this:WEB:Trn Country List]#]","entity": "TrnCountry","content": [{"elementType": "field","field": {"name": "CountryId","attribute": "CountryId","control": "field","entity": "TrnCountry","label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnCountryList.listcontent.field.CountryId:CountryId:WEB:Country Id]#]","translationKey": "VcManageEntityOverview.list.TrnCountryList.listcontent.field.CountryId","datatype": "Text","array": false,"maxlength": 10,"editable": {"==": [{"var": "record.etag"},null]},"required": true}},{"elementType": "field","field": {"name": "Country","attribute": "Country","control": "field","entity": "TrnCountry","label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnCountryList.listcontent.field.Country:Country:WEB:Country]#]","translationKey": "VcManageEntityOverview.list.TrnCountryList.listcontent.field.Country","datatype": "Text","array": false,"maxlength": 1000,"editable": true,"required": true}}],"commands": ["TrnCountryList_NavToCountry","TrnCountryList_ShowContinent"],"commandgroups": [{"type": "commandgroup","commands": ["TrnCountryList_NavToCountry"],"content": [{"type": "command","name": "TrnCountryList_NavToCountry"}]},{"type": "commandgroup","commands": ["TrnCountryList_ShowContinent"],"content": [{"type": "command","name": "TrnCountryList_ShowContinent"}]}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'list', 'TrnCountryList', 5, 'CMOD', json_);
+   json_ := '{"name": "TrnAreaList","label": "[#[translatesys:Table Window:VcManageEntityOverview.list.TrnAreaList.$this:$this:WEB:Areas]#]","entity": "TrnArea","content": [{"elementType": "field","field": {"name": "AreaId","attribute": "AreaId","control": "field","entity": "TrnArea","label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnAreaList.listcontent.field.AreaId:AreaId:WEB:Area Id]#]","translationKey": "VcManageEntityOverview.list.TrnAreaList.listcontent.field.AreaId","datatype": "Text","array": false,"maxlength": 1000,"editable": {"==": [{"var": "record.etag"},null]},"required": true}},{"elementType": "field","field": {"name": "Area","attribute": "Area","control": "field","entity": "TrnArea","label": "[#[translatesys:Data Field:VcManageEntityOverview.list.TrnAreaList.listcontent.field.Area:Area:WEB:Area]#]","translationKey": "VcManageEntityOverview.list.TrnAreaList.listcontent.field.Area","datatype": "Text","array": false,"maxlength": 1000,"editable": true,"required": true}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'list', 'TrnAreaList', 6, 'CMOD', json_);
+   json_ := '{"name": "TrnCountryOverviewPage","contextAttributes": [],"label": "[#[translatesys:Form Window:VcManageEntityOverview.page.TrnCountryOverviewPage.$this:$this:WEB:Countries]#]","datasourceProjection": "CountryDetailsObj","datasourceEntitySet": "TrnCountries","entity": "TrnCountry","content": [{"elementType": "list","isReference": true,"list": "TrnCountryList","id": "TrnCountryList"}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'page', 'TrnCountryOverviewPage', 7, NULL, json_);
+   json_ := '{"name": "TrnCountryDetailPage","contextAttributes": [],"label": "[#[translatesys:Form Window:VcManageEntityOverview.page.TrnCountryDetailPage.$this:$this:WEB:Country Details]#]","datasourceProjection": "CountryDetailsObj","datasourceEntitySet": "TrnCountries","entity": "TrnCountry","content": [{"elementType": "selector","isReference": true,"selector": "TrnCountryDetSelector","id": "TrnCountryDetSelector"},{"elementType": "group","isReference": true,"group": "TrnCountryGroup","id": "TrnCountryGroup","binding": {"bindname": "TrnCountryDetSelector"}},{"elementType": "list","isReference": true,"list": "TrnAreaList","id": "TrnAreaList","binding": {"bindname": "TrnCountryDetSelector","property": "RefArea"}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'page', 'TrnCountryDetailPage', 8, NULL, json_);
+   json_ := '{"name": "TrnCountryDetSelector","selectAttributes": ["Country","CountryId"],"label": "[#[translatesys:Menu Item:VcManageEntityOverview.selector.TrnCountryDetSelector.$this:$this:WEB:Country Id-${CountryId},$Country-${Country}]#]","entity": "TrnCountry","content": [{"elementType": "field","field": {"name": "CountryId","attribute": "CountryId","control": "static","entity": "TrnCountry","label": "[#[translatesys:Data Field:VcManageEntityOverview.selector.TrnCountryDetSelector.selectorcontent.static.CountryId:CountryId:WEB:Country Id]#]","translationKey": "VcManageEntityOverview.selector.TrnCountryDetSelector.selectorcontent.static.CountryId","datatype": "Text","array": false,"maxlength": 10,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Country","attribute": "Country","control": "static","entity": "TrnCountry","label": "[#[translatesys:Data Field:VcManageEntityOverview.selector.TrnCountryDetSelector.selectorcontent.static.Country:Country:WEB:Country]#]","translationKey": "VcManageEntityOverview.selector.TrnCountryDetSelector.selectorcontent.static.Country","datatype": "Text","array": false,"maxlength": 1000,"editable": false,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'selector', 'TrnCountryDetSelector', 9, NULL, json_);
+   json_ := '{"name": "PopulationDialog_Cancel","label": "[#[translatesys:Command:VcManageEntityOverview.command.Cancel.$this:$this:WEB:Cancel]#]","enabled": true,"autosave": true,"vars": {},"context": "record","execute": [{"call": {"method": "exit","args": {"return": "CANCEL"}}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'command', 'PopulationDialog_Cancel', 10, NULL, json_);
+   json_ := '{"name": "PopulationDialog_EnterPopulation","selectAttributes": ["Population"],"label": "[#[translatesys:Command:VcManageEntityOverview.command.EnterPopulation.$this:$this:WEB:Enter Population]#]","autosave": true,"vars": {},"context": "record","execute": [{"call": {"method": "dialog","args": {"name": "PopulationDialog","input": {"Population": "${Population}"},"output": {"Population": "${Population}"},"projection": "CountryDetailsObj","client": "VcManageEntityOverview"}},"result": {"OK": [{"call": {"method": "toast","args": {"type": "success","msg": "[#[translatesys:Message:VcManageEntityOverview.command.EnterPopulation.execute.executeaction.executedialogaction.PopulationDialog.whenokaction.executeaction.executesuccessaction.message:executesuccessaction:WEB:Population Entered]#]"}}}],"CANCEL": [{"call": {"method": "alert","args": {"msg": "[#[translatesys:Message:VcManageEntityOverview.command.EnterPopulation.execute.executeaction.executedialogaction.PopulationDialog.whencancelaction.executeaction.executealertaction.message:executealertaction:WEB:Not Entered]#]"}}}]}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'command', 'PopulationDialog_EnterPopulation', 11, NULL, json_);
+   json_ := '{"name": "PopulationDialog_Ok","label": "[#[translatesys:Command:VcManageEntityOverview.command.Ok.$this:$this:WEB:OK]#]","enabled": true,"autosave": true,"vars": {},"context": "record","execute": [{"call": {"method": "exit","args": {"return": "OK"}}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'command', 'PopulationDialog_Ok', 12, NULL, json_);
+   json_ := '{"name": "TrnCountryList_NavToCountry","selectAttributes": ["CountryId"],"label": "[#[translatesys:Command:VcManageEntityOverview.command.NavToCountry.$this:$this:WEB:Navigate details...]#]","autosave": true,"vars": {},"context": "record","execute": [{"call": {"method": "navigate","args": {"url": "page/VcManageEntityOverview/TrnCountryDetailPage?$filter=CountryId eq $[CountryId]"}}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'command', 'TrnCountryList_NavToCountry', 13, NULL, json_);
+   json_ := '{"name": "TrnCountryList_ShowContinent","selectAttributes": ["CountryId"],"label": "[#[translatesys:Command:VcManageEntityOverview.command.ShowContinent.$this:$this:WEB:Show Continent..]#]","grants": {"or": [{"==": [{"var": "record.Objgrants"},null]},{"method": ["api.contains",["ValidateCountry",{"var": "record.Objgrants"}]]}]},"enabled": true,"autosave": true,"vars": {},"context": "record","execute": [{"call": {"method": "action","args": {"name": "ValidateCountry","projection": "CountryDetailsObj","bound": false,"params": {"CountryId": "${CountryId}"}}}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'command', 'TrnCountryList_ShowContinent', 14, NULL, json_);
+   json_ := '{"entities": [],"actions": []}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'warning', 'warningsEnabled', 15, NULL, json_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+BEGIN
+   Dictionary_SYS.Refresh_Odata_Client_Cache('VcManageEntityOverview');
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------- INSERT NAVIGATION ENTRIES ------------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   client_     VARCHAR2(250) := 'VcManageEntityOverview';
+   projection_ VARCHAR2(250) := 'CountryDetailsObj';
+BEGIN
+   Navigator_SYS.Clean_Navigation_For_Client(client_);
+   Navigator_SYS.Add_Page_Navigation(client_, 'VcentCntryOvwNavEntry', projection_, '[#[translatesys:Menu Item:VcManageEntityOverview.menu.VcentCntryOvwNavEntry.$this:$this:WEB:Countries]#]', 'TrnCountryOverviewPage');
+   Navigator_SYS.Add_Page_Navigation(client_, 'VcCountryDetNavEntry', projection_, '[#[translatesys:Menu Item:VcManageEntityOverview.menu.VcCountryDetNavEntry.$this:$this:WEB:Country Details]#]', 'TrnCountryDetailPage');
+
+   Navigator_SYS.Add_Menu_Structure_Item(client_, 'VcnentNavigationRoot', 'VcnentRootNavEntry', client_, 'VcentCntryOvwNavEntry', 100);
+   Navigator_SYS.Add_Menu_Structure_Item(client_, 'VcnentNavigationRoot', 'VcnentRootNavEntry', client_, 'VcCountryDetNavEntry', 200);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------- CALCULATE NEW RUNTIME NAVIGATOR ------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+BEGIN
+   Navigator_SYS.Insert_Navigator_Entries();
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+-----------------------------------------------------------------------------
+-------------------- GRANT PERMISSIONS --------------------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+DECLARE
+   client_     VARCHAR2(250) := 'VcManageEntityOverview';
+   projection_ VARCHAR2(250) := 'CountryDetailsObj';
+BEGIN
+   Fnd_Projection_Usage_API.Clear_Client_Refs(client_);
+   Fnd_Proj_Action_Usage_API.Clear_Client_Refs(client_);
+   Fnd_Proj_Ent_Action_Usage_API.Clear_Client_Refs(client_);
+
+--Pages--
+   Fnd_Projection_Usage_API.Create_Or_Replace(projection_, client_, 'TrnCountryOverviewPage', 'page', 'Countries');
+   Fnd_Projection_Usage_API.Create_Or_Replace(projection_, client_, 'TrnCountryDetailPage', 'page', 'Country Details');
+
+--Actions--
+   Fnd_Proj_Action_Usage_API.Create_Or_Replace(projection_, 'ValidateCountry', client_, 'TrnCountryList_ShowContinent', 'command', 'Trn Country List / Show Continent..');
+
+--Entity Actions--
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="ENTERP" type="LU" layer="Core">
+   <LogicalUnit name="UserId">
+      <Text><![CDATA[User Id]]></Text>
+      <IidElement ID="AB001122">
+         <Position>1</Position>
+         <Text><![CDATA[AB001122]]></Text>
+      </IidElement>
+      <IidElement ID="AB001133">
+         <Position>2</Position>
+         <Text><![CDATA[AB001133]]></Text>
+      </IidElement>
+      <IidElement ID="AB001144">
+         <Position>3</Position>
+         <Text><![CDATA[AB001144]]></Text>
+      </IidElement>
+      <IidElement ID="AB001155">
+         <Position>4</Position>
+         <Text><![CDATA[AB001155]]></Text>
+      </IidElement>
+      <IidElement ID="AB001166">
+         <Position>5</Position>
+         <Text><![CDATA[AB001166]]></Text>
+      </IidElement>
+      <IidElement ID="AB001177">
+         <Position>6</Position>
+         <Text><![CDATA[AB001177]]></Text>
+      </IidElement>
+   </LogicalUnit>
+</LogicalUnits>

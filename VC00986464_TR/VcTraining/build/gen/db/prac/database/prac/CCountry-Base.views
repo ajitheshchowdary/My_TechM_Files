@@ -1,0 +1,63 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CCountry
+--  Component:    PRAC
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio 24.1.0093
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+layer Base;
+
+-------------------- COMMON COLUMN DEFINITIONS ------------------------------
+
+COLUMN Country_Id IS
+   Flags      = 'KMI-L'
+   Datatype   = 'STRING(20)'
+   Prompt     = 'Country Id';
+COLUMN Name IS
+   Flags      = 'AMI--'
+   Datatype   = 'STRING(40)'
+   Prompt     = 'Name';
+COLUMN Currency IS
+   Flags      = 'AMI--'
+   Datatype   = 'STRING(20)'
+   Prompt     = 'Currency';
+COLUMN National_Animal IS
+   Flags      = 'A-IU-'
+   Datatype   = 'STRING(30)'
+   Prompt     = 'National Animal';
+COLUMN National_Bird IS
+   Flags      = 'A-IU-'
+   Datatype   = 'STRING(30)'
+   Prompt     = 'National Bird';
+COLUMN State IS
+   Flags      = 'A---L'
+   Datatype   = 'STRING(20)'
+   Prompt     = 'State';
+
+-------------------- PUBLIC VIEW DEFINITIONS --------------------------------
+
+
+-------------------- PRIVATE VIEW DEFINITIONS -------------------------------
+
+VIEW C_Country IS
+   Prompt     = 'C Country'
+   Table      = 'C_COUNTRY_TAB'
+SELECT
+       country_id                     country_id,
+       name                           name,
+       currency                       currency,
+       national_animal                national_animal,
+       national_bird                  national_bird,
+       rowstate                       objstate,
+       C_Country_API.Finite_State_Events__(rowstate)                     objevents,
+       C_Country_API.Finite_State_Decode__(rowstate)                         state,
+       rowkey                         objkey,
+       to_char(rowversion,'YYYYMMDDHH24MISS') objversion,
+       rowid                          objid
+FROM   c_country_tab;

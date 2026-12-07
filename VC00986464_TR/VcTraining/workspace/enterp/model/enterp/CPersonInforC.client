@@ -1,0 +1,91 @@
+client CPersonInforC;
+component ENTERP;
+layer Core;
+projection CPersonInforHandling;
+description "Person Information Details ...";
+
+--------------------------------- FRAGMENTS ---------------------------------
+
+----------------------------- NAVIGATOR ENTRIES -----------------------------
+navigator {
+   entry CPersonInforNavRoot toplevel at index 100 {
+      label = "Person Information New";
+      entry CPersonInfoInnNav;
+   }
+   entry CPersonInfoInnNav {
+      label = "New Person";
+      page CPersonInforPage;
+
+   }
+}
+
+-------------------------------- MAIN PAGES ---------------------------------
+page CPersonInforPage using CPersonInforSet {
+   label = "New Person Information";
+   selector CPersonInforSel;
+   --selector CDefectSel;
+   group CPersonInforGroup bind CPersonInforSel;
+   list CPersonInforList;
+   --bind CPersonInforSel;
+}
+
+
+--------------------------------- COMMANDS ----------------------------------
+
+
+--------------------------------- SELECTORS ---------------------------------
+//selector CDefectSel for CDefect {
+//   label = "Defect Page Select";
+//   field AssignedTo;
+//}
+//
+selector CPersonInforSel for CPersonInfor {
+   label = "Personal Information ";
+   field Name;
+   field PersonId;
+   field Country;
+}
+
+
+---------------------------------- GROUPS -----------------------------------
+group CPersonInforGroup for CPersonInfor {
+   field Country;
+   field CreationDate;
+   field UserId;
+}
+
+
+----------------------------------- LISTS -----------------------------------
+list CPersonInforList for CPersonInfor {
+   field Name;
+   field PersonId;
+   field AlterName;
+   field DefaultLanguage;
+}
+
+
+---------------------------------- DIALOGS ----------------------------------
+
+
+-------------------------------- SINGLETONS ---------------------------------
+
+
+---------------------------------- CHARTS -----------------------------------
+
+
+--------------------------------- CALENDERS ---------------------------------
+
+
+---------------------------------- SHEETS -----------------------------------
+
+
+----------------------------- STATE INDICATORS ------------------------------
+
+
+----------------------------------- TREES -----------------------------------
+
+
+---------------------------------- PLUGINS ----------------------------------
+
+
+------------------------------- IMAGE VIEWERS -------------------------------

@@ -1,0 +1,288 @@
+projection CDefectHandling;
+component  CMOD;
+layer      Base;
+description "";
+
+
+
+
+enumeration RootCause {
+   enumerationtype = Standard;
+   exec = "Root_Cause_API";
+   value = "FUNCTIONAL_GAP" {
+      identifier = "FunctionalGap";
+      label = "Functional Gap";
+   }
+   value = "DATA_ERROR" {
+      identifier = "DataError";
+      label = "Data Error";
+   }
+   value = "DEVELOPMENT_GAP" {
+      identifier = "DevelopmentGap";
+      label = "Development Gap";
+   }
+   value = "NON_FUNCTIONAL" {
+      identifier = "NonFunctional";
+      label = "Non Functional";
+   }
+}
+
+enumeration Status {
+   enumerationtype = Standard;
+   exec = "Status_API";
+   value = "OPEN" {
+      identifier = "Open";
+      label = "OPEN";
+   }
+   value = "HOLD" {
+      identifier = "Hold";
+      label = "HOLD";
+   }
+   value = "CLOSE" {
+      identifier = "Close";
+      label = "CLOSE";
+   }
+}
+entity CDefect {
+   crud = Create,Read,Update,Delete;
+   from = "C_DEFECT";
+   exec = "C_Defect_API";
+   basetable = "C_DEFECT_TAB";
+   keys = BugId {
+      where = "bug_id = :BugId";
+   }
+   attribute Objgrants Text {
+      fetch     = "NULL";
+      label     = "Granted access";
+      maxlength = 2000;
+      editable  = [false];
+      insertable = [false];
+      updatable  = [false];
+   }
+   attribute BugId Number {
+      fetch      = "bug_id";
+      dbcolumn = "bug_id";
+      label      = "Bug Id";
+      required   = [true];
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      implementationtype = "NUMBER";
+   }
+   attribute JiraId Text {
+      fetch      = "jira_id";
+      dbcolumn = "jira_id";
+      label      = "Jira Id";
+      maxlength  = 30;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      lovcolumn        = [true];
+      implementationtype = "VARCHAR2(30)";
+   }
+   attribute Status Enumeration(Status) {
+      fetch      = "status_db";
+      dbcolumn = "status";
+      label      = "Status";
+      required   = [true];
+      insertable  = [true];
+      updatable   = [true];
+      lovcolumn        = [true];
+      implementationtype = "VARCHAR2(20)";
+   }
+   attribute Description Text {
+      fetch      = "description";
+      dbcolumn = "description";
+      label      = "Description";
+      maxlength  = 500;
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "VARCHAR2(500)";
+   }
+   attribute TestedBy Text {
+      fetch      = "tested_by";
+      dbcolumn = "tested_by";
+      label      = "Tested By";
+      maxlength  = 100;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      lovcolumn        = [true];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute DetectedBy Text {
+      fetch      = "detected_by";
+      dbcolumn = "detected_by";
+      label      = "Detected By";
+      maxlength  = 100;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [true];
+      lovcolumn        = [true];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute AssignedTo Text {
+      fetch      = "assigned_to";
+      dbcolumn = "assigned_to";
+      label      = "Assigned To";
+      maxlength  = 100;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [true];
+      lovcolumn        = [true];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute RootCause Enumeration(RootCause) {
+      fetch      = "root_cause_db";
+      dbcolumn = "root_cause";
+      label      = "Root Cause";
+      required   = [true];
+      insertable  = [true];
+      updatable   = [true];
+      lovcolumn        = [true];
+      implementationtype = "VARCHAR2(20)";
+   }
+   attribute DetectedOn Date {
+      fetch      = "detected_on";
+      dbcolumn = "detected_on";
+      label      = "Detected On";
+      required   = [true];
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "DATE";
+   }
+   attribute DetectedInEnv Text {
+      fetch      = "detected_in_env";
+      dbcolumn = "detected_in_env";
+      label      = "Detected In Env";
+      maxlength  = 100;
+      insertable  = [true];
+      updatable   = [true];
+      lovcolumn        = [true];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute Category Text {
+      fetch      = "category";
+      dbcolumn = "category";
+      label      = "Category";
+      maxlength  = 100;
+      insertable  = [true];
+      updatable   = [true];
+      lovcolumn        = [true];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute GitPrNo Number {
+      fetch      = "git_pr_no";
+      dbcolumn = "git_pr_no";
+      label      = "Git Pr No";
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "NUMBER";
+   }
+   attribute Priority Text {
+      fetch      = "priority";
+      dbcolumn = "priority";
+      label      = "Priority";
+      maxlength  = 100;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [true];
+      lovcolumn        = [true];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute ClosedInRelease Text {
+      fetch      = "closed_in_release";
+      dbcolumn = "closed_in_release";
+      label      = "Closed In Release";
+      maxlength  = 100;
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute ClosedOn Date {
+      fetch      = "closed_on";
+      dbcolumn = "closed_on";
+      label      = "Closed On";
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "DATE";
+   }
+   attribute Remarks Text {
+      fetch      = "remarks";
+      dbcolumn = "remarks";
+      label      = "Remarks";
+      maxlength  = 100;
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute SubProjectId Text {
+      fetch      = "sub_project_id";
+      dbcolumn = "sub_project_id";
+      label      = "Sub Project Id";
+      maxlength  = 100;
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute FsId Text {
+      fetch      = "fs_id";
+      dbcolumn = "fs_id";
+      label      = "Fs Id";
+      maxlength  = 100;
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute DevStatus Text {
+      fetch      = "dev_status";
+      dbcolumn = "dev_status";
+      label      = "Dev Status";
+      maxlength  = 100;
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute CreatedBy Text {
+      fetch      = "created_by";
+      dbcolumn = "created_by";
+      label      = "Created By";
+      maxlength  = 100;
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute ClosedBy Text {
+      fetch      = "closed_by";
+      dbcolumn = "closed_by";
+      label      = "Closed By";
+      maxlength  = 100;
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      implementationtype = "VARCHAR2(100)";
+   }
+   attribute LastUpdatedOn Timestamp {
+      fetch      = "last_updated_on";
+      dbcolumn = "last_updated_on";
+      label      = "Last Updated On";
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      implementationtype = "DATE";
+   }
+   function DefaultCopy Entity(CDefect) {
+      parameter CopyValues Structure(CDefectCopyValues);
+   }
+}
+
+structure CDefectCopyValues$ {
+   attribute ModifiedSource Entity(CDefect) {
+      implementationtype = "VARCHAR2";
+   }
+}
+

@@ -1,0 +1,97 @@
+client VcManageBranches;
+component TRENT;
+layer Core;
+projection CountryDetailsObj;
+description "Put some useful description here ...";
+
+--------------------------------- FRAGMENTS ---------------------------------
+
+----------------------------- NAVIGATOR ENTRIES -----------------------------
+entry TrnBranchDetailNavEntry parent VcnentNavigationRoot.VcnentRootNavEntry at index 400 {
+   label = "Country Details";
+   page TrnBranchDetailsPage;
+}
+
+entry TrnBranchOvwNavEntry parent VcnentNavigationRoot.VcnentRootNavEntry at index 500 {
+   label = "Branches";
+   page TrnBranchOvwPage;
+
+}
+
+-------------------------------- MAIN PAGES ---------------------------------
+page TrnBranchDetailsPage using TrnBranches {
+   label = "Branch Details";
+   selector TrnBranchSelector;
+   @DynamicComponentDependency TRNENT
+   group TrnBranchGroup bind TrnBranchSelector;
+}
+
+page TrnBranchOvwPage using TrnBranches {
+   label = "Branches";
+   list TrnBranchList;
+}
+
+
+--------------------------------- COMMANDS ----------------------------------
+
+
+--------------------------------- SELECTORS ---------------------------------
+
+
+---------------------------------- GROUPS -----------------------------------
+@DynamicComponentDependency TRNENT
+group TrnBranchGroup for TrnBranch {
+   field CompanyRef {
+      label = "Company ID";
+   }
+   field BranchId {
+      label = "Branch ID";
+   }
+   field Name;
+   field TimeOffset;
+   field CountryRef {
+      label = "Country ID";
+   }
+   field AreaRef {
+      label = "Area ID";
+
+   }
+}
+
+
+----------------------------------- LISTS -----------------------------------
+list TrnBranchList for TrnBranch {
+   field CompanyId;
+   field BranchId;
+   field Name;
+   field TimeOffset;
+   field CountryId;
+   field AreaId;
+}
+
+
+---------------------------------- DIALOGS ----------------------------------
+
+
+-------------------------------- SINGLETONS ---------------------------------
+
+
+---------------------------------- CHARTS -----------------------------------
+
+
+--------------------------------- CALENDERS ---------------------------------
+
+
+---------------------------------- SHEETS -----------------------------------
+
+
+----------------------------- STATE INDICATORS ------------------------------
+
+
+----------------------------------- TREES -----------------------------------
+
+
+---------------------------------- PLUGINS ----------------------------------
+
+
+------------------------------- IMAGE VIEWERS -------------------------------

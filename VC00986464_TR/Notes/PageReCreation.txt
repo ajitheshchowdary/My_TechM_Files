@@ -1,0 +1,16 @@
+RECREATING A PAGE:-
+
+https://gmuvmd42501-01.techmahindra.com:51010/main/ifsapplications/web/page/CDefectC/BugDetails; 
+			--> 	url for Aurena page after page created in client model.
+
+1. First create the entity and deploy it.
+2. After creating entity create projection. Add entitySet and entity details(attributes if you need 
+to perform override or overtake).
+3. After projection create a client file.
+4. In client file, add the projection and in list/group section add your fields.
+5. For page use entitySet names and for list/group use enitity names.
+6. In client model add your list/group and the page,in page add list and label.
+---------------------------------------------------------------------------------------------------
+
+7. For navigator in aurena page, create navigator and add label, page name for which you are creating 
+   the  navigator.

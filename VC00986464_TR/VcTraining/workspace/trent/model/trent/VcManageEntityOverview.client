@@ -1,0 +1,138 @@
+client VcManageEntityOverview;
+component TRENT;
+layer Core;
+projection CountryDetailsObj;
+description "Pages for Manage Entity";
+
+--------------------------------- FRAGMENTS ---------------------------------
+
+----------------------------- NAVIGATOR ENTRIES -----------------------------
+navigator {
+   entry VcentCntryOvwNavEntry parent VcnentNavigationRoot.VcnentRootNavEntry at index 100 {
+      label = "Countries";
+      page TrnCountryOverviewPage;
+
+   }
+   entry VcCountryDetNavEntry parent VcnentNavigationRoot.VcnentRootNavEntry at index 200 {
+      label = "Country Details";
+      page TrnCountryDetailPage;
+   }
+}
+-------------------------------- MAIN PAGES ---------------------------------
+
+page TrnCountryOverviewPage using TrnCountries {
+   label = "Countries";
+   @DynamicComponentDependency CMOD
+   list TrnCountryList;
+}
+
+page TrnCountryDetailPage using TrnCountries {
+   label = "Country Details";
+   selector TrnCountryDetSelector;
+   group TrnCountryGroup bind TrnCountryDetSelector;
+   @DynamicComponentDependency CMOD
+   list TrnAreaList(RefArea) bind TrnCountryDetSelector;
+
+}
+
+--------------------------------- COMMANDS ----------------------------------
+command NavToCountry {
+   label = "Navigate details...";
+   execute {
+      navigate TrnCountryDetailPage(CountryId);
+   }
+}
+
+command ShowContinent {
+   label = "Show Continent..";
+   execute {
+      call ValidateCountry(CountryId);
+   }
+}
+
+command EnterPopulation {
+   label = "Enter Population";
+   execute {
+      dialog PopulationDialog(Population) into(Population) {
+         when OK {
+            success("Population Entered ${Population}");
+
+         }
+         when CANCEL {
+            alert("Not Entered");
+         }
+      }
+   }
+}
+
+
+--------------------------------- SELECTORS ---------------------------------
+selector TrnCountryDetSelector for TrnCountry {
+   label = "Country Id-${CountryId},$Country-${Country}";
+   static CountryId;
+   static Country;
+}
+
+
+---------------------------------- GROUPS -----------------------------------
+group TrnCountryGroup  for TrnCountry {
+   label = "Country";
+   field CountryId;
+   field Country;
+}
+
+group PopulationGroup for Population {
+   field Population;
+}
+
+----------------------------------- LISTS -----------------------------------
+@DynamicComponentDependency CMOD
+list TrnCountryList for TrnCountry {
+   field CountryId;
+   field Country;
+   command NavToCountry;
+   command ShowContinent;
+}
+@DynamicComponentDependency CMOD
+list TrnAreaList for TrnArea {
+   label = "Areas";
+   field AreaId;
+   field Area;
+}
+
+
+---------------------------------- DIALOGS ----------------------------------
+dialog PopulationDialog for Population {
+   label = "Enter Population";
+   input(Population);
+   output(Population);
+   group PopulationGroup;
+   command Ok;
+   command Cancel;
+   command EnterPopulation;
+
+}
+
+
+-------------------------------- SINGLETONS ---------------------------------
+
+
+---------------------------------- CHARTS -----------------------------------
+
+
+--------------------------------- CALENDERS ---------------------------------
+
+
+---------------------------------- SHEETS -----------------------------------
+
+
+----------------------------- STATE INDICATORS ------------------------------
+
+
+----------------------------------- TREES -----------------------------------
+
+
+---------------------------------- PLUGINS ----------------------------------
+
+
+------------------------------- IMAGE VIEWERS -------------------------------

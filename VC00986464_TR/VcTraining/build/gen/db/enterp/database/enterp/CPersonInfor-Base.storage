@@ -1,0 +1,38 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CPersonInfor
+--  Component:    ENTERP
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio 24.1.0093
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+layer Base;
+
+-------------------- TABLE DEFINITIONS --------------------------------------
+
+TABLE c_person_infor_tab IS (
+   name                           VARCHAR2(50)   NOT NULL,
+   person_id                      VARCHAR2(40)   NULL,
+   alter_name                     VARCHAR2(40)   NULL,
+   default_language               VARCHAR2(20)   NULL,
+   country                        VARCHAR2(20)   NULL,
+   creation_date                  DATE           NULL,
+   user_id                        VARCHAR2(20)   NULL,
+   rowversion                     DATE           NOT NULL,
+   rowkey                         VARCHAR2(50)   DEFAULT sys_guid() NOT NULL);
+
+
+PRIMARY KEY c_person_infor_pk IS c_person_infor_tab (
+   name);
+
+
+UNIQUE CONSTRAINT c_person_infor_rk IS c_person_infor_tab (
+   rowkey);
+
+-------------------- OTHER DEFINITIONS --------------------------------------
+

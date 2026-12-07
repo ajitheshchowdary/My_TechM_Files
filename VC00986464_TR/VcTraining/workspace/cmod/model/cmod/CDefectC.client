@@ -1,0 +1,103 @@
+client CDefectC;
+component CMOD;
+layer Core;
+projection CDefectHandling;
+description "Defect Portal Client Page";
+
+--------------------------------- FRAGMENTS ---------------------------------
+
+----------------------------- NAVIGATOR ENTRIES -----------------------------
+navigator {
+   entry CDefectNavRoot toplevel at index 0 {
+      label = "Defect Portal";
+      page BugDetails;
+   }
+
+}
+
+-------------------------------- MAIN PAGES ---------------------------------
+page BugDetails using CDefectSet {
+   label = "Bug Details";
+   list CDefectList;
+   group CDefectGroup;
+}
+
+
+--------------------------------- COMMANDS ----------------------------------
+
+
+--------------------------------- SELECTORS ---------------------------------
+
+
+---------------------------------- GROUPS -----------------------------------
+group CDefectGroup for CDefect {
+   field GitPrNo {
+      label = "GIT PR No";
+   }
+   field Priority;
+   field ClosedInRelease {
+      label = "Closed In Released Version";
+   }
+   field ClosedOn;
+   field Remarks;
+   field SubProjectId {
+      label = "Stream";
+   }
+   field FsId {
+      label = "FS ID";
+   }
+}
+
+
+----------------------------------- LISTS -----------------------------------
+list CDefectList for CDefect {
+   field BugId {
+      label = "Bug ID";
+   }
+   field JiraId {
+      label = "JIRA ID";
+   }
+   badge Status;
+   field Description;
+   field TestedBy;
+   field DetectedBy;
+   field AssignedTo;
+   field RootCause;
+   field DetectedOn;
+   field DetectedInEnv;
+   field Category;
+   field DevStatus;
+   field CreatedBy;
+   field ClosedBy;
+   field LastUpdatedOn;
+
+
+
+}
+
+
+---------------------------------- DIALOGS ----------------------------------
+
+
+-------------------------------- SINGLETONS ---------------------------------
+
+
+---------------------------------- CHARTS -----------------------------------
+
+
+--------------------------------- CALENDERS ---------------------------------
+
+
+---------------------------------- SHEETS -----------------------------------
+
+
+----------------------------- STATE INDICATORS ------------------------------
+
+
+----------------------------------- TREES -----------------------------------
+
+
+---------------------------------- PLUGINS ----------------------------------
+
+
+------------------------------- IMAGE VIEWERS -------------------------------

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TranslatableContexts version="1.1" client="WEB" component="PRAC">
+   <Contexts>
+      <ModelContext name="CCountryData">
+         <Context name="CCountryData.menu.CCountryEntry">
+            <Resource name="CCountryData.menu.CCountryEntry.$this">
+               <Control name="$this" type="Menu Item" />
+               <Text>Country Entry</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CCountryData.list.CCountryDataLovList">
+            <Resource name="CCountryData.list.CCountryDataLovList.listcontent.static.CountryId">
+               <Control name="CountryId" type="Data Field" />
+               <Text>Country Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CCountryData.list.CCountryDataLovList.listcontent.badge.Objstate">
+               <Control name="Objstate" type="Data Field" />
+               <Text>Validity</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CCountryData.list.CCountryList">
+            <Resource name="CCountryData.list.CCountryList.$this">
+               <Control name="$this" type="Table Window" />
+               <Text>C Country List</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CCountryData.list.CCountryList.listcontent.field.CountryId">
+               <Control name="CountryId" type="Data Field" />
+               <Text>Country Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CCountryData.list.CCountryDataList">
+            <Resource name="CCountryData.list.CCountryDataList.$this">
+               <Control name="$this" type="Table Window" />
+               <Text>C Country Data List</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CCountryData.list.CCountryDataList.listcontent.field.Name">
+               <Control name="Name" type="Data Field" />
+               <Text>Name</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CCountryData.list.CCountryDataList.listcontent.field.Currency">
+               <Control name="Currency" type="Data Field" />
+               <Text>Currency</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CCountryData.page.CCountryPage">
+            <Resource name="CCountryData.page.CCountryPage.$this">
+               <Control name="$this" type="Form Window" />
+               <Text>Country Details</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CCountryData.page.CCountryPage.pagecontent.tabs.tabscontent.tab.-726450312">
+               <Control name="tab" type="Tab" />
+               <Text>Country Details</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CCountryData.page.CCountryPage.pagecontent.tabs.tabscontent.tab.2122698">
+               <Control name="tab" type="Tab" />
+               <Text>Data</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CCountryData.page.CCountryPage.pagecontent.tabs.tabscontent.tab.1586273844">
+               <Control name="tab" type="Tab" />
+               <Text>Country Data</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+         <Context name="CCountryData.group.CCountryGroup">
+            <Resource name="CCountryData.group.CCountryGroup.$this">
+               <Control name="$this" type="Group Box" />
+               <Text>C Country Group</Text>
+               <FieldDescription>False</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CCountryData.group.CCountryGroup.groupcontent.field.NationalAnimal">
+               <Control name="NationalAnimal" type="Data Field" />
+               <Text>National Animal</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CCountryData.group.CCountryGroup.groupcontent.field.NationalBird">
+               <Control name="NationalBird" type="Data Field" />
+               <Text>National Bird</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+      </ModelContext>
+   </Contexts>
+</TranslatableContexts>

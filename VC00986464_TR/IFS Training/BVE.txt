@@ -1,0 +1,143 @@
+1.BVE : Business Value Engineering.
+2.BVE is an along-side methodology to add to IFS.
+3.Output a set of numbers(business case) aligned with corporate objectives,
+  agreed with the client.
+4.BVE is important because it is used to
+  - Grow Average deal size and Avoid price competition.
+  - Revenue growth-Grow no.of closed deals.
+  - Knowledge creation and Management.
+5. Value creation is about joint work.
+  - Increase growth, decrease risk, decrease cost.
+6. status
+  (1) Strategic Partner Status(Strategic)
+  (2) Planning Partner Status(Proactive)
+  (3) Preferred Supplier Status(Tactical)
+  (4) Vendor Status(Reactive)
+-------------------------------------------------------------------------------------------
+Decision Making cycle
+1. Intention to Move (Problem context, Recognise needs/Realisation)
+2. Motivation to Move (Customer Discovery/Action, compelling Need)
+3. Preference (POV/Alternatives, Research Solutions)
+4. Decision Point(Removal of Doubt, Justification)
+
+-Decision making is sometines clouded with distractions, resistance and traps
+-Motivation 
+	a. Ownership
+	b. Payment
+	c. Meaning
+	d. Creation
+	e. Identity
+	f. Pride
+- Trust= Risk, Vision, Value, Cost
+--------------------------------------------------------------------------------------------
+1.Anchoring :- Human tendency to rely too much or anchor, to the first piece of info given 
+  when making decisions.
+-------------------------------------------------------------------------------------------- 
+Customer Stakeholders:-
+Mobilizers{The Go-Getter, The Teacher, The Skeptic}
+Non-Mobilizers{The Guide, The Friend, The Climber}
+The Blocker
+-Only 35% are mobilizers.
+-The process of identifying the effects of mobilizers and non-mobilizers is called "influence mapping".
+-For small deals you need 3 mobilisers and 6 mobilisers for big deals.
+----------------------------------------------------------------------------------------------
+Return On Investment
+-ROI measures the amount of return on an investment relative to the investment's cost
+-ROI =(Gain from investment-Cost of investment)/Cost of investment
+-ROI is a poor metric for Business Value.
+
+Net Present Value
+-NPV = (presenf value of cash inflows-present value of cash outflows)
+-NPV is used in capital budgeting to analyse the probability of a projected investment or project.
+
+
+Weighted Average Cost of Capital
+-WACC is a calculation of a firm's cost of capital in which each category of capital is 
+ proportinately weighted.
+-All sources of capital are included in a WACC calculation.
+-An increase in WACC denotes a decrease in valuation and increase in risk.
+-To calculate WACC, multiply the cost of each capital component by its proportional weight and take
+ the sum of the results.
+
+
+Return On Invested Capital
+-ROIC is a calculation used to access a company's efficiency at allocating the capital under its
+ control to profitable investments.
+-ROIC gives a sense of how well a company is using its money to generate returns.
+----------------------------------------------------------------------------------------------
+IFS Sixbox Model
+
+Business Initiatives:-
+	-level 1(board level)
+	-level 2(initiative)
+	-level 3(projects)
+As-Is Landscape
+	-Business AND Technical
+	-Where is the pain?
+Obstacles
+	-What stops them from realizing value potential 
+	 of business
+	-What is the status quo(Systems, Business model, Skills)
+To-Be Landscape
+	-Business AND Techincal
+	-What are their desired business outcomes?
+Enablers
+	-What are key required capabilities?
+	-IFS, Non-IFS, Partners, People/Software needs, Internal/External
+Business Case
+	-Revenue
+	-Cost
+	-risk
+bc-5
+asis-hmerr
+tobe-single
+obj-hih
+e-ch
+bi-grow
+
+----------------------------------------------------------------------
+Business Case:-
+A business case is a formal document which captures the financial reasoning
+for initiating a project or programme.
+
+Background while creating a business case:
+-Company overview
+-Market analysis
+-Financial summary
+-competitors
+-Senior Management
+-our capabilities
+-evidence
+-------------------------------------------------------------------------
+Hard benefits - included in business case
+soft benefits
+intangible-no used until asked
+------------------------------------------------------------------------------
+SPIN Discovery
+situation questions-->problem questions-->implication questions-->needs questions
+
+Situation Questions
+-Definition(who? when? where?)
+-Example(how?)
+-Impact(Least powerful of 4 question types)
+-Advice(eliminate unnecessary situation questions)
+
+Problem Questions
+-Definition(Asking about problems,difficulties etc)
+-Example(Which part of  process create errors?)
+-Impact(More powerful than situation questions)
+-Advice(Focus on problems and purpose of problems)
+
+Implication Questions
+-Definition(Asking about effects or consequences of problems)
+-Example(What effect does one problem have on output)
+-Impact(Most powerful of all SPIN questions)
+-Advice(sometimes hardest type of question to get a robust response,
+	plan these carefully in advance)
+
+Need-Payoff Questions
+-Definition(Asking about value or use of a solution)
+-Example(How one solution benefit company)
+-Impact(Helpful and skillful problem solves will anchor this heavily)
+-Advice(use these questions to get buyer to tell about benefits of your solutions)
+-------------------------------------------------------------------------------------------

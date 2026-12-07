@@ -1,0 +1,84 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: PersonInfor
+--  Component:    ENTERP
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio 24.1.0020
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+layer Base;
+
+-------------------- COMMON COLUMN DEFINITIONS ------------------------------
+
+COLUMN Name IS
+   Flags      = 'KMI--'
+   Datatype   = 'STRING(50)'
+   Prompt     = 'Name';
+COLUMN Person_Id IS
+   Flags      = 'A-I--'
+   Datatype   = 'STRING(40)'
+   Prompt     = 'Person Id';
+COLUMN Alter_Name IS
+   Flags      = 'A-IU-'
+   Datatype   = 'STRING(40)'
+   Prompt     = 'Alter Name';
+COLUMN Default_Language IS
+   Flags      = 'A-IU-'
+   Datatype   = 'STRING(200)'
+   Enumeration= 'DefaultLanguage'
+   Prompt     = 'Default Language';
+COLUMN Default_Language_Db IS
+   Flags      = 'A----'
+   Datatype   = 'STRING(20)'
+   Prompt     = 'Default Language';
+COLUMN Country IS
+   Flags      = 'A-IU-'
+   Datatype   = 'STRING(200)'
+   Enumeration= 'Country'
+   Prompt     = 'Country';
+COLUMN Country_Db IS
+   Flags      = 'A----'
+   Datatype   = 'STRING(20)'
+   Prompt     = 'Country';
+COLUMN Creation_Date IS
+   Flags      = 'A-I--'
+   Datatype   = 'DATE/DATE'
+   Prompt     = 'Creation Date';
+COLUMN User_Id IS
+   Flags      = 'A-IU-'
+   Datatype   = 'STRING(200)'
+   Enumeration= 'UserId'
+   Prompt     = 'User Id';
+COLUMN User_Id_Db IS
+   Flags      = 'A----'
+   Datatype   = 'STRING(20)'
+   Prompt     = 'User Id';
+
+-------------------- PUBLIC VIEW DEFINITIONS --------------------------------
+
+
+-------------------- PRIVATE VIEW DEFINITIONS -------------------------------
+
+VIEW Person_Infor IS
+   Prompt     = 'Person Infor'
+   Table      = 'PERSON_INFOR_TAB'
+SELECT
+       name                           name,
+       person_id                      person_id,
+       alter_name                     alter_name,
+       Default_Language_API.Decode(default_language) default_language,
+       default_language               default_language_db,
+       Country_API.Decode(country) country,
+       country                        country_db,
+       creation_date                  creation_date,
+       User_Id_API.Decode(user_id) user_id,
+       user_id                        user_id_db,
+       rowkey                         objkey,
+       to_char(rowversion,'YYYYMMDDHH24MISS') objversion,
+       rowid                          objid
+FROM   person_infor_tab;

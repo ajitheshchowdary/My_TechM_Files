@@ -1,0 +1,16 @@
+1. Unable to pull in source tree,
+	In terminal, 
+	git gc --prune=now        -->Garbage collector
+	git remote prune origin   -->Get data to remote
+	git pull 				  -->To pull data 
+
+
+	git merge --abort   	  -->To stop merging
+
+	git reset --hard 		-->Used if abort doesn't remove all files.
+
+2. In case of manual deploy files, order in resolve conflicts is not an issue.
+3. In case of comments/headers, order them by creation dates, latest one on the top
+4. If both are attributes(projection file) with no dependency then go with the order of dates.
+5. 
+/

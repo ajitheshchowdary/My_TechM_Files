@@ -1,0 +1,3 @@
+d:/jenkins/18_admin/
+_ant_compile
+_ant_generate

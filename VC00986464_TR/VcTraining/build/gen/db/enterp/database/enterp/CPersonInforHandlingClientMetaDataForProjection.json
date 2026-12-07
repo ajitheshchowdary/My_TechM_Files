@@ -1,0 +1,751 @@
+{
+    "name": "CPersonInforHandling",
+    "service": "CPersonInforHandling.svc",
+    "version": "-294628885",
+    "contains": {
+        "Reference_CDefect": {
+            "name": "Reference_CDefect",
+            "entity": "CDefect",
+            "array": true,
+            "defaultfilter": false
+        },
+        "CPersonInforSet": {
+            "name": "CPersonInforSet",
+            "entity": "CPersonInfor",
+            "array": true,
+            "defaultfilter": false
+        }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entityset_Metadata:{
+    "Projection": "CPersonInforHandling",
+    "Lu": [
+        "CPersonInfor",
+        "CDefect"
+    ]
+}]#]
+    },
+    "enumerations": {
+        "RootCause": {
+            "name": "RootCause",
+            "values": [
+                "FunctionalGap",
+                "DataError",
+                "DevelopmentGap",
+                "NonFunctional"
+            ],
+            "labels": [
+                {
+                    "value": "FunctionalGap",
+                    "label": "[#[translateEnum:Root_Cause_API.Decode('FUNCTIONAL_GAP'):Functional Gap]#]"
+                },
+                {
+                    "value": "DataError",
+                    "label": "[#[translateEnum:Root_Cause_API.Decode('DATA_ERROR'):Data Error]#]"
+                },
+                {
+                    "value": "DevelopmentGap",
+                    "label": "[#[translateEnum:Root_Cause_API.Decode('DEVELOPMENT_GAP'):Development Gap]#]"
+                },
+                {
+                    "value": "NonFunctional",
+                    "label": "[#[translateEnum:Root_Cause_API.Decode('NON_FUNCTIONAL'):Non Functional]#]"
+                }
+            ]
+        },
+        "Status": {
+            "name": "Status",
+            "values": [
+                "Open",
+                "Hold",
+                "Close"
+            ],
+            "labels": [
+                {
+                    "value": "Open",
+                    "label": "[#[translateEnum:Status_API.Decode('OPEN'):OPEN]#]"
+                },
+                {
+                    "value": "Hold",
+                    "label": "[#[translateEnum:Status_API.Decode('HOLD'):HOLD]#]"
+                },
+                {
+                    "value": "Close",
+                    "label": "[#[translateEnum:Status_API.Decode('CLOSE'):CLOSE]#]"
+                }
+            ]
+        },
+        "UserId": {
+            "name": "UserId",
+            "values": [
+                "Ab001122",
+                "Ab001133",
+                "Ab001144",
+                "Ab001155",
+                "Ab001166",
+                "Ab001177"
+            ],
+            "labels": [
+                {
+                    "value": "Ab001122",
+                    "label": "[#[translateEnum:User_Id_API.Decode('AB001122'):AB001122]#]"
+                },
+                {
+                    "value": "Ab001133",
+                    "label": "[#[translateEnum:User_Id_API.Decode('AB001133'):AB001133]#]"
+                },
+                {
+                    "value": "Ab001144",
+                    "label": "[#[translateEnum:User_Id_API.Decode('AB001144'):AB001144]#]"
+                },
+                {
+                    "value": "Ab001155",
+                    "label": "[#[translateEnum:User_Id_API.Decode('AB001155'):AB001155]#]"
+                },
+                {
+                    "value": "Ab001166",
+                    "label": "[#[translateEnum:User_Id_API.Decode('AB001166'):AB001166]#]"
+                },
+                {
+                    "value": "Ab001177",
+                    "label": "[#[translateEnum:User_Id_API.Decode('AB001177'):AB001177]#]"
+                }
+            ]
+        },
+        "Country": {
+            "name": "Country",
+            "values": [
+                "Albana",
+                "Algeria",
+                "Australia",
+                "Argentina",
+                "Bulgaria",
+                "Belgium",
+                "Brazil",
+                "China",
+                "Chile",
+                "India",
+                "Japan",
+                "UnitedStates"
+            ],
+            "labels": [
+                {
+                    "value": "Albana",
+                    "label": "[#[translateEnum:Country_API.Decode('ALBANA'):ALBANA]#]"
+                },
+                {
+                    "value": "Algeria",
+                    "label": "[#[translateEnum:Country_API.Decode('ALGERIA'):ALGERIA]#]"
+                },
+                {
+                    "value": "Australia",
+                    "label": "[#[translateEnum:Country_API.Decode('AUSTRALIA'):AUSTRALIA]#]"
+                },
+                {
+                    "value": "Argentina",
+                    "label": "[#[translateEnum:Country_API.Decode('ARGENTINA'):ARGENTINA]#]"
+                },
+                {
+                    "value": "Bulgaria",
+                    "label": "[#[translateEnum:Country_API.Decode('BULGARIA'):BULGARIA]#]"
+                },
+                {
+                    "value": "Belgium",
+                    "label": "[#[translateEnum:Country_API.Decode('BELGIUM'):BELGIUM]#]"
+                },
+                {
+                    "value": "Brazil",
+                    "label": "[#[translateEnum:Country_API.Decode('BRAZIL'):BRAZIL]#]"
+                },
+                {
+                    "value": "China",
+                    "label": "[#[translateEnum:Country_API.Decode('CHINA'):CHINA]#]"
+                },
+                {
+                    "value": "Chile",
+                    "label": "[#[translateEnum:Country_API.Decode('CHILE'):CHILE]#]"
+                },
+                {
+                    "value": "India",
+                    "label": "[#[translateEnum:Country_API.Decode('INDIA'):INDIA]#]"
+                },
+                {
+                    "value": "Japan",
+                    "label": "[#[translateEnum:Country_API.Decode('JAPAN'):JAPAN]#]"
+                },
+                {
+                    "value": "UnitedStates",
+                    "label": "[#[translateEnum:Country_API.Decode('UNITEDSTATES'):UNITEDSTATES]#]"
+                }
+            ]
+        },
+        "DefaultLanguage": {
+            "name": "DefaultLanguage",
+            "values": [
+                "French",
+                "German",
+                "English",
+                "Telugu",
+                "Hindi",
+                "Mandarin",
+                "Japanese",
+                "Tamil",
+                "Korean",
+                "Urdu"
+            ],
+            "labels": [
+                {
+                    "value": "French",
+                    "label": "[#[translateEnum:Default_Language_API.Decode('FRENCH'):French]#]"
+                },
+                {
+                    "value": "German",
+                    "label": "[#[translateEnum:Default_Language_API.Decode('GERMAN'):German]#]"
+                },
+                {
+                    "value": "English",
+                    "label": "[#[translateEnum:Default_Language_API.Decode('ENGLISH'):English]#]"
+                },
+                {
+                    "value": "Telugu",
+                    "label": "[#[translateEnum:Default_Language_API.Decode('TELUGU'):Telugu]#]"
+                },
+                {
+                    "value": "Hindi",
+                    "label": "[#[translateEnum:Default_Language_API.Decode('HINDI'):Hindi]#]"
+                },
+                {
+                    "value": "Mandarin",
+                    "label": "[#[translateEnum:Default_Language_API.Decode('MANDARIN'):Mandarin]#]"
+                },
+                {
+                    "value": "Japanese",
+                    "label": "[#[translateEnum:Default_Language_API.Decode('JAPANESE'):Japanese]#]"
+                },
+                {
+                    "value": "Tamil",
+                    "label": "[#[translateEnum:Default_Language_API.Decode('TAMIL'):Tamil]#]"
+                },
+                {
+                    "value": "Korean",
+                    "label": "[#[translateEnum:Default_Language_API.Decode('KOREAN'):Korean]#]"
+                },
+                {
+                    "value": "Urdu",
+                    "label": "[#[translateEnum:Default_Language_API.Decode('URDU'):Urdu]#]"
+                }
+            ]
+        }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Enumeration_Metadata:{
+    "Projection": "CPersonInforHandling",
+    "Lu": [
+        "CPersonInfor",
+        "CDefect"
+    ]
+}]#]
+    },
+    "entities": {
+        "CPersonInfor": {
+            "name": "CPersonInfor",
+            "hasETag": true,
+            "hasKeys": true,
+            "CRUD": "Create,Read,Update,Delete",
+            "luname": "CPersonInfor",
+            "ludependencies": [
+                "CPersonInfor"
+            ],
+            "keys": [
+                "Name"
+            ],
+            "attributes": {
+                "Objgrants": {
+                    "datatype": "Text",
+                    "size": 2000,
+                    "keygeneration": "Server",
+                    "required": false,
+                    "editable": false,
+                    "updatable": false,
+                    "insertable": false,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Name": {
+                    "datatype": "Text",
+                    "size": 50,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "PersonId": {
+                    "datatype": "Text",
+                    "size": 40,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "AlterName": {
+                    "datatype": "Text",
+                    "size": 40,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "DefaultLanguage": {
+                    "datatype": "Enumeration",
+                    "size": 20,
+                    "subtype": "DefaultLanguage",
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Country": {
+                    "datatype": "Enumeration",
+                    "size": 20,
+                    "subtype": "Country",
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "CreationDate": {
+                    "datatype": "Date",
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "UserId": {
+                    "datatype": "Enumeration",
+                    "size": 20,
+                    "subtype": "UserId",
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{
+    "Projection": "CPersonInforHandling",
+    "Lu": "CPersonInfor",
+    "View": "C_PERSON_INFOR"
+}]#]
+            },
+            "references": {
+                "CPersonInforRef": {
+                    "target": "CDefect",
+                    "datasource": "CPersonInforHandling.svc/Reference_CDefect?$filter=AssignedTo eq $[Name]",
+                    "mapping": {
+                        "Name": "AssignedTo"
+                    }
+                }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CPersonInforHandling","Lu":"CPersonInfor"}]#]
+            },
+            "arrays": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CPersonInforHandling","Entity":"CPersonInfor","Lu":"CPersonInfor"}]#]
+            },
+            "actions": {
+            },
+            "functions": {
+            },
+            "defaultcopyapplicable": true
+        },
+        "CDefect": {
+            "name": "CDefect",
+            "hasETag": true,
+            "hasKeys": true,
+            "CRUD": "Read",
+            "luname": "CDefect",
+            "ludependencies": [
+                "CDefect"
+            ],
+            "keys": [
+                "BugId"
+            ],
+            "attributes": {
+                "Objgrants": {
+                    "datatype": "Text",
+                    "size": 2000,
+                    "keygeneration": "Server",
+                    "required": false,
+                    "editable": false,
+                    "updatable": false,
+                    "insertable": false,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "BugId": {
+                    "datatype": "Number",
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "JiraId": {
+                    "datatype": "Text",
+                    "size": 30,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Status": {
+                    "datatype": "Enumeration",
+                    "size": 20,
+                    "subtype": "Status",
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Description": {
+                    "datatype": "Text",
+                    "size": 500,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "TestedBy": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "DetectedBy": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "AssignedTo": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "RootCause": {
+                    "datatype": "Enumeration",
+                    "size": 20,
+                    "subtype": "RootCause",
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "DetectedOn": {
+                    "datatype": "Date",
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "DetectedInEnv": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Category": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "GitPrNo": {
+                    "datatype": "Number",
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Priority": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "ClosedInRelease": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "ClosedOn": {
+                    "datatype": "Date",
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Remarks": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "SubProjectId": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "FsId": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "DevStatus": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "CreatedBy": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "ClosedBy": {
+                    "datatype": "Text",
+                    "size": 100,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "LastUpdatedOn": {
+                    "datatype": "Timestamp",
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{
+    "Projection": "CPersonInforHandling",
+    "Lu": "CDefect",
+    "View": "C_DEFECT"
+}]#]
+            },
+            "references": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CPersonInforHandling","Lu":"CDefect"}]#]
+            },
+            "arrays": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CPersonInforHandling","Entity":"CDefect","Lu":"CDefect"}]#]
+            },
+            "actions": {
+            },
+            "functions": {
+            }
+        }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Type_Metadata:{
+    "Projection": "CPersonInforHandling",
+    "Lu": [
+        "CPersonInfor",
+        "CDefect"
+    ]
+}]#]
+    },
+    "structures": {
+        "CPersonInforCopyValues": {
+            "name": "CPersonInforCopyValues",
+            "attributes": {
+                "ModifiedSource": {
+                    "datatype": "Entity",
+                    "subtype": "CPersonInfor",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }
+            },
+            "references": {
+            },
+            "arrays": {
+            }
+        }
+    },
+    "actions": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Action_Metadata:{
+    "Projection": "CPersonInforHandling"
+}]#]
+    },
+    "functions": {
+    },
+    "objectconnections": [#[metacallback:Dynamic_Reference_Metadata_API.Get_Json_Entities_:CDefect,CPersonInfor]#]
+}

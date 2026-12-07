@@ -1,0 +1,563 @@
+{
+    "name": "CountryDetailsObj",
+    "service": "CountryDetailsObj.svc",
+    "version": "-636894940",
+    "contains": {
+        "Reference_TrnCountry": {
+            "name": "Reference_TrnCountry",
+            "entity": "TrnCountry",
+            "array": true,
+            "defaultfilter": false
+        },
+        "Reference_TrnArea": {
+            "name": "Reference_TrnArea",
+            "entity": "TrnArea",
+            "array": true,
+            "defaultfilter": false
+        },
+        "Reference_TrnCompany": {
+            "name": "Reference_TrnCompany",
+            "entity": "TrnCompany",
+            "array": true,
+            "defaultfilter": false
+        },
+        "TrnCountries": {
+            "name": "TrnCountries",
+            "entity": "TrnCountry",
+            "array": true,
+            "defaultfilter": false
+        },
+        "TrnAreas": {
+            "name": "TrnAreas",
+            "entity": "TrnArea",
+            "array": true,
+            "defaultfilter": false
+        },
+        "TrnBranches": {
+            "name": "TrnBranches",
+            "entity": "TrnBranch",
+            "array": true,
+            "defaultfilter": false
+        }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entityset_Metadata:{
+    "Projection": "CountryDetailsObj",
+    "Lu": [
+        "TrnCountry",
+        "TrnBranch",
+        "TrnArea",
+        "TrnCompany"
+    ]
+}]#]
+    },
+    "enumerations": {[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Enumeration_Metadata:{
+    "Projection": "CountryDetailsObj",
+    "Lu": [
+        "TrnCountry",
+        "TrnBranch",
+        "TrnArea",
+        "TrnCompany"
+    ]
+}]#]
+    },
+    "entities": {
+        "TrnCountry": {
+            "name": "TrnCountry",
+            "hasETag": true,
+            "hasKeys": true,
+            "CRUD": "Create,Read,Update,Delete",
+            "luname": "TrnCountry",
+            "ludependencies": [
+                "TrnCountry"
+            ],
+            "keys": [
+                "CountryId"
+            ],
+            "attributes": {
+                "Objgrants": {
+                    "datatype": "Text",
+                    "size": 2000,
+                    "keygeneration": "Server",
+                    "required": false,
+                    "editable": false,
+                    "updatable": false,
+                    "insertable": false,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "CountryId": {
+                    "datatype": "Text",
+                    "size": 10,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Country": {
+                    "datatype": "Text",
+                    "size": 1000,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{
+    "Projection": "CountryDetailsObj",
+    "Lu": "TrnCountry",
+    "View": "TRN_COUNTRY"
+}]#]
+            },
+            "references": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnCountry"}]#]
+            },
+            "arrays": {
+                "RefArea": {
+                    "target": "TrnArea",
+                    "datasource": null,
+                    "mapping": {
+                        "CountryId": "CountryId"
+                    }
+                }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CountryDetailsObj","Entity":"TrnCountry","Lu":"TrnCountry"}]#]
+            },
+            "actions": {
+            },
+            "functions": {
+            },
+            "defaultcopyapplicable": true
+        },
+        "TrnArea": {
+            "name": "TrnArea",
+            "hasETag": true,
+            "hasKeys": true,
+            "CRUD": "Create,Read,Update,Delete",
+            "luname": "TrnArea",
+            "ludependencies": [
+                "TrnArea"
+            ],
+            "keys": [
+                "CountryId",
+                "AreaId"
+            ],
+            "attributes": {
+                "Objgrants": {
+                    "datatype": "Text",
+                    "size": 2000,
+                    "keygeneration": "Server",
+                    "required": false,
+                    "editable": false,
+                    "updatable": false,
+                    "insertable": false,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "CountryId": {
+                    "datatype": "Text",
+                    "size": 10,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "AreaId": {
+                    "datatype": "Text",
+                    "size": 1000,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Area": {
+                    "datatype": "Text",
+                    "size": 1000,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{
+    "Projection": "CountryDetailsObj",
+    "Lu": "TrnArea",
+    "View": "TRN_AREA"
+}]#]
+            },
+            "references": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnArea"}]#]
+            },
+            "arrays": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CountryDetailsObj","Entity":"TrnArea","Lu":"TrnArea"}]#]
+            },
+            "actions": {
+            },
+            "functions": {
+            },
+            "defaultcopyapplicable": true
+        },
+        "TrnBranch": {
+            "name": "TrnBranch",
+            "hasETag": true,
+            "hasKeys": true,
+            "CRUD": "Create,Read",
+            "luname": "TrnBranch",
+            "ludependencies": [
+                "TrnBranch"
+            ],
+            "keys": [
+                "CompanyId",
+                "BranchId"
+            ],
+            "attributes": {
+                "Objgrants": {
+                    "datatype": "Text",
+                    "size": 2000,
+                    "keygeneration": "Server",
+                    "required": false,
+                    "editable": false,
+                    "updatable": false,
+                    "insertable": false,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "CompanyId": {
+                    "datatype": "Text",
+                    "size": 20,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "BranchId": {
+                    "datatype": "Text",
+                    "size": 30,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Name": {
+                    "datatype": "Text",
+                    "size": 1000,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "TimeOffset": {
+                    "datatype": "Number",
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "CountryId": {
+                    "datatype": "Text",
+                    "size": 10,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "AreaId": {
+                    "datatype": "Text",
+                    "size": 10,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{
+    "Projection": "CountryDetailsObj",
+    "Lu": "TrnBranch",
+    "View": "TRN_BRANCH"
+}]#]
+            },
+            "references": {
+                "CompanyRef": {
+                    "target": "TrnCompany",
+                    "datasource": "CountryDetailsObj.svc/Reference_TrnCompany?$filter=CompanyId eq $[CompanyId]",
+                    "mapping": {
+                        "CompanyId": "CompanyId"
+                    }
+                },
+                "CountryRef": {
+                    "target": "TrnCountry",
+                    "datasource": "CountryDetailsObj.svc/Reference_TrnCountry?$filter=CountryId eq $[CountryId]",
+                    "mapping": {
+                        "CountryId": "CountryId"
+                    }
+                },
+                "AreaRef": {
+                    "target": "TrnArea",
+                    "datasource": "CountryDetailsObj.svc/Reference_TrnArea?$filter=CountryId eq $[CountryId] and AreaId eq $[AreaId]",
+                    "mapping": {
+                        "CountryId": "CountryId",
+                        "AreaId": "AreaId"
+                    }
+                }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnBranch"}]#]
+            },
+            "arrays": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CountryDetailsObj","Entity":"TrnBranch","Lu":"TrnBranch"}]#]
+            },
+            "actions": {
+            },
+            "functions": {
+            },
+            "defaultcopyapplicable": true
+        },
+        "TrnCompany": {
+            "name": "TrnCompany",
+            "hasETag": true,
+            "hasKeys": true,
+            "CRUD": "Read",
+            "luname": "TrnCompany",
+            "ludependencies": [
+                "TrnCompany"
+            ],
+            "keys": [
+                "CompanyId"
+            ],
+            "attributes": {
+                "Objgrants": {
+                    "datatype": "Text",
+                    "size": 2000,
+                    "keygeneration": "Server",
+                    "required": false,
+                    "editable": false,
+                    "updatable": false,
+                    "insertable": false,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "CompanyId": {
+                    "datatype": "Text",
+                    "size": 20,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Name": {
+                    "datatype": "Text",
+                    "size": 1000,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Comments": {
+                    "datatype": "Text",
+                    "size": 2000,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "CreationDate": {
+                    "datatype": "Date",
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{
+    "Projection": "CountryDetailsObj",
+    "Lu": "TrnCompany",
+    "View": "TRN_COMPANY"
+}]#]
+            },
+            "references": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CountryDetailsObj","Lu":"TrnCompany"}]#]
+            },
+            "arrays": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CountryDetailsObj","Entity":"TrnCompany","Lu":"TrnCompany"}]#]
+            },
+            "actions": {
+            },
+            "functions": {
+            }
+        }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Type_Metadata:{
+    "Projection": "CountryDetailsObj",
+    "Lu": [
+        "TrnCountry",
+        "TrnBranch",
+        "TrnArea",
+        "TrnCompany"
+    ]
+}]#]
+    },
+    "structures": {
+        "TrnCountryCopyValues": {
+            "name": "TrnCountryCopyValues",
+            "attributes": {
+                "ModifiedSource": {
+                    "datatype": "Entity",
+                    "subtype": "TrnCountry",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }
+            },
+            "references": {
+            },
+            "arrays": {
+            }
+        },
+        "TrnAreaCopyValues": {
+            "name": "TrnAreaCopyValues",
+            "attributes": {
+                "ModifiedSource": {
+                    "datatype": "Entity",
+                    "subtype": "TrnArea",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }
+            },
+            "references": {
+            },
+            "arrays": {
+            }
+        },
+        "TrnBranchCopyValues": {
+            "name": "TrnBranchCopyValues",
+            "attributes": {
+                "ModifiedSource": {
+                    "datatype": "Entity",
+                    "subtype": "TrnBranch",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }
+            },
+            "references": {
+            },
+            "arrays": {
+            }
+        },
+        "Population": {
+            "name": "Population",
+            "attributes": {
+                "Population": {
+                    "datatype": "Number",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }
+            },
+            "references": {
+            },
+            "arrays": {
+            }
+        }
+    },
+    "actions": {
+        "ValidateCountry": {
+            "name": "ValidateCountry",
+            "ludependencies": [
+            ],
+            "returnType": {
+                "dataType": "Number",
+                "collection": false
+            },
+            "parameters": [
+                {
+                    "Name": "CountryId",
+                    "DataType": "Text",
+                    "Collection": false,
+                    "Nullable": true
+                }
+            ]
+        }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Action_Metadata:{
+    "Projection": "CountryDetailsObj"
+}]#]
+    },
+    "functions": {
+    },
+    "objectconnections": [#[metacallback:Dynamic_Reference_Metadata_API.Get_Json_Entities_:TrnArea,TrnBranch,TrnCompany,TrnCountry]#]
+}

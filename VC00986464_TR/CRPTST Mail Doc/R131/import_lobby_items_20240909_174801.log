@@ -1,0 +1,21 @@
+
+[Mon Sep 09 17:48:01 IST 2024]  ### Lobby initializing... ###
+
+[Mon Sep 09 17:48:01 IST 2024]  ### Importing Data Sources... ###
+[Mon Sep 09 17:48:01 IST 2024]  ### Found 2023 data source(s) ###
+[Fatal Error] :38:30: The reference to entity "AO.SHIPMENT_LINE_OVW" must end with the ';' delimiter.
+[Mon Sep 09 17:48:24 IST 2024]  Error importing: Items Pending at Shipping for final delivery - 4c85c6fb-bb5b-4614-9411-9a2da0faeee6.datasource.xml
+[Mon Sep 09 17:48:24 IST 2024]  The reference to entity "AO.SHIPMENT_LINE_OVW" must end with the ';' delimiter.
+
+[Mon Sep 09 17:48:40 IST 2024]  ### Importing Elements... ###
+[Mon Sep 09 17:48:40 IST 2024]  ### Found 2372 element(s) ###
+
+[Mon Sep 09 17:49:16 IST 2024]  ### Importing Pages... ###
+[Mon Sep 09 17:49:16 IST 2024]  ### Found 262 page(s) ###
+
+
+#################################################################
+#                                                               #
+#  Some Lobby items FAILED to import. See log for  ERRORS.      #
+#                                                               #
+#################################################################

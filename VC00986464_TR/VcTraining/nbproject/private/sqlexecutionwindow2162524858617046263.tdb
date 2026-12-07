@@ -1,0 +1,1 @@
+SELECT * FROM fnd_navigator_structure_tab ORDER BY ordinal DESC

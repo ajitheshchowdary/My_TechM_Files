@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="CMOD" type="LU" layer="Core">
+   <LogicalUnit name="RootCause">
+      <Text><![CDATA[Root Cause]]></Text>
+      <IidElement ID="FUNCTIONAL_GAP">
+         <Position>1</Position>
+         <Text><![CDATA[Functional Gap]]></Text>
+      </IidElement>
+      <IidElement ID="DATA_ERROR">
+         <Position>2</Position>
+         <Text><![CDATA[Data Error]]></Text>
+      </IidElement>
+      <IidElement ID="DEVELOPMENT_GAP">
+         <Position>3</Position>
+         <Text><![CDATA[Development Gap]]></Text>
+      </IidElement>
+      <IidElement ID="NON_FUNCTIONAL">
+         <Position>4</Position>
+         <Text><![CDATA[Non Functional]]></Text>
+      </IidElement>
+   </LogicalUnit>
+</LogicalUnits>

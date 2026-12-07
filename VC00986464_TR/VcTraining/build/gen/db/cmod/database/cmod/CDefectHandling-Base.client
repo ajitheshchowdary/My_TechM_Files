@@ -1,0 +1,93 @@
+client    CDefectHandling;
+component CMOD;
+layer     Base;
+
+-------------------- C DEFECT -----------------------------------------------
+
+
+selector CDefectSelector for CDefect {
+   label = "${Description}";
+   static BugId;
+}
+
+list CDefectLovList for CDefect {
+   label = "";
+   static JiraId;
+   static Status;
+   static TestedBy;
+   static DetectedBy;
+   static AssignedTo;
+   static RootCause;
+   static DetectedInEnv;
+   static Category;
+   static Priority;
+}
+
+-------------------- LOOKUP SUPPORT -----------------------------------------
+
+-------------------- REFERENCE SUPPORT --------------------------------------
+
+-------------------- STANDARD COMMANDS --------------------------------------
+
+@Final
+command Ok {
+   label = "OK";
+   enabled = [true];
+   execute {
+      exit OK;
+   }
+}
+
+@Final
+command Cancel {
+   label = "Cancel";
+   enabled = [true];
+   execute {
+      exit CANCEL;
+   }
+}
+
+@Final
+command Yes {
+   label = "Yes";
+   enabled = [true];
+   execute {
+      exit YES;
+   }
+}
+
+@Final
+command No {
+   label = "No";
+   enabled = [true];
+   execute {
+      exit NO;
+   }
+}
+
+@Final
+command Abort {
+   label = "Abort";
+   enabled = [true];
+   execute {
+      exit ABORT;
+   }
+}
+
+@Final
+command Ignore {
+   label = "Ignore";
+   enabled = [true];
+   execute {
+      exit IGNORE;
+   }
+}
+
+@Final
+command Retry {
+   label = "Retry";
+   enabled = [true];
+   execute {
+      exit RETRY;
+   }
+}

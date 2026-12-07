@@ -1,0 +1,87 @@
+projection CStateHandling;
+component  PRAC;
+layer      Base;
+description "";
+
+
+
+entity CState {
+   crud = Create,Read,Update,Delete;
+   from = "C_STATE";
+   exec = "C_State_API";
+   basetable = "C_STATE_TAB";
+   keys = CountryId,StateId {
+      where = "country_id = :CountryId AND state_id = :StateId";
+   }
+   attribute Objgrants Text {
+      fetch     = "NULL";
+      label     = "Granted access";
+      maxlength = 2000;
+      editable  = [false];
+      insertable = [false];
+      updatable  = [false];
+   }
+   attribute CountryId Text {
+      fetch      = "country_id";
+      dbcolumn = "country_id";
+      label      = "Country Id";
+      maxlength  = 30;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      lovcolumn        = [true];
+      implementationtype = "VARCHAR2(30)";
+   }
+   attribute StateId Text {
+      fetch      = "state_id";
+      dbcolumn = "state_id";
+      label      = "State Id";
+      maxlength  = 30;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [false];
+      editable   = [ETag = null];
+      implementationtype = "VARCHAR2(30)";
+   }
+   attribute StateName Text {
+      fetch      = "state_name";
+      dbcolumn = "state_name";
+      label      = "State Name";
+      maxlength  = 30;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "VARCHAR2(30)";
+   }
+   attribute Language Text {
+      fetch      = "language";
+      dbcolumn = "language";
+      label      = "Language";
+      maxlength  = 30;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "VARCHAR2(30)";
+   }
+   attribute AreaNo Text {
+      fetch      = "area_no";
+      dbcolumn = "area_no";
+      label      = "Area No";
+      maxlength  = 30;
+      required   = [true];
+      insertable  = [true];
+      updatable   = [true];
+      implementationtype = "VARCHAR2(30)";
+   }
+   function DefaultCopy Entity(CState) {
+      parameter CopyValues Structure(CStateCopyValues);
+   }
+}
+
+structure CStateCopyValues$ {
+   attribute ModifiedSource Entity(CState) {
+      implementationtype = "VARCHAR2";
+   }
+}
+

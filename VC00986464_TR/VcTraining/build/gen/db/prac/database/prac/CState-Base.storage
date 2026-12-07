@@ -1,0 +1,37 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CState
+--  Component:    PRAC
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio 24.1.0093
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+layer Base;
+
+-------------------- TABLE DEFINITIONS --------------------------------------
+
+TABLE c_state_tab IS (
+   country_id                     VARCHAR2(30)   NOT NULL,
+   state_id                       VARCHAR2(30)   NOT NULL,
+   state_name                     VARCHAR2(30)   NOT NULL,
+   language                       VARCHAR2(30)   NOT NULL,
+   area_no                        VARCHAR2(30)   NOT NULL,
+   rowversion                     DATE           NOT NULL,
+   rowkey                         VARCHAR2(50)   DEFAULT sys_guid() NOT NULL);
+
+
+PRIMARY KEY c_state_pk IS c_state_tab (
+   country_id,
+   state_id);
+
+
+UNIQUE CONSTRAINT c_state_rk IS c_state_tab (
+   rowkey);
+
+-------------------- OTHER DEFINITIONS --------------------------------------
+

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="MYPRAC" type="LU" layer="Core">
+   <LogicalUnit name="CStandard">
+      <Text><![CDATA[C Standard]]></Text>
+      <View ID="CStandard.C_STANDARD">
+         <Text><![CDATA[C Standard]]></Text>
+         <Column ID="CStandard.C_STANDARD.STANDARD">
+            <Text><![CDATA[Standard]]></Text>
+         </Column>
+         <Column ID="CStandard.C_STANDARD.TEACHER">
+            <Text><![CDATA[Teacher]]></Text>
+         </Column>
+      </View>
+   </LogicalUnit>
+</LogicalUnits>

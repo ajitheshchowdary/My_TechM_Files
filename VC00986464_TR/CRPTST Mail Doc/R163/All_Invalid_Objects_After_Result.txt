@@ -1,0 +1,8 @@
+
+PL/SQL procedure successfully completed.
+
+
+OBJECT_TYPE		OBJECT_NAME
+----------------------- --------------------------------------------------------------------------------------------------------------------------------
+PACKAGE BODY		C_SUPP_WORK_SERVICE_SCOPE_API
+

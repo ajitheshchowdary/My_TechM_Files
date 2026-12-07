@@ -1,0 +1,49 @@
+projection CPersonInforHandling;
+component ENTERP;
+layer Core;
+description "Personal Information Page";
+category Users;
+
+--------------------------------- FRAGMENTS ---------------------------------
+
+----------------------------- MAIN ENTRY POINTS -----------------------------
+entityset CPersonInforSet for CPersonInfor;
+
+
+------------------------------ ENTITY DETAILS -------------------------------
+@Override
+entity CPersonInfor {
+   attribute Name Text;
+   attribute PersonId Text;
+   attribute AlterName Text;
+   attribute DefaultLanguage Enumeration(DefaultLanguage);
+   attribute Country Enumeration(Country);
+   attribute CreationDate Date;
+   attribute UserId Enumeration(UserId);
+   reference CPersonInforRef(Name) to CDefect(AssignedTo);
+
+}
+
+
+------------------------------- ENUMERATIONS --------------------------------
+
+
+---------------------------------- QUERIES ----------------------------------
+
+
+---------------------------------- ACTIONS ----------------------------------
+
+
+--------------------------------- FUNCTIONS ---------------------------------
+
+
+-------------------------------- STRUCTURES ---------------------------------
+
+
+--------------------------------- VIRTUALS ----------------------------------
+
+
+--------------------------------- SUMMARIES ---------------------------------
+
+
+-------------------------------- SINGLETONS ---------------------------------

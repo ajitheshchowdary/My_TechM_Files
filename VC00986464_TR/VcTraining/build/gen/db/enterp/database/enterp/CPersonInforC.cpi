@@ -1,0 +1,120 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CPersonInforC
+--  Type:         ClientMeta
+--  Component:    ENTERP
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+--Storing resulting json metadata in database splitted by indivudual visual objects
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   client_     VARCHAR2(250) := 'CPersonInforC';
+   projection_ VARCHAR2(250) := 'CPersonInforHandling';
+   header_     Model_Design_SYS.Fnd_Model_Design_Rec;
+   data_       Model_Design_SYS.Fnd_Model_Design_Data_Rec;
+   clob_       CLOB := to_clob(' ');
+   json_       VARCHAR2(32767);
+BEGIN
+   header_ := Model_Design_SYS.Prepare_Design_Data_Load('client', client_, Model_Design_SYS.CLIENT_METADATA,
+      'Put some useful description here ...');
+   Model_Design_SYS.Add_Model_Design_Template(header_,
+      '{"name":"'||client_||'",'
+      ||'"component": "ENTERP",'
+      ||'"version":"[#[generate:version]#]",'
+      ||'"id":"'||Model_Design_SYS.CLIENT_METADATA||'.client:'||client_||'",'
+      ||'"projection":[#[reference:projection:'||projection_||']#],'
+      ||'"layout":{'
+         ||'[#[jsonnamedcontentbydata:]#]'
+         ||''
+      ||'}}');
+   Model_Design_SYS.Add_Model_Design_Data_Ref(header_, 'projection', projection_, Model_Design_SYS.CLIENT_METADATA);
+   json_ := '{"name": "CPersonInforGroup","label": "[#[translatesys:Group Box:CPersonInforC.group.CPersonInforGroup.$this:$this:WEB:C Person Infor Group]#]","entity": "CPersonInfor","content": [{"elementType": "field","field": {"name": "Country","attribute": "Country","control": "field","entity": "CPersonInfor","label": "[#[translatesys:Data Field:CPersonInforC.group.CPersonInforGroup.groupcontent.field.Country:Country:WEB:Country]#]","translationKey": "CPersonInforC.group.CPersonInforGroup.groupcontent.field.Country","datatype": "Enumeration","enumeration": "Country","array": false,"editable": true,"required": false}},{"elementType": "field","field": {"name": "CreationDate","attribute": "CreationDate","control": "field","entity": "CPersonInfor","label": "[#[translatesys:Data Field:CPersonInforC.group.CPersonInforGroup.groupcontent.field.CreationDate:CreationDate:WEB:Creation Date]#]","translationKey": "CPersonInforC.group.CPersonInforGroup.groupcontent.field.CreationDate","datatype": "Date","array": false,"editable": {"==": [{"var": "record.etag"},null]},"required": false}},{"elementType": "field","field": {"name": "UserId","attribute": "UserId","control": "field","entity": "CPersonInfor","label": "[#[translatesys:Data Field:CPersonInforC.group.CPersonInforGroup.groupcontent.field.UserId:UserId:WEB:User Id]#]","translationKey": "CPersonInforC.group.CPersonInforGroup.groupcontent.field.UserId","datatype": "Enumeration","enumeration": "UserId","array": false,"editable": true,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'group', 'CPersonInforGroup', 0, NULL, json_);
+   json_ := '{"name": "CPersonInforLovList","label": "","entity": "CPersonInfor","content": [{"elementType": "field","field": {"name": "Name","attribute": "Name","control": "static","entity": "CPersonInfor","label": "[#[translatesys:Data Field:CPersonInforC.list.CPersonInforLovList.listcontent.static.Name:Name:WEB:Name]#]","translationKey": "CPersonInforC.list.CPersonInforLovList.listcontent.static.Name","datatype": "Text","array": false,"maxlength": 50,"editable": false,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'list', 'CPersonInforLovList', 1, NULL, json_);
+   json_ := '{"name": "CDefectLovList","label": "","entity": "CDefect","content": [{"elementType": "field","field": {"name": "JiraId","attribute": "JiraId","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.list.CDefectLovList.listcontent.static.JiraId:JiraId:WEB:Jira Id]#]","translationKey": "CPersonInforC.list.CDefectLovList.listcontent.static.JiraId","datatype": "Text","array": false,"maxlength": 30,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Status","attribute": "Status","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.list.CDefectLovList.listcontent.static.Status:Status:WEB:Status]#]","translationKey": "CPersonInforC.list.CDefectLovList.listcontent.static.Status","datatype": "Enumeration","enumeration": "Status","array": false,"editable": false,"required": false}},{"elementType": "field","field": {"name": "TestedBy","attribute": "TestedBy","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.list.CDefectLovList.listcontent.static.TestedBy:TestedBy:WEB:Tested By]#]","translationKey": "CPersonInforC.list.CDefectLovList.listcontent.static.TestedBy","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "DetectedBy","attribute": "DetectedBy","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.list.CDefectLovList.listcontent.static.DetectedBy:DetectedBy:WEB:Detected By]#]","translationKey": "CPersonInforC.list.CDefectLovList.listcontent.static.DetectedBy","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "AssignedTo","attribute": "AssignedTo","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.list.CDefectLovList.listcontent.static.AssignedTo:AssignedTo:WEB:Assigned To]#]","translationKey": "CPersonInforC.list.CDefectLovList.listcontent.static.AssignedTo","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "RootCause","attribute": "RootCause","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.list.CDefectLovList.listcontent.static.RootCause:RootCause:WEB:Root Cause]#]","translationKey": "CPersonInforC.list.CDefectLovLi';
+   json_ := json_ || 'st.listcontent.static.RootCause","datatype": "Enumeration","enumeration": "RootCause","array": false,"editable": false,"required": false}},{"elementType": "field","field": {"name": "DetectedInEnv","attribute": "DetectedInEnv","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.list.CDefectLovList.listcontent.static.DetectedInEnv:DetectedInEnv:WEB:Detected In Env]#]","translationKey": "CPersonInforC.list.CDefectLovList.listcontent.static.DetectedInEnv","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Category","attribute": "Category","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.list.CDefectLovList.listcontent.static.Category:Category:WEB:Category]#]","translationKey": "CPersonInforC.list.CDefectLovList.listcontent.static.Category","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Priority","attribute": "Priority","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.list.CDefectLovList.listcontent.static.Priority:Priority:WEB:Priority]#]","translationKey": "CPersonInforC.list.CDefectLovList.listcontent.static.Priority","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'list', 'CDefectLovList', 2, NULL, json_);
+   json_ := '{"name": "CPersonInforList","label": "[#[translatesys:Table Window:CPersonInforC.list.CPersonInforList.$this:$this:WEB:C Person Infor List]#]","entity": "CPersonInfor","content": [{"elementType": "field","field": {"name": "Name","attribute": "Name","control": "field","entity": "CPersonInfor","label": "[#[translatesys:Data Field:CPersonInforC.list.CPersonInforList.listcontent.field.Name:Name:WEB:Name]#]","translationKey": "CPersonInforC.list.CPersonInforList.listcontent.field.Name","datatype": "Text","array": false,"maxlength": 50,"editable": {"==": [{"var": "record.etag"},null]},"required": true}},{"elementType": "field","field": {"name": "PersonId","attribute": "PersonId","control": "field","entity": "CPersonInfor","label": "[#[translatesys:Data Field:CPersonInforC.list.CPersonInforList.listcontent.field.PersonId:PersonId:WEB:Person Id]#]","translationKey": "CPersonInforC.list.CPersonInforList.listcontent.field.PersonId","datatype": "Text","array": false,"maxlength": 40,"editable": {"==": [{"var": "record.etag"},null]},"required": false}},{"elementType": "field","field": {"name": "AlterName","attribute": "AlterName","control": "field","entity": "CPersonInfor","label": "[#[translatesys:Data Field:CPersonInforC.list.CPersonInforList.listcontent.field.AlterName:AlterName:WEB:Alter Name]#]","translationKey": "CPersonInforC.list.CPersonInforList.listcontent.field.AlterName","datatype": "Text","array": false,"maxlength": 40,"editable": true,"required": false}},{"elementType": "field","field": {"name": "DefaultLanguage","attribute": "DefaultLanguage","control": "field","entity": "CPersonInfor","label": "[#[translatesys:Data Field:CPersonInforC.list.CPersonInforList.listcontent.field.DefaultLanguage:DefaultLanguage:WEB:Default Language]#]","translationKey": "CPersonInforC.list.CPersonInforList.listcontent.field.DefaultLanguage","datatype": "Enumeration","enumeration": "DefaultLanguage","array": false,"editable": true,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'list', 'CPersonInforList', 3, NULL, json_);
+   json_ := '{"name": "CPersonInforPage","contextAttributes": [],"label": "[#[translatesys:Form Window:CPersonInforC.page.CPersonInforPage.$this:$this:WEB:New Person Information]#]","datasourceProjection": "CPersonInforHandling","datasourceEntitySet": "CPersonInforSet","entity": "CPersonInfor","content": [{"elementType": "selector","isReference": true,"selector": "CPersonInforSel","id": "CPersonInforSel"},{"elementType": "group","isReference": true,"group": "CPersonInforGroup","id": "CPersonInforGroup","binding": {"bindname": "CPersonInforSel"}},{"elementType": "list","isReference": true,"list": "CPersonInforList","id": "CPersonInforList"}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'page', 'CPersonInforPage', 4, NULL, json_);
+   json_ := '{"name": "ReferenceCDefectSelector","label": "","entity": "CDefect","content": [{"elementType": "field","field": {"name": "BugId","attribute": "BugId","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.BugId:BugId:WEB:Bug Id]#]","translationKey": "CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.BugId","datatype": "Number","array": false,"editable": false,"required": false}},{"elementType": "field","field": {"name": "JiraId","attribute": "JiraId","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.JiraId:JiraId:WEB:Jira Id]#]","translationKey": "CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.JiraId","datatype": "Text","array": false,"maxlength": 30,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Status","attribute": "Status","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.Status:Status:WEB:Status]#]","translationKey": "CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.Status","datatype": "Enumeration","enumeration": "Status","array": false,"editable": false,"required": false}},{"elementType": "field","field": {"name": "TestedBy","attribute": "TestedBy","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.TestedBy:TestedBy:WEB:Tested By]#]","translationKey": "CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.TestedBy","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "DetectedBy","attribute": "DetectedBy","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.DetectedBy:DetectedBy:WEB:Detected By]#]","translationKey": "CPersonInforC.selector.ReferenceCDefectSelector.selectorcontent.static.DetectedBy","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'selector', 'ReferenceCDefectSelector', 5, NULL, json_);
+   json_ := '{"name": "CPersonInforSel","label": "[#[translatesys:Menu Item:CPersonInforC.selector.CPersonInforSel.$this:$this:WEB:Personal Information ]#]","entity": "CPersonInfor","content": [{"elementType": "field","field": {"name": "Name","attribute": "Name","control": "field","entity": "CPersonInfor","label": "[#[translatesys:Data Field:CPersonInforC.selector.CPersonInforSel.selectorcontent.field.Name:Name:WEB:Name]#]","translationKey": "CPersonInforC.selector.CPersonInforSel.selectorcontent.field.Name","datatype": "Text","array": false,"maxlength": 50,"editable": {"==": [{"var": "record.etag"},null]},"required": true}},{"elementType": "field","field": {"name": "PersonId","attribute": "PersonId","control": "field","entity": "CPersonInfor","label": "[#[translatesys:Data Field:CPersonInforC.selector.CPersonInforSel.selectorcontent.field.PersonId:PersonId:WEB:Person Id]#]","translationKey": "CPersonInforC.selector.CPersonInforSel.selectorcontent.field.PersonId","datatype": "Text","array": false,"maxlength": 40,"editable": {"==": [{"var": "record.etag"},null]},"required": false}},{"elementType": "field","field": {"name": "Country","attribute": "Country","control": "field","entity": "CPersonInfor","label": "[#[translatesys:Data Field:CPersonInforC.selector.CPersonInforSel.selectorcontent.field.Country:Country:WEB:Country]#]","translationKey": "CPersonInforC.selector.CPersonInforSel.selectorcontent.field.Country","datatype": "Enumeration","enumeration": "Country","array": false,"editable": true,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'selector', 'CPersonInforSel', 6, NULL, json_);
+   json_ := '{"entities": [],"actions": []}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'warning', 'warningsEnabled', 7, NULL, json_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+BEGIN
+   Dictionary_SYS.Refresh_Odata_Client_Cache('CPersonInforC');
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------- INSERT NAVIGATION ENTRIES ------------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   client_     VARCHAR2(250) := 'CPersonInforC';
+   projection_ VARCHAR2(250) := 'CPersonInforHandling';
+BEGIN
+   Navigator_SYS.Clean_Navigation_For_Client(client_);
+   Navigator_SYS.Add_Menu(client_, 'CPersonInforNavRoot', projection_, '[#[translatesys:Menu Item:CPersonInforC.menu.CPersonInforNavRoot.$this:$this:WEB:Person Information New]#]');
+   Navigator_SYS.Add_Page_Navigation(client_, 'CPersonInfoInnNav', projection_, '[#[translatesys:Menu Item:CPersonInforC.menu.CPersonInfoInnNav.$this:$this:WEB:New Person]#]', 'CPersonInforPage');
+
+   Navigator_SYS.Add_Menu_Structure_Item(client_, client_, 'CPersonInforNavRoot', client_, 'CPersonInfoInnNav', 8);
+   Navigator_SYS.Add_Top_Menu_Item(client_, client_, 'CPersonInforNavRoot', 100);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------- CALCULATE NEW RUNTIME NAVIGATOR ------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+BEGIN
+   Navigator_SYS.Insert_Navigator_Entries();
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+-----------------------------------------------------------------------------
+-------------------- GRANT PERMISSIONS --------------------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+DECLARE
+   client_     VARCHAR2(250) := 'CPersonInforC';
+   projection_ VARCHAR2(250) := 'CPersonInforHandling';
+BEGIN
+   Fnd_Projection_Usage_API.Clear_Client_Refs(client_);
+   Fnd_Proj_Action_Usage_API.Clear_Client_Refs(client_);
+   Fnd_Proj_Ent_Action_Usage_API.Clear_Client_Refs(client_);
+
+--Pages--
+   Fnd_Projection_Usage_API.Create_Or_Replace(projection_, client_, 'CPersonInforPage', 'page', 'New Person Information');
+
+--Actions--
+
+--Entity Actions--
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/

@@ -1,0 +1,150 @@
+# 🚀 **Oracle ERP Integration Learning Roadmap (Beginner → Expert)**
+
+This roadmap focuses on **Oracle Fusion ERP + Oracle Integration Cloud (OIC)** — the core skills needed for integration work.
+
+***
+
+# **🟩 Phase 1 — Foundation in Oracle ERP Cloud (Beginner)**
+
+Before doing integrations, you must understand ERP cloud processes and structure.
+
+### **1. Learn Oracle ERP Cloud Basics – Navigation & Modules**
+
+Oracle University provides role‑based ERP education, with structured paths covering ERP suite components like Financials, Procurement, Projects, etc. [\[oracle.com\]](https://www.oracle.com/education/training/erp/)
+
+**Key Topics:**
+
+*   ERP Cloud Navigation
+*   Enterprise Structures
+*   Financials (GL, AP, AR basics)
+*   Procurement and Projects overview
+
+### **Recommended Oracle Learning Courses:**
+
+*   **Oracle Fusion Cloud Applications: ERP Process Essentials** (Free) [\[oracle.com\]](https://www.oracle.com/education/training/erp/)
+*   **Oracle Fusion Cloud ERP Overview**
+
+***
+
+# **🟩 Phase 2 — Learn Oracle ERP Data & Technical Foundations**
+
+Integrations require strong ERP technical skills.
+
+### **2. Master ERP Integration Fundamentals**
+
+Oracle University identifies these as core skills for ERP implementations:
+
+*   FBDI (File-Based Data Import)
+*   ADFdi
+*   BI Publisher (BIP)
+*   OTBI
+*   ERP Cloud SOAP/REST Services
+*   Data model understanding
+
+These are part of Oracle University's Cloud ERP learning suite. [\[oracle.com\]](https://www.oracle.com/education/training/erp/)
+
+### **Courses to Follow**
+
+*   **Oracle Fusion Cloud ERP: Common Features Fundamentals**
+*   **Oracle Fusion Cloud ERP – Data Integration (FBDI, ADFdi)**
+*   **Financials Implementation Courses** (optional but helpful)
+
+***
+
+# **🟩 Phase 3 — Core Integration Skillset: Oracle Integration Cloud (OIC)**
+
+This is the MOST important phase for ERP integration work.
+
+### 🍀 **3. Learn Oracle Integration Cloud (OIC) — Main Integration Platform**
+
+OIC allows you to integrate Oracle ERP with both cloud & on‑prem apps, using pre‑built adapters, low‑code tools & orchestration flows. [\[softonline...aining.com\]](https://www.softonlinetraining.com/oracle/oracle-fusion/oic-online-training/oracle-integration-cloud-online-training)
+
+### **What to Learn in OIC:**
+
+*   Integration Patterns (App-driven, Scheduled, File-based)
+*   REST/SOAP Adapters
+*   ERP Cloud Adapter
+*   FTP, DB Adapters
+*   Orchestration (Mapper, Actions, Error Handling)
+*   File integration using FBDI automation
+*   BI Report extractions (Outbound flows)
+
+### **Official & Verified Course Options:**
+
+*   **Oracle Integration Cloud (OIC) Training – Oracle University** (Primary Choice)
+*   **OIC Technical Course (Udemy – OIC Gen2)** — covers REST/SOAP, FBDI, ERP Adapter, Connectivity Agent. [\[udemy.com\]](https://www.udemy.com/course/oracle-fusion-cloud-paas-technical-oic-vbcs-pcs-dbcs/)
+*   **Tech Leads IT: Oracle Fusion Technical + OIC** — strong for real‑time scenarios. [\[techleadsit.com\]](https://www.techleadsit.com/oracle-fusion-technical-training-course)
+
+***
+
+# **🟩 Phase 4 — Deep‑Dive into Oracle ERP + OIC Real‑Time Scenarios**
+
+### **4. Build Hands‑On Integration Scenarios**
+
+Use validated exercises from OIC courses such as:
+
+*   File‑based imports using FBDI & ERP Cloud Adapter
+*   Supplier/Customer Import (SOAP/REST)
+*   Bulk journal import via FBDI + Callback integrations (OIC Gen2 course) [\[udemy.com\]](https://www.udemy.com/course/oracle-fusion-cloud-paas-technical-oic-vbcs-pcs-dbcs/)
+*   Outbound BI Report integrations for data extraction
+
+These align with real ERP implementation use cases.
+
+***
+
+# **🟩 Phase 5 — Advanced Concepts for Integration Specialists**
+
+### **5. Learn Advanced OIC Capabilities**
+
+*   Connectivity Agent (for on‑premise integration)
+*   Advanced Error Handling
+*   Exception reports in BIP
+*   Versioning & Migration of OIC Integrations
+*   API Platform & Event‑Driven Integrations (as needed)
+
+These topics appear in advanced OIC training modules. [\[udemy.com\]](https://www.udemy.com/course/oracle-fusion-cloud-paas-technical-oic-vbcs-pcs-dbcs/)
+
+***
+
+# **🟩 Phase 6 — Implementation Exposure & Certification Prep**
+
+### **6. Oracle Certification Prep (Optional but Valuable)**
+
+Oracle University offers ERP process & functional certifications:
+
+*   **Oracle Fusion Cloud Applications ERP Process Essentials Certification**  
+    (This is one of the highlighted certifications from Oracle University’s ERP learning suite.) [\[oracle.com\]](https://www.oracle.com/education/training/erp/)
+
+Though Oracle doesn’t yet have a standalone OIC certification, project experience + OIC training gives you the required credibility.
+
+***
+
+# **🟩 Phase 7 — Build a Portfolio & Practice**
+
+### **7. Create a Practical Portfolio**
+
+Develop 5–10 integrations demonstrating:
+
+*   Inbound (ERP Cloud Adapter)
+*   Outbound (BIP + SOAP)
+*   File integrations (FBDI)
+*   REST to ERP flows
+*   On‑prem connectivity agent integrations
+
+You can source practice use cases from OIC online courses and real-time scenarios from Tech Leads IT, which emphasize practical integration experience. [\[techleadsit.com\]](https://www.techleadsit.com/oracle-fusion-technical-training-course)
+
+***
+
+# 🎯 **Summary: Complete Learning Path**
+
+| Phase | What to Learn                           | Source                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | ERP Cloud Basics                        | Oracle University ERP process essentials [\[oracle.com\]](https://www.oracle.com/education/training/erp/)                                                                                                                                                                                                                                                                             |
+| 2     | Technical Basics (FBDI, BIP, REST/SOAP) | Oracle ERP Training Modules [\[oracle.com\]](https://www.oracle.com/education/training/erp/)                                                                                                                                                                                                                                                                                          |
+| 3     | Oracle Integration Cloud (Core)         | OIC Training (Oracle, Udemy, Tech Leads IT) [\[techleadsit.com\]](https://www.techleadsit.com/oracle-fusion-technical-training-course), [\[udemy.com\]](https://www.udemy.com/course/oracle-fusion-cloud-paas-technical-oic-vbcs-pcs-dbcs/), [\[softonline...aining.com\]](https://www.softonlinetraining.com/oracle/oracle-fusion/oic-online-training/oracle-integration-cloud-online-training) |
+| 4     | Real-Time Integrations                  | OIC Gen2 + Tech Leads IT scenarios [\[techleadsit.com\]](https://www.techleadsit.com/oracle-fusion-technical-training-course), [\[udemy.com\]](https://www.udemy.com/course/oracle-fusion-cloud-paas-technical-oic-vbcs-pcs-dbcs/)                                                                                                                                                     |
+| 5     | Advanced OIC                            | OIC advanced modules [\[udemy.com\]](https://www.udemy.com/course/oracle-fusion-cloud-paas-technical-oic-vbcs-pcs-dbcs/)                                                                                                                                                                                                                                                             |
+| 6     | Certification Prep                      | Oracle University certifications [\[oracle.com\]](https://www.oracle.com/education/training/erp/)                                                                                                                                                                                                                                                                                     |
+| 7     | Portfolio                               | Case studies from OIC courses                                                                                                                                                                                                                                                                                                                                                                                       |
+
+***

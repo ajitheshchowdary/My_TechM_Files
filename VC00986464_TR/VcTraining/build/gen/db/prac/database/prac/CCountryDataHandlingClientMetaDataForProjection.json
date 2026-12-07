@@ -1,0 +1,238 @@
+{
+    "name": "CCountryDataHandling",
+    "service": "CCountryDataHandling.svc",
+    "version": "2060904569",
+    "contains": {
+        "CCountryHandlingSet": {
+            "name": "CCountryHandlingSet",
+            "entity": "CCountryData",
+            "array": true,
+            "defaultfilter": false
+        }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entityset_Metadata:{
+    "Projection": "CCountryDataHandling",
+    "Lu": [
+        "CCountryData"
+    ]
+}]#]
+    },
+    "enumerations": {
+        "CCountryDataState": {
+            "name": "CCountryDataState",
+            "values": [
+                "Planned",
+                "Released",
+                "Rejected",
+                "Approved"
+            ],
+            "labels": [
+                {
+                    "value": "Planned",
+                    "label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__('Planned'):Planned]#]"
+                },
+                {
+                    "value": "Released",
+                    "label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__('Released'):Released]#]"
+                },
+                {
+                    "value": "Rejected",
+                    "label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__('Rejected'):Rejected]#]"
+                },
+                {
+                    "value": "Approved",
+                    "label": "[#[translateEnum:C_Country_Data_API.Finite_State_Decode__('Approved'):Approved]#]"
+                }
+            ]
+        }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Enumeration_Metadata:{
+    "Projection": "CCountryDataHandling",
+    "Lu": [
+        "CCountryData"
+    ]
+}]#]
+    },
+    "entities": {
+        "CCountryData": {
+            "name": "CCountryData",
+            "hasETag": true,
+            "hasKeys": true,
+            "CRUD": "Create,Read,Update,Delete",
+            "luname": "CCountryData",
+            "ludependencies": [
+                "CCountryData"
+            ],
+            "keys": [
+                "CountryId"
+            ],
+            "attributes": {
+                "Objstate": {
+                    "datatype": "Enumeration",
+                    "size": 50,
+                    "subtype": "CCountryDataState",
+                    "keygeneration": "Server",
+                    "required": false,
+                    "editable": false,
+                    "updatable": false,
+                    "insertable": false,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Objgrants": {
+                    "datatype": "Text",
+                    "size": 2000,
+                    "keygeneration": "Server",
+                    "required": false,
+                    "editable": false,
+                    "updatable": false,
+                    "insertable": false,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "CountryId": {
+                    "datatype": "Text",
+                    "size": 20,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Name": {
+                    "datatype": "Text",
+                    "size": 40,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "Currency": {
+                    "datatype": "Text",
+                    "size": 20,
+                    "keygeneration": "User",
+                    "required": true,
+                    "editable": {
+    "==": [
+        {
+            "var": "record.etag"
+        },
+        null
+    ]
+},
+                    "updatable": false,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "NationalAnimal": {
+                    "datatype": "Text",
+                    "size": 30,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                },
+                "NationalBird": {
+                    "datatype": "Text",
+                    "size": 30,
+                    "keygeneration": "User",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Attribute_Metadata:{
+    "Projection": "CCountryDataHandling",
+    "Lu": "CCountryData",
+    "View": "C_COUNTRY_DATA"
+}]#]
+            },
+            "references": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Nav_Metadata:{"Projection":"CCountryDataHandling","Lu":"CCountryData"}]#]
+            },
+            "arrays": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Array_Metadata:{"Projection":"CCountryDataHandling","Entity":"CCountryData","Lu":"CCountryData"}]#]
+            },
+            "actions": {
+                "ToPlanned": {
+                    "name": "ToPlanned",
+                    "ludependencies": [
+                    ],
+                    "StateTransition": true
+                },
+                "ToRelease": {
+                    "name": "ToRelease",
+                    "ludependencies": [
+                    ],
+                    "StateTransition": true
+                },
+                "ToReject": {
+                    "name": "ToReject",
+                    "ludependencies": [
+                    ],
+                    "StateTransition": true
+                },
+                "ToApprove": {
+                    "name": "ToApprove",
+                    "ludependencies": [
+                    ],
+                    "StateTransition": true
+                }
+            },
+            "functions": {
+            },
+            "defaultcopyapplicable": true
+        }[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Type_Metadata:{
+    "Projection": "CCountryDataHandling",
+    "Lu": [
+        "CCountryData"
+    ]
+}]#]
+    },
+    "structures": {
+        "CCountryDataCopyValues": {
+            "name": "CCountryDataCopyValues",
+            "attributes": {
+                "ModifiedSource": {
+                    "datatype": "Entity",
+                    "subtype": "CCountryData",
+                    "required": false,
+                    "editable": true,
+                    "updatable": true,
+                    "insertable": true,
+                    "unbound": false,
+                    "multiselect": false
+                }
+            },
+            "references": {
+            },
+            "arrays": {
+            }
+        }
+    },
+    "actions": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Action_Metadata:{
+    "Projection": "CCountryDataHandling"
+}]#]
+    },
+    "functions": {
+    },
+    "objectconnections": [#[metacallback:Dynamic_Reference_Metadata_API.Get_Json_Entities_:CCountryData]#]
+}

@@ -1,0 +1,47 @@
+{
+    "name": "VcnentNavigationRoot",
+    "version": "-1000739795:-1999702903",
+    "projection": {
+        "name": "VcnentNavigationRoot",
+        "service": "VcnentNavigationRoot.svc",
+        "version": "-1999702903",
+        "contains": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entityset_Metadata:{
+        "Projection": "VcnentNavigationRoot",
+        "Lu": [
+        ]
+    }]#]
+        },
+        "enumerations": {[#[jsoncallback:Custom_Object_Proxy_SYS.Client_Enumeration_Metadata:{
+        "Projection": "VcnentNavigationRoot",
+        "Lu": [
+        ]
+    }]#]
+        },
+        "entities": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Entity_Type_Metadata:{
+        "Projection": "VcnentNavigationRoot",
+        "Lu": [
+        ]
+    }]#]
+        },
+        "structures": {
+        },
+        "actions": {[#[jsoncallback:Custom_Object_Proxy_Sys.Client_Action_Metadata:{
+        "Projection": "VcnentNavigationRoot"
+    }]#]
+        },
+        "functions": {
+        },
+        "objectconnections": [#[metacallback:Dynamic_Reference_Metadata_API.Get_Json_Entities_:]#]
+    },
+    "component": "TRENT",
+    "layout": {
+        "warnings": {
+            "warningsEnabled": {
+                "entities": [
+                ],
+                "actions": [
+                ]
+            }
+        }
+    }
+}

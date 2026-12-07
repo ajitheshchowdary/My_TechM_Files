@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="TRENT" type="LU" layer="Core">
+   <LogicalUnit name="TrnBranch">
+      <Text><![CDATA[Trn Branch]]></Text>
+      <View ID="TrnBranch.TRN_BRANCH">
+         <Text><![CDATA[Trn Branch]]></Text>
+         <Column ID="TrnBranch.TRN_BRANCH.COMPANY_ID">
+            <Text><![CDATA[Company Id]]></Text>
+         </Column>
+         <Column ID="TrnBranch.TRN_BRANCH.BRANCH_ID">
+            <Text><![CDATA[Branch Id]]></Text>
+         </Column>
+         <Column ID="TrnBranch.TRN_BRANCH.NAME">
+            <Text><![CDATA[Name]]></Text>
+         </Column>
+         <Column ID="TrnBranch.TRN_BRANCH.TIME_OFFSET">
+            <Text><![CDATA[Time Offset]]></Text>
+         </Column>
+         <Column ID="TrnBranch.TRN_BRANCH.COUNTRY_ID">
+            <Text><![CDATA[Country Id]]></Text>
+         </Column>
+         <Column ID="TrnBranch.TRN_BRANCH.AREA_ID">
+            <Text><![CDATA[Area Id]]></Text>
+         </Column>
+      </View>
+   </LogicalUnit>
+</LogicalUnits>

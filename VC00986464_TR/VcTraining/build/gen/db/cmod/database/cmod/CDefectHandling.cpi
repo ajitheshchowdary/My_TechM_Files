@@ -1,0 +1,99 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CDefectHandling
+--  Type:         ClientMeta
+--  Component:    CMOD
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+--Storing resulting json metadata in database splitted by indivudual visual objects
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   client_     VARCHAR2(250) := 'CDefectHandling';
+   projection_ VARCHAR2(250) := 'CDefectHandling';
+   header_     Model_Design_SYS.Fnd_Model_Design_Rec;
+   data_       Model_Design_SYS.Fnd_Model_Design_Data_Rec;
+   clob_       CLOB := to_clob(' ');
+   json_       VARCHAR2(32767);
+BEGIN
+   header_ := Model_Design_SYS.Prepare_Design_Data_Load('client', client_, Model_Design_SYS.CLIENT_METADATA,
+      'Put some useful description here ...');
+   Model_Design_SYS.Add_Model_Design_Template(header_,
+      '{"name":"'||client_||'",'
+      ||'"component": "CMOD",'
+      ||'"version":"[#[generate:version]#]",'
+      ||'"id":"'||Model_Design_SYS.CLIENT_METADATA||'.client:'||client_||'",'
+      ||'"projection":[#[reference:projection:'||projection_||']#],'
+      ||'"layout":{'
+         ||'[#[jsonnamedcontentbydata:]#]'
+         ||''
+      ||'}}');
+   Model_Design_SYS.Add_Model_Design_Data_Ref(header_, 'projection', projection_, Model_Design_SYS.CLIENT_METADATA);
+   json_ := '{"name": "CDefectLovList","label": "","entity": "CDefect","content": [{"elementType": "field","field": {"name": "JiraId","attribute": "JiraId","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectHandling.list.CDefectLovList.listcontent.static.JiraId:JiraId:WEB:Jira Id]#]","translationKey": "CDefectHandling.list.CDefectLovList.listcontent.static.JiraId","datatype": "Text","array": false,"maxlength": 30,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Status","attribute": "Status","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectHandling.list.CDefectLovList.listcontent.static.Status:Status:WEB:Status]#]","translationKey": "CDefectHandling.list.CDefectLovList.listcontent.static.Status","datatype": "Text","array": false,"maxlength": 30,"editable": false,"required": false}},{"elementType": "field","field": {"name": "TestedBy","attribute": "TestedBy","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectHandling.list.CDefectLovList.listcontent.static.TestedBy:TestedBy:WEB:Tested By]#]","translationKey": "CDefectHandling.list.CDefectLovList.listcontent.static.TestedBy","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "DetectedBy","attribute": "DetectedBy","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectHandling.list.CDefectLovList.listcontent.static.DetectedBy:DetectedBy:WEB:Detected By]#]","translationKey": "CDefectHandling.list.CDefectLovList.listcontent.static.DetectedBy","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "AssignedTo","attribute": "AssignedTo","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectHandling.list.CDefectLovList.listcontent.static.AssignedTo:AssignedTo:WEB:Assigned To]#]","translationKey": "CDefectHandling.list.CDefectLovList.listcontent.static.AssignedTo","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "RootCause","attribute": "RootCause","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectHandling.list.CDefectLovList.listcontent.static.RootCause:RootCause:WEB:Root Cause]#]","translationKey": "CDefectHandling.list.CDe';
+   json_ := json_ || 'fectLovList.listcontent.static.RootCause","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "DetectedInEnv","attribute": "DetectedInEnv","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectHandling.list.CDefectLovList.listcontent.static.DetectedInEnv:DetectedInEnv:WEB:Detected In Env]#]","translationKey": "CDefectHandling.list.CDefectLovList.listcontent.static.DetectedInEnv","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Category","attribute": "Category","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectHandling.list.CDefectLovList.listcontent.static.Category:Category:WEB:Category]#]","translationKey": "CDefectHandling.list.CDefectLovList.listcontent.static.Category","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}},{"elementType": "field","field": {"name": "Priority","attribute": "Priority","control": "static","entity": "CDefect","label": "[#[translatesys:Data Field:CDefectHandling.list.CDefectLovList.listcontent.static.Priority:Priority:WEB:Priority]#]","translationKey": "CDefectHandling.list.CDefectLovList.listcontent.static.Priority","datatype": "Text","array": false,"maxlength": 100,"editable": false,"required": false}}]}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'list', 'CDefectLovList', 0, NULL, json_);
+   json_ := '{"entities": [],"actions": []}';
+   data_ := Model_Design_SYS.Add_Model_Design_Data_Row(header_, 'warning', 'warningsEnabled', 1, NULL, json_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+BEGIN
+   Dictionary_SYS.Refresh_Odata_Client_Cache('CDefectHandling');
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------- INSERT NAVIGATION ENTRIES ------------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+   client_     VARCHAR2(250) := 'CDefectHandling';
+BEGIN
+   Navigator_SYS.Clean_Navigation_For_Client(client_);
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+
+-----------------------------------------------------------------------------
+-------------------- CALCULATE NEW RUNTIME NAVIGATOR ------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK DECLAREEND]
+DECLARE
+BEGIN
+   Navigator_SYS.Insert_Navigator_Entries();
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/
+-----------------------------------------------------------------------------
+-------------------- GRANT PERMISSIONS --------------------------------------
+-----------------------------------------------------------------------------
+
+-- [IFS COMPLETE BLOCK BEGINEND]
+DECLARE
+   client_     VARCHAR2(250) := 'CDefectHandling';
+   projection_ VARCHAR2(250) := 'CDefectHandling';
+BEGIN
+   Fnd_Projection_Usage_API.Clear_Client_Refs(client_);
+   Fnd_Proj_Action_Usage_API.Clear_Client_Refs(client_);
+   Fnd_Proj_Ent_Action_Usage_API.Clear_Client_Refs(client_);
+
+--Actions--
+
+--Entity Actions--
+   COMMIT;
+END;
+-- [END IFS COMPLETE BLOCK]
+/

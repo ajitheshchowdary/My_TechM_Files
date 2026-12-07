@@ -1,0 +1,180 @@
+client    CCountryDataHandling;
+component PRAC;
+layer     Base;
+
+-------------------- C COUNTRY DATA -----------------------------------------
+
+
+selector CCountryDataSelector for CCountryData {
+   label = "${CountryId}";
+   static CountryId;
+   badge Objstate {
+      style = TextOnly;
+      label = "Status";
+      showlabel = false;
+   }
+}
+
+list CCountryDataLovList for CCountryData {
+   label = "";
+   static CountryId;
+   badge Objstate {
+      style = TextOnly;
+      label = "Validity";
+      showlabel = false;
+   }
+}
+
+command ToPlanned for CCountryData {
+   label = "To Planned";
+   enabled = [Objstate = "{start}"];
+   execute {
+      call ToPlanned();
+      refresh;
+   }
+}
+
+command BulkToPlanned for CCountryData {
+   label = "To Planned";
+   enabled = [Objstate = "{start}"];
+   mode = SelectedRecords;
+   bulkexecute {
+      bulkcall ToPlanned();
+      refresh;
+   }
+}
+
+command ToRelease for CCountryData {
+   label = "To Release";
+   enabled = [Objstate = "Planned"];
+   execute {
+      call ToRelease();
+      refresh;
+   }
+}
+
+command BulkToRelease for CCountryData {
+   label = "To Release";
+   enabled = [Objstate = "Planned"];
+   mode = SelectedRecords;
+   bulkexecute {
+      bulkcall ToRelease();
+      refresh;
+   }
+}
+
+command ToReject for CCountryData {
+   label = "To Reject";
+   enabled = [Objstate = "Released"];
+   execute {
+      call ToReject();
+      refresh;
+   }
+}
+
+command BulkToReject for CCountryData {
+   label = "To Reject";
+   enabled = [Objstate = "Released"];
+   mode = SelectedRecords;
+   bulkexecute {
+      bulkcall ToReject();
+      refresh;
+   }
+}
+
+command ToApprove for CCountryData {
+   label = "To Approve";
+   enabled = [Objstate = "Released"];
+   execute {
+      call ToApprove();
+      refresh;
+   }
+}
+
+command BulkToApprove for CCountryData {
+   label = "To Approve";
+   enabled = [Objstate = "Released"];
+   mode = SelectedRecords;
+   bulkexecute {
+      bulkcall ToApprove();
+      refresh;
+   }
+}
+
+-------------------- STATE INDICATORS ---------------------------------------
+
+stateindicator CCountryDataStateIndicator for CCountryData {
+    state "Planned";
+    state "Released";
+    state "Rejected";
+    state "Approved";
+}
+
+-------------------- LOOKUP SUPPORT -----------------------------------------
+
+-------------------- REFERENCE SUPPORT --------------------------------------
+
+-------------------- STANDARD COMMANDS --------------------------------------
+
+@Final
+command Ok {
+   label = "OK";
+   enabled = [true];
+   execute {
+      exit OK;
+   }
+}
+
+@Final
+command Cancel {
+   label = "Cancel";
+   enabled = [true];
+   execute {
+      exit CANCEL;
+   }
+}
+
+@Final
+command Yes {
+   label = "Yes";
+   enabled = [true];
+   execute {
+      exit YES;
+   }
+}
+
+@Final
+command No {
+   label = "No";
+   enabled = [true];
+   execute {
+      exit NO;
+   }
+}
+
+@Final
+command Abort {
+   label = "Abort";
+   enabled = [true];
+   execute {
+      exit ABORT;
+   }
+}
+
+@Final
+command Ignore {
+   label = "Ignore";
+   enabled = [true];
+   execute {
+      exit IGNORE;
+   }
+}
+
+@Final
+command Retry {
+   label = "Retry";
+   enabled = [true];
+   execute {
+      exit RETRY;
+   }
+}

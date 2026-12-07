@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TranslatableContexts version="1.1" client="WEB" component="CMOD">
+   <Contexts>
+      <ModelContext name="CDefectHandling">
+         <Context name="CDefectHandling.list.CDefectLovList">
+            <Resource name="CDefectHandling.list.CDefectLovList.listcontent.static.JiraId">
+               <Control name="JiraId" type="Data Field" />
+               <Text>Jira Id</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectHandling.list.CDefectLovList.listcontent.static.Status">
+               <Control name="Status" type="Data Field" />
+               <Text>Status</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectHandling.list.CDefectLovList.listcontent.static.TestedBy">
+               <Control name="TestedBy" type="Data Field" />
+               <Text>Tested By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectHandling.list.CDefectLovList.listcontent.static.DetectedBy">
+               <Control name="DetectedBy" type="Data Field" />
+               <Text>Detected By</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectHandling.list.CDefectLovList.listcontent.static.AssignedTo">
+               <Control name="AssignedTo" type="Data Field" />
+               <Text>Assigned To</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectHandling.list.CDefectLovList.listcontent.static.RootCause">
+               <Control name="RootCause" type="Data Field" />
+               <Text>Root Cause</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectHandling.list.CDefectLovList.listcontent.static.DetectedInEnv">
+               <Control name="DetectedInEnv" type="Data Field" />
+               <Text>Detected In Env</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectHandling.list.CDefectLovList.listcontent.static.Category">
+               <Control name="Category" type="Data Field" />
+               <Text>Category</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+            <Resource name="CDefectHandling.list.CDefectLovList.listcontent.static.Priority">
+               <Control name="Priority" type="Data Field" />
+               <Text>Priority</Text>
+               <FieldDescription>True</FieldDescription>
+               <LongProgText />
+            </Resource>
+         </Context>
+      </ModelContext>
+   </Contexts>
+</TranslatableContexts>

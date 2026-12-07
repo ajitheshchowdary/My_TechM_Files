@@ -1,0 +1,4 @@
+BEGIN
+        Fnd_Projection_Grant_API.Grant_All('CCountryHandling','IFSAPP'); 
+        COMMIT; 
+    END;

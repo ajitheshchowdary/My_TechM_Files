@@ -1,0 +1,87 @@
+client CCountryData;
+component PRAC;
+layer Core;
+projection CCountryDataHandling;
+description "Put some useful description here ...";
+
+--------------------------------- FRAGMENTS ---------------------------------
+
+----------------------------- NAVIGATOR ENTRIES -----------------------------
+navigator {
+   entry CCountryEntry toplevel at index 0 {
+      label = "Country Entry";
+      page CCountryPage;
+   }
+}
+-------------------------------- MAIN PAGES ---------------------------------
+page CCountryPage {
+   label = "Country Details";
+
+   tabs {
+      tab {
+         label = "Country Details";
+         list CCountryList;
+      }
+      tab {
+         label = "Data";
+         group CCountryGroup;
+      }
+      tab {
+         label = "Country Data";
+         list CCountryDataList;
+      }
+
+   }
+}
+
+
+
+--------------------------------- COMMANDS ----------------------------------
+
+
+--------------------------------- SELECTORS ---------------------------------
+
+
+---------------------------------- GROUPS -----------------------------------
+group CCountryGroup for CCountryData {
+   field NationalAnimal;
+   field NationalBird;
+}
+
+
+----------------------------------- LISTS -----------------------------------
+list CCountryList for CCountryData {
+   field CountryId;
+}
+list CCountryDataList for CCountryData {
+   field Name;
+   field Currency;
+}
+
+
+
+---------------------------------- DIALOGS ----------------------------------
+
+
+-------------------------------- SINGLETONS ---------------------------------
+
+
+---------------------------------- CHARTS -----------------------------------
+
+
+--------------------------------- CALENDERS ---------------------------------
+
+
+---------------------------------- SHEETS -----------------------------------
+
+
+----------------------------- STATE INDICATORS ------------------------------
+
+
+----------------------------------- TREES -----------------------------------
+
+
+---------------------------------- PLUGINS ----------------------------------
+
+
+------------------------------- IMAGE VIEWERS -------------------------------

@@ -1,0 +1,57 @@
+projection CountryDetailsObj;
+component TRENT;
+layer Core;
+description "TRNENT Related Information";
+category Users;
+
+--------------------------------- FRAGMENTS ---------------------------------
+
+----------------------------- MAIN ENTRY POINTS -----------------------------
+entityset TrnCountries for TrnCountry;
+entityset TrnAreas for TrnArea;
+entityset TrnBranches for TrnBranch;
+
+
+------------------------------ ENTITY DETAILS -------------------------------
+
+@Override
+entity TrnCountry {
+   array RefArea(CountryId) to TrnArea(CountryId);
+}
+
+@Override
+entity TrnBranch {
+   crud = Create, Read;
+   reference CompanyRef(CompanyId) to TrnCompany(CompanyId);
+   reference CountryRef(CountryId) to TrnCountry(CountryId);
+   reference AreaRef(CountryId, AreaId) to TrnArea(CountryId, AreaId);
+}
+
+
+------------------------------- ENUMERATIONS --------------------------------
+
+
+---------------------------------- QUERIES ----------------------------------
+
+
+---------------------------------- ACTIONS ----------------------------------
+action ValidateCountry Number {
+   initialcheck none;
+   parameter CountryId Text;
+}
+
+--------------------------------- FUNCTIONS ---------------------------------
+
+
+-------------------------------- STRUCTURES ---------------------------------
+structure Population {
+   attribute Population Number;
+}
+
+--------------------------------- VIRTUALS ----------------------------------
+
+
+--------------------------------- SUMMARIES ---------------------------------
+
+
+-------------------------------- SINGLETONS ---------------------------------

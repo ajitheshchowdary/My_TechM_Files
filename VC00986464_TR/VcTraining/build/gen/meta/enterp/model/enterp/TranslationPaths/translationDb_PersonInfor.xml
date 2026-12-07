@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="ENTERP" type="LU" layer="Core">
+   <LogicalUnit name="PersonInfor">
+      <Text><![CDATA[Person Infor]]></Text>
+      <View ID="PersonInfor.PERSON_INFOR">
+         <Text><![CDATA[Person Infor]]></Text>
+         <Column ID="PersonInfor.PERSON_INFOR.NAME">
+            <Text><![CDATA[Name]]></Text>
+         </Column>
+         <Column ID="PersonInfor.PERSON_INFOR.PERSON_ID">
+            <Text><![CDATA[Person Id]]></Text>
+         </Column>
+         <Column ID="PersonInfor.PERSON_INFOR.ALTER_NAME">
+            <Text><![CDATA[Alter Name]]></Text>
+         </Column>
+         <Column ID="PersonInfor.PERSON_INFOR.DEFAULT_LANGUAGE">
+            <Text><![CDATA[Default Language]]></Text>
+         </Column>
+         <Column ID="PersonInfor.PERSON_INFOR.DEFAULT_LANGUAGE_DB">
+            <Text><![CDATA[Default Language]]></Text>
+         </Column>
+         <Column ID="PersonInfor.PERSON_INFOR.COUNTRY">
+            <Text><![CDATA[Country]]></Text>
+         </Column>
+         <Column ID="PersonInfor.PERSON_INFOR.COUNTRY_DB">
+            <Text><![CDATA[Country]]></Text>
+         </Column>
+         <Column ID="PersonInfor.PERSON_INFOR.CREATION_DATE">
+            <Text><![CDATA[Creation Date]]></Text>
+         </Column>
+         <Column ID="PersonInfor.PERSON_INFOR.USER_ID">
+            <Text><![CDATA[User Id]]></Text>
+         </Column>
+         <Column ID="PersonInfor.PERSON_INFOR.USER_ID_DB">
+            <Text><![CDATA[User Id]]></Text>
+         </Column>
+      </View>
+   </LogicalUnit>
+</LogicalUnits>

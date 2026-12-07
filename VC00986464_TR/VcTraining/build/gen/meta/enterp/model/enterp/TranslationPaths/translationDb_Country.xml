@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="ENTERP" type="LU" layer="Core">
+   <LogicalUnit name="Country">
+      <Text><![CDATA[Country]]></Text>
+      <IidElement ID="ALBANA">
+         <Position>1</Position>
+         <Text><![CDATA[ALBANA]]></Text>
+      </IidElement>
+      <IidElement ID="ALGERIA">
+         <Position>2</Position>
+         <Text><![CDATA[ALGERIA]]></Text>
+      </IidElement>
+      <IidElement ID="AUSTRALIA">
+         <Position>3</Position>
+         <Text><![CDATA[AUSTRALIA]]></Text>
+      </IidElement>
+      <IidElement ID="ARGENTINA">
+         <Position>4</Position>
+         <Text><![CDATA[ARGENTINA]]></Text>
+      </IidElement>
+      <IidElement ID="BULGARIA">
+         <Position>5</Position>
+         <Text><![CDATA[BULGARIA]]></Text>
+      </IidElement>
+      <IidElement ID="BELGIUM">
+         <Position>6</Position>
+         <Text><![CDATA[BELGIUM]]></Text>
+      </IidElement>
+      <IidElement ID="BRAZIL">
+         <Position>7</Position>
+         <Text><![CDATA[BRAZIL]]></Text>
+      </IidElement>
+      <IidElement ID="CHINA">
+         <Position>8</Position>
+         <Text><![CDATA[CHINA]]></Text>
+      </IidElement>
+      <IidElement ID="CHILE">
+         <Position>9</Position>
+         <Text><![CDATA[CHILE]]></Text>
+      </IidElement>
+      <IidElement ID="INDIA">
+         <Position>10</Position>
+         <Text><![CDATA[INDIA]]></Text>
+      </IidElement>
+      <IidElement ID="JAPAN">
+         <Position>11</Position>
+         <Text><![CDATA[JAPAN]]></Text>
+      </IidElement>
+      <IidElement ID="UNITEDSTATES">
+         <Position>12</Position>
+         <Text><![CDATA[UNITEDSTATES]]></Text>
+      </IidElement>
+   </LogicalUnit>
+</LogicalUnits>

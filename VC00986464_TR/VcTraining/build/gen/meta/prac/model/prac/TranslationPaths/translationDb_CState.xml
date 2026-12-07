@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="PRAC" type="LU" layer="Core">
+   <LogicalUnit name="CState">
+      <Text><![CDATA[C State]]></Text>
+      <View ID="CState.C_STATE">
+         <Text><![CDATA[C State]]></Text>
+         <Column ID="CState.C_STATE.COUNTRY_ID">
+            <Text><![CDATA[Country Id]]></Text>
+         </Column>
+         <Column ID="CState.C_STATE.STATE_ID">
+            <Text><![CDATA[State Id]]></Text>
+         </Column>
+         <Column ID="CState.C_STATE.STATE_NAME">
+            <Text><![CDATA[State Name]]></Text>
+         </Column>
+         <Column ID="CState.C_STATE.LANGUAGE">
+            <Text><![CDATA[Language]]></Text>
+         </Column>
+         <Column ID="CState.C_STATE.AREA_NO">
+            <Text><![CDATA[Area No]]></Text>
+         </Column>
+      </View>
+   </LogicalUnit>
+</LogicalUnits>

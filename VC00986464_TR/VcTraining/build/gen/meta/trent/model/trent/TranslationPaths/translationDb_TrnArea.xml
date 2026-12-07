@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="TRENT" type="LU" layer="Core">
+   <LogicalUnit name="TrnArea">
+      <Text><![CDATA[Trn Area]]></Text>
+      <View ID="TrnArea.TRN_AREA">
+         <Text><![CDATA[Trn Area]]></Text>
+         <Column ID="TrnArea.TRN_AREA.COUNTRY_ID">
+            <Text><![CDATA[Country Id]]></Text>
+         </Column>
+         <Column ID="TrnArea.TRN_AREA.AREA_ID">
+            <Text><![CDATA[Area Id]]></Text>
+         </Column>
+         <Column ID="TrnArea.TRN_AREA.AREA">
+            <Text><![CDATA[Area]]></Text>
+         </Column>
+      </View>
+   </LogicalUnit>
+</LogicalUnits>

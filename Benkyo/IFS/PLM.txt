@@ -1,0 +1,67 @@
+In inbound, We will receive data in 2 ways:
+	a. REST API
+	b. File Based
+REST API : 
+	Using REST API, keep category as Integrations
+	
+File :
+	WINSCP tool - used to upload any documents
+	Readers
+	Routing Rules
+	Rounting Address
+	
+File mostly used by ADA, PLM uses REST API
+
+Flow of PLM FS:
+
+PLM --> Incoming PLM Engineering Parts
+Fields in the screen:
+1. Row No is the Primary Key (Incremental Sequence Number)
+2. Source - API / File
+3. Inbound File Name - File name if record coming from a file
+
+Action Required (Incoming PLM Engineering Parts Screen) :
+1. Create New Part (Part and Revision Not Exists Before - New Part and Revision gets created)
+2. Create Part Revision (Part Exists but revision does not exists - New Revision gets created under existing Part)
+3. Update Part (Both Part and Revision exists - Existing Part and Revision gets updated)
+
+Nested table - Incoming part lines 
+- If we have images, design files can be attached here
+
+
+=====================================
+1. When a part is getting created by Rest API or WINSCP, first we will check in engineering part navigator based on Part No whether a part already exists
+with the incoming Part No.
+2. In JSON data transfer for incoming data, we have 10 file names fields for attaching files. And 10 remarks fields for sending Links instead of files.
+These fields are present in the nested table.
+=====================================
+
+
+Standard Screens:
+
+1. Engineering Part Navigator (ENG_PART_REVISION_REFERENCE, ENG_PART_MASTER_MAIN)
+
+===>Screen Level:
+Incoming PLM Engineering Data (Parent Navigator)
+	- Incoming PLM Engineering Parts
+	- Incoming PLM Engineering BOM
+
+REST API Based:
+	1. All the projection and APIs can be seen in API Explorer screen where Projection Name like %PLM% and Category is %Integration%.
+	2. Go to documentation -> API Doc 
+
+
+2. Engineering Parts and Engineering Part Revisions 
+- Overview screens where the data gets created from Incoming PLM Engineering Parts post transfer engineering part / revision command.
+
+3. Integration Config:
+- Integration Type - Inbound (Coming from file) , RESTAPI Inbound (Coming from API Call)
+==========================================
+
+IFS Connect :
+1. For PLM we are using SFTP (Secure File Transfer Protocol)
+2. Routing Address (Contains Destination type - PLSQL for PLM, and Package Method)
+3. Routing Rules (Seggregated into Inbound and Outbound) 
+	- Has route from and location based conditions
+	- Has both reader and address, it makes sure the data is reached to defined address.
+

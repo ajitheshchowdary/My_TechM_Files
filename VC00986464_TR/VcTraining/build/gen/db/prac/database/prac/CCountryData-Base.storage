@@ -1,0 +1,37 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CCountryData
+--  Component:    PRAC
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio 24.1.0093
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+layer Base;
+
+-------------------- TABLE DEFINITIONS --------------------------------------
+
+TABLE c_country_data_tab IS (
+   country_id                     VARCHAR2(20)   NOT NULL,
+   name                           VARCHAR2(40)   NOT NULL,
+   currency                       VARCHAR2(20)   NOT NULL,
+   national_animal                VARCHAR2(30)   NULL,
+   national_bird                  VARCHAR2(30)   NULL,
+   rowversion                     DATE           NOT NULL,
+   rowkey                         VARCHAR2(50)   DEFAULT sys_guid() NOT NULL,
+   rowstate                       VARCHAR2(20)   NOT NULL);
+
+
+PRIMARY KEY c_country_data_pk IS c_country_data_tab (
+   country_id);
+
+
+UNIQUE CONSTRAINT c_country_data_rk IS c_country_data_tab (
+   rowkey);
+
+-------------------- OTHER DEFINITIONS --------------------------------------
+

@@ -1,0 +1,12 @@
+SELECT * FROM employees_copy
+WHERE REGEXP_LIKE(first_name,'^Pe');
+/
+SELECT first_name,REGEXP_COUNT(first_name,'e') FROM employees_copy
+WHERE REGEXP_COUNT(first_name,'e')>=1;
+/
+SELECT first_name||' '||last_name name,REGEXP_INSTR(first_name||' '||last_name,'ing') position_ing
+FROM employees_copy
+WHERE REGEXP_INSTR(first_name||' '||last_name,'ing') !=0;
+/
+SELECT REGEXP_SUBSTR(first_name, '^\w+') FROM employees;
+/

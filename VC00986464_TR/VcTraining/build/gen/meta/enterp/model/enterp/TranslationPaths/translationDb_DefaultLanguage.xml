@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="ENTERP" type="LU" layer="Core">
+   <LogicalUnit name="DefaultLanguage">
+      <Text><![CDATA[Default Language]]></Text>
+      <IidElement ID="FRENCH">
+         <Position>1</Position>
+         <Text><![CDATA[French]]></Text>
+      </IidElement>
+      <IidElement ID="GERMAN">
+         <Position>2</Position>
+         <Text><![CDATA[German]]></Text>
+      </IidElement>
+      <IidElement ID="ENGLISH">
+         <Position>3</Position>
+         <Text><![CDATA[English]]></Text>
+      </IidElement>
+      <IidElement ID="TELUGU">
+         <Position>4</Position>
+         <Text><![CDATA[Telugu]]></Text>
+      </IidElement>
+      <IidElement ID="HINDI">
+         <Position>5</Position>
+         <Text><![CDATA[Hindi]]></Text>
+      </IidElement>
+      <IidElement ID="MANDARIN">
+         <Position>6</Position>
+         <Text><![CDATA[Mandarin]]></Text>
+      </IidElement>
+      <IidElement ID="JAPANESE">
+         <Position>7</Position>
+         <Text><![CDATA[Japanese]]></Text>
+      </IidElement>
+      <IidElement ID="TAMIL">
+         <Position>8</Position>
+         <Text><![CDATA[Tamil]]></Text>
+      </IidElement>
+      <IidElement ID="KOREAN">
+         <Position>9</Position>
+         <Text><![CDATA[Korean]]></Text>
+      </IidElement>
+      <IidElement ID="URDU">
+         <Position>10</Position>
+         <Text><![CDATA[Urdu]]></Text>
+      </IidElement>
+   </LogicalUnit>
+</LogicalUnits>

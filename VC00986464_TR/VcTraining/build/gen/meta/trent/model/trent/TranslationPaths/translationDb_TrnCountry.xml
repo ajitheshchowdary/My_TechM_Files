@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LogicalUnits version="1.0" module="TRENT" type="LU" layer="Core">
+   <LogicalUnit name="TrnCountry">
+      <Text><![CDATA[Trn Country]]></Text>
+      <View ID="TrnCountry.TRN_COUNTRY">
+         <Text><![CDATA[Trn Country]]></Text>
+         <Column ID="TrnCountry.TRN_COUNTRY.COUNTRY_ID">
+            <Text><![CDATA[Country Id]]></Text>
+         </Column>
+         <Column ID="TrnCountry.TRN_COUNTRY.COUNTRY">
+            <Text><![CDATA[Country]]></Text>
+         </Column>
+      </View>
+   </LogicalUnit>
+</LogicalUnits>

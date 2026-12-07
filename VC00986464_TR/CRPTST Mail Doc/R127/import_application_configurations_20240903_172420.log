@@ -1,0 +1,60 @@
+
+[Tue Sep 03 17:24:21 IST 2024]  ### App Config initializing... ###
+[Tue Sep 03 17:24:21 IST 2024]  ### Found 1 packages ###
+
+[Tue Sep 03 17:24:21 IST 2024]  Reading: R-CHAL-055_240506.xml
+[Tue Sep 03 17:24:21 IST 2024]  Package includes 1 items
+
+[Tue Sep 03 17:24:21 IST 2024]  ### Importing... ###
+
+
+
+###################################################################
+#                                                                 #
+#  All Application Configurations are imported SUCCESSFULLY.      #
+#                                                                 #
+###################################################################
+
+
+
+[Tue Sep 03 17:24:27 IST 2024]  ### IMPORT DETAILS ### 
+
+Starting Validation of Items.
+
+-----------------------------------------------------------------------
+  Name                    : 
+  Type                    : QUICK_REPORT
+  Item State in DB        : Identical
+  File Name               : QuickReport-109485.xml
+  Validation Result       : VALIDATED
+  Current Package         : R-CHAL-055_240506
+  Published State         : Not Published
+  Last Modified           : 2024-08-31 02:25:42 PM
+  Current Item Info       : Report for Addition of Machines
+-----------------------------------------------------------------------
+Validation of Items ended.
+
+
+
+
+
+Starting Importing of Items.
+
+Starting bulk import of packages.
+Creating package "R-CHAL-055_240506"
+      Package updated. Name: R-CHAL-055_240506 Author: Hindustan Aeronautics Limited (HAL) Version:  Description: 
+         Importing configuration items
+               Importing Quick Report
+                  "Report for Addition of Machines" is identical. Ignored.
+         Finished importing the configuration items
+Importing of Items ended.
+
+
+
+
+
+Starting Publishing Items.
+
+Publishing of Items ended.
+
+

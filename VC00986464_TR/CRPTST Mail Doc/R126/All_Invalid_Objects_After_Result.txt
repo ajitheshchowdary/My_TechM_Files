@@ -1,0 +1,10 @@
+
+PL/SQL procedure successfully completed.
+
+
+OBJECT_TYPE		OBJECT_NAME
+----------------------- --------------------------------------------------------------------------------------------------------------------------------
+PACKAGE BODY		C_CUSTOMER_REQUEST_B2B_HANDLING_SVC
+PACKAGE BODY		ESTIMATE_ITEM_HANDLING_SVC
+PACKAGE BODY		C_TOUR_ELIG_MASTER_API
+

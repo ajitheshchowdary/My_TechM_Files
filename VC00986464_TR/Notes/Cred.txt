@@ -1,0 +1,12 @@
+IFSAPP
+newcrpdev23
+HALTRNG
+-----------------
+INTRANET
+ifstst1 environment
+ifsstsenv
+-----------------
+Admin_Release
+IFSAPP
+Hal_p0c23
+-----------------

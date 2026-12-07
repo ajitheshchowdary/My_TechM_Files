@@ -1,0 +1,17 @@
+Merging PR's:-
+
+1. Pull the latest code in Source Tree
+2. Check the PR in Github
+3. Perform git checkout (Do this being in Merge_Test_Current)
+4. After checkout mergetest into Merge_Test_Current.
+5. If conflicts arise resolve them in, resolve conflicts->launch external window
+6. After resolving conflicts, commmit it
+7. Then perform git merge operation and commit it with the FS ID.
+8. Check the PR's that are merged in git and if the number matches, then do push in source tree.
+9. In git, in code->pull requests, check for the no of PR's.
+------------------------------------------------------------------------------------------------
+
+1. If you want to add an existing branch in Merge_Test_Current then delete the existing branch and 
+	perform pull for both Develop and Merge_Test_Current
+2. Then perform the checkout and squash operations.
+3. Then push it(Delete Merge_Test_Current in Git and then push).

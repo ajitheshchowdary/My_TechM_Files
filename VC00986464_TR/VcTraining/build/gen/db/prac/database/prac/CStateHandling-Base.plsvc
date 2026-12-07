@@ -1,0 +1,688 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CStateHandling
+--  Type:         Entity
+--  Component:    PRAC
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio
+--
+--  Purpose:      Projection facing PL/SQL Base document
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+layer Base;
+
+-------------------- PUBLIC DECLARATIONS ------------------------------------
+
+TYPE Entity_Dec IS RECORD (
+   etag                           VARCHAR2(100),
+   info                           VARCHAR2(4000),
+   attr                           VARCHAR2(32000));
+
+TYPE Entity_Small_Dec IS RECORD (
+   etag                           VARCHAR2(100),
+   info                           VARCHAR2(4000),
+   attr                           VARCHAR2(4000));
+
+TYPE Entity_Small_Drr      IS TABLE OF Entity_Small_Dec;
+TYPE Entity_Drr      IS TABLE OF Entity_Dec;
+TYPE Objid_Arr       IS TABLE OF VARCHAR2(100);
+TYPE Objid_Art       IS TABLE OF VARCHAR2(100);
+TYPE Empty_Art       IS TABLE OF VARCHAR2(1);
+
+TYPE Alpha_Arr       IS TABLE OF DATE;
+TYPE Alpha_Art       IS TABLE OF DATE;
+TYPE Binary_Arr      IS TABLE OF BLOB;
+TYPE Binary_Art      IS TABLE OF BLOB;
+TYPE Boolean_Arr     IS TABLE OF BOOLEAN;
+TYPE Boolean_Art     IS TABLE OF VARCHAR2(5);
+TYPE Date_Arr        IS TABLE OF DATE;
+TYPE Date_Art        IS TABLE OF DATE;
+TYPE Entity_Arr      IS TABLE OF VARCHAR2(100); --List of objid's
+TYPE Entity_Art      IS TABLE OF VARCHAR2(100); --List of objid's
+TYPE Enumeration_Arr IS TABLE OF VARCHAR2(100);
+TYPE Enumeration_Art IS TABLE OF VARCHAR2(100);
+TYPE GUID_Arr        IS TABLE OF VARCHAR2(100);
+TYPE GUID_Art        IS TABLE OF VARCHAR2(100);
+TYPE Identity_Arr    IS TABLE OF NUMBER;
+TYPE Identity_Art    IS TABLE OF NUMBER;
+TYPE Integer_Arr     IS TABLE OF INTEGER;
+TYPE Integer_Art     IS TABLE OF INTEGER;
+TYPE Long_Text_Arr   IS TABLE OF CLOB;
+TYPE Long_Text_Art   IS TABLE OF CLOB;
+TYPE Lookup_Arr      IS TABLE OF VARCHAR2(100);
+TYPE Lookup_Art      IS TABLE OF VARCHAR2(100);
+TYPE Number_Arr      IS TABLE OF NUMBER;
+TYPE Number_Art      IS TABLE OF NUMBER;
+TYPE Text_Arr        IS TABLE OF VARCHAR2(4000);
+TYPE Text_Art        IS TABLE OF VARCHAR2(4000);
+TYPE Time_Arr        IS TABLE OF DATE;
+TYPE Time_Art        IS TABLE OF DATE;
+TYPE Timestamp_Arr   IS TABLE OF DATE;
+TYPE Timestamp_Art   IS TABLE OF DATE;
+TYPE Stream_Arr      IS TABLE OF BLOB;
+TYPE Stream_Art      IS TABLE OF BLOB;
+
+TYPE Stream_Data_Ret IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100),
+   stream_data                         BLOB);
+
+TYPE Stream_Data_Art IS TABLE OF Stream_Data_Ret;
+
+TYPE Stream_Data_Rec IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100),
+   stream_data                         BLOB);
+
+TYPE Stream_Data_Arr IS TABLE OF Stream_Data_Rec;
+
+TYPE Stream_Info_Rec IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100));
+
+TYPE Stream_Text_Data_Rec IS RECORD (
+   file_name                           VARCHAR2(100),
+   mime_type                           VARCHAR2(100),
+   stream_data                         CLOB);
+
+TYPE Copy_Values_Rec IS RECORD (
+   modified_source                VARCHAR2(32000));
+-------------------- PRIVATE DECLARATIONS -----------------------------------
+
+TYPE C_State_Rec IS RECORD (
+   objid                          VARCHAR2(4000),
+   objversion                     VARCHAR2(4000),
+   objinfo                        VARCHAR2(4000),
+   objgrants                      VARCHAR2(2000),
+   country_id                     VARCHAR2(30),
+   state_id                       VARCHAR2(30),
+   state_name                     VARCHAR2(30),
+   language                       VARCHAR2(30),
+   area_no                        VARCHAR2(30));
+
+TYPE C_State_Default_Copy_Rec IS RECORD (
+   objgrants                      VARCHAR2(2000),
+   country_id                     VARCHAR2(30),
+   state_id                       VARCHAR2(30),
+   state_name                     VARCHAR2(30),
+   language                       VARCHAR2(30),
+   area_no                        VARCHAR2(30));
+
+TYPE C_State_Key IS RECORD (
+   country_id                     VARCHAR2(30),
+   state_id                       VARCHAR2(30));
+
+
+
+-------------------- HELPER METHODS -----------------------------------------
+
+@Final
+FUNCTION Get_Objid_From_Etag___ (
+   etag_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   delim_pos_ INTEGER := instr(etag_, ':');
+BEGIN
+   RETURN substr(etag_, 4, delim_pos_-4);
+END Get_Objid_From_Etag___;
+
+
+@Final
+FUNCTION Get_Objversion_From_Etag___ (
+   etag_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+   delim_pos_ INTEGER := instr(etag_, ':');
+BEGIN
+   RETURN substr(etag_, delim_pos_+1, length(etag_)-delim_pos_-1);
+END Get_Objversion_From_Etag___;
+
+
+@Final
+FUNCTION Get_Etag___ (
+   objid_      IN VARCHAR2,
+   objversion_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+BEGIN
+   RETURN 'W/"'||objid_||':'||objversion_||'"';
+END Get_Etag___;
+
+
+@Final
+FUNCTION Combine_Value_Unit___ (
+   value_ IN VARCHAR2,
+   unit_  IN VARCHAR2 ) RETURN VARCHAR2
+IS
+BEGIN
+   IF (value_ IS NULL) THEN
+      RETURN NULL;
+   ELSE
+      RETURN value_||'|'||unit_;
+   END IF;
+END Combine_Value_Unit___;
+
+@Final
+PROCEDURE Cf_CRUD___(
+   lu_name_   IN     VARCHAR2,
+   lu_type_   IN     VARCHAR2,
+   info_         OUT VARCHAR2,
+   objid_     IN     VARCHAR2,
+   attr_cf_   IN OUT VARCHAR2,
+   attr_      IN     VARCHAR2,
+   action_    IN     VARCHAR2,
+   operation_ IN     VARCHAR2)
+IS
+BEGIN
+   Custom_Object_Proxy_SYS.Cf_Crud(lu_name_, lu_type_, info_, objid_, attr_cf_, attr_, action_, operation_);
+END Cf_CRUD___;
+
+-------------------- CONVERSION METHODS -------------------------------------
+
+@Final
+FUNCTION To_Ret____ (
+   rec_ IN BOOLEAN ) RETURN VARCHAR2
+IS
+BEGIN
+   RETURN (CASE rec_ WHEN TRUE THEN 'TRUE' WHEN FALSE THEN 'FALSE' ELSE NULL END);
+END To_Ret____;
+
+
+@Final
+FUNCTION To_Ret____ (
+   rec_ IN DATE ) RETURN DATE
+IS
+BEGIN
+   RETURN rec_;
+END To_Ret____;
+
+
+@Final
+FUNCTION To_Ret____ (
+   rec_ IN VARCHAR2 ) RETURN VARCHAR2
+IS
+BEGIN
+   RETURN rec_;
+END To_Ret____;
+
+
+@Final
+FUNCTION To_Ret____ (
+   rec_ IN CLOB ) RETURN CLOB
+IS
+BEGIN
+   RETURN rec_;
+END To_Ret____;
+
+
+@Final
+FUNCTION To_Ret____ (
+   rec_ IN BLOB ) RETURN BLOB
+IS
+BEGIN
+   RETURN rec_;
+END To_Ret____;
+
+@Final
+FUNCTION To_Ret____ (
+   rec_ IN Stream_Data_Rec ) RETURN Stream_Data_Ret
+IS
+   ret_ Stream_Data_Ret;
+BEGIN
+   ret_.file_name := To_Ret____(rec_.file_name);
+   ret_.mime_type := To_Ret____(rec_.mime_type);
+   ret_.stream_data := To_Ret____(rec_.stream_data);
+   RETURN ret_;
+END To_Ret____;
+
+FUNCTION To_Ret____ (
+   arr_ IN Stream_Data_Arr ) RETURN Stream_Data_Art
+IS
+   ret_ Stream_Data_Art;
+BEGIN
+      IF (arr_.count > 0) THEN
+         FOR i IN arr_.first .. arr_.last LOOP
+         ret_.extend;
+         ret_(ret_.last) := To_Ret____(arr_(i));
+         END LOOP;
+      END IF;
+      RETURN ret_;
+END To_Ret____;
+
+FUNCTION To_Boolean____ (
+   rec_ IN VARCHAR2 ) RETURN BOOLEAN
+IS
+
+   FUNCTION Base (
+      rec_ IN VARCHAR2 ) RETURN BOOLEAN
+   IS
+   BEGIN
+      RETURN (CASE rec_ WHEN 'TRUE' THEN TRUE WHEN 'FALSE' THEN FALSE ELSE NULL END);
+   END Base;
+
+BEGIN
+   RETURN Base(rec_);
+END To_Boolean____;
+
+FUNCTION To_Boolean_Arr____ (
+   arr_ IN Text_Arr ) RETURN Boolean_Arr
+IS
+
+   FUNCTION Base (
+      arr_ IN Text_Arr ) RETURN Boolean_Arr
+   IS
+      ret_ Boolean_Arr := Boolean_Arr();
+   BEGIN
+      IF (arr_.count > 0) THEN
+         FOR i IN arr_.first .. arr_.last LOOP
+         ret_.extend;
+         ret_(ret_.last) := To_Boolean____(arr_(i));
+         END LOOP;
+      END IF;
+      RETURN ret_;
+   END Base;
+
+BEGIN
+   RETURN Base(arr_);
+END To_Boolean_Arr____;
+
+
+-------------------- GLOBAL METHODS -----------------------------------------
+
+
+-------------------- PRIVATE METHODS FOR C STATE ----------------------------
+
+PROCEDURE Add_To_Attr_From_Rec___ (
+   rec_  IN     C_State_Rec,
+   attr_ IN OUT VARCHAR2 )
+IS
+BEGIN
+   IF (rec_.objgrants IS NOT NULL) THEN
+      Client_SYS.Set_Item_Value('OBJGRANTS', rec_.objgrants, attr_);
+   END IF;
+   IF (rec_.country_id IS NOT NULL) THEN
+      Client_SYS.Set_Item_Value('COUNTRY_ID', rec_.country_id, attr_);
+   END IF;
+   IF (rec_.state_id IS NOT NULL) THEN
+      Client_SYS.Set_Item_Value('STATE_ID', rec_.state_id, attr_);
+   END IF;
+   IF (rec_.state_name IS NOT NULL) THEN
+      Client_SYS.Set_Item_Value('STATE_NAME', rec_.state_name, attr_);
+   END IF;
+   IF (rec_.language IS NOT NULL) THEN
+      Client_SYS.Set_Item_Value('LANGUAGE', rec_.language, attr_);
+   END IF;
+   IF (rec_.area_no IS NOT NULL) THEN
+      Client_SYS.Set_Item_Value('AREA_NO', rec_.area_no, attr_);
+   END IF;
+END Add_To_Attr_From_Rec___;
+
+PROCEDURE Add_To_Rec_From_Attr___ (
+   attr_ IN     VARCHAR2,
+   rec_  IN OUT C_State_Rec )
+IS
+BEGIN
+   IF (Client_SYS.Item_Exist('OBJGRANTS', attr_)) THEN
+      rec_.objgrants := Client_SYS.Get_Item_Value('OBJGRANTS', attr_);
+   END IF;
+   IF (Client_SYS.Item_Exist('COUNTRY_ID', attr_)) THEN
+      rec_.country_id := Client_SYS.Get_Item_Value('COUNTRY_ID', attr_);
+   END IF;
+   IF (Client_SYS.Item_Exist('STATE_ID', attr_)) THEN
+      rec_.state_id := Client_SYS.Get_Item_Value('STATE_ID', attr_);
+   END IF;
+   IF (Client_SYS.Item_Exist('STATE_NAME', attr_)) THEN
+      rec_.state_name := Client_SYS.Get_Item_Value('STATE_NAME', attr_);
+   END IF;
+   IF (Client_SYS.Item_Exist('LANGUAGE', attr_)) THEN
+      rec_.language := Client_SYS.Get_Item_Value('LANGUAGE', attr_);
+   END IF;
+   IF (Client_SYS.Item_Exist('AREA_NO', attr_)) THEN
+      rec_.area_no := Client_SYS.Get_Item_Value('AREA_NO', attr_);
+   END IF;
+END Add_To_Rec_From_Attr___;
+
+@Final
+PROCEDURE Add_Keys_To_Rec_From_Attr___ (
+   attr_ IN  VARCHAR2,
+   rec_ IN OUT C_State_Rec )
+IS
+BEGIN
+   IF (Client_SYS.Item_Exist('COUNTRY_ID', attr_)) THEN
+      rec_.country_id := Client_SYS.Get_Item_Value('COUNTRY_ID', attr_);
+   END IF;
+   IF (Client_SYS.Item_Exist('STATE_ID', attr_)) THEN
+      rec_.state_id := Client_SYS.Get_Item_Value('STATE_ID', attr_);
+   END IF;
+END Add_Keys_To_Rec_From_Attr___;
+
+@Final
+FUNCTION Add_To_Rec_From_Default_Copy_Rec___(
+   default_copy_rec_ IN     C_State_Default_Copy_Rec) RETURN C_State_Rec
+IS
+   rec_ C_State_Rec;
+BEGIN
+   rec_.objgrants := default_copy_rec_.objgrants;
+   rec_.country_id := default_copy_rec_.country_id;
+   rec_.state_id := default_copy_rec_.state_id;
+   rec_.state_name := default_copy_rec_.state_name;
+   rec_.language := default_copy_rec_.language;
+   rec_.area_no := default_copy_rec_.area_no;
+   RETURN rec_;
+END Add_To_Rec_From_Default_Copy_Rec___;
+
+
+@Final
+FUNCTION Get_Record_By_Objid___ (
+   objid_ IN VARCHAR2,
+   c_state## IN VARCHAR2 ) RETURN C_State_Rec
+IS
+   default_copy_rec_ C_State_Default_Copy_Rec;
+   rec_ C_State_Rec;
+BEGIN
+   SELECT
+      NULL objgrants,
+      country_id country_id,
+      state_id state_id,
+      state_name state_name,
+      language language,
+      area_no area_no   INTO default_copy_rec_
+   FROM C_STATE
+   WHERE
+    objid = objid_;
+
+   rec_ := Add_To_Rec_From_Default_Copy_Rec___(default_copy_rec_);
+   RETURN rec_;
+EXCEPTION
+   WHEN NO_DATA_FOUND THEN
+      Error_SYS.Record_Not_Exist(lu_name_);
+END Get_Record_By_Objid___;
+
+PROCEDURE Get_Objid_Objversion___ (
+   objid_         OUT VARCHAR2,
+   objversion_    OUT VARCHAR2,
+   key_        IN     C_State_Key )
+IS
+BEGIN
+   SELECT objid, objversion
+      INTO  objid_, objversion_
+      FROM  C_STATE
+      WHERE country_id = key_.country_id
+      AND   state_id = key_.state_id;
+EXCEPTION
+   WHEN NO_DATA_FOUND THEN
+      Error_SYS.Odp_Record_Not_Exist(C_State_API.lu_name_);
+END Get_Objid_Objversion___;
+
+
+
+@Final
+@UncheckedAccess
+FUNCTION CRUD_Default(attr_ IN VARCHAR2 DEFAULT NULL, c_state## IN VARCHAR2 ) RETURN Entity_Small_Drr PIPELINED
+IS
+   ret_ Entity_Small_Dec;
+   key_ C_State_Key;
+BEGIN
+   Log_SYS.Init_Method('C_State_Handling_SVC', 'CRUD_Default');
+   ret_.attr := attr_;
+   CRUD_Default___(key_, ret_.attr, ret_.info);
+   IF Component_FNDCOB_SYS.INSTALLED THEN
+      DECLARE
+         save_info_ VARCHAR2(4000) := Client_SYS.Get_All_Info;
+         objid_     VARCHAR2(4000) := Get_Objid_From_Etag___(ret_.etag);
+         attr_cf_   VARCHAR2(4000) := attr_;
+      BEGIN
+         Custom_Object_Proxy_SYS.Cf_Crud(C_State_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, attr_cf_, '', 'PREPARE', 'P');
+         ret_.attr := ret_.attr || attr_cf_;
+         Client_SYS.Merge_Info(save_info_);
+      END;
+   END IF;
+   PIPE ROW (ret_);
+END CRUD_Default;
+
+
+PROCEDURE CRUD_Default___ (
+   key_  IN     C_State_Key,
+   attr_ IN OUT VARCHAR2,
+   info_    OUT VARCHAR2 )
+IS
+   rec_        C_State_Rec;
+   objid_      VARCHAR2(2000);
+   objversion_ VARCHAR2(2000);
+BEGIN
+   C_State_API.New__(info_, objid_, objversion_, attr_, 'PREPARE');
+   Add_To_Rec_From_Attr___(attr_, rec_);
+   CRUD_Default___(rec_);
+   Add_To_Attr_From_Rec___(rec_, attr_);
+END CRUD_Default___;
+
+
+PROCEDURE CRUD_Default___ (
+   rec_  IN OUT C_State_Rec )
+IS
+BEGIN
+    NULL;
+END CRUD_Default___;
+
+@Final
+@UncheckedAccess
+FUNCTION CRUD_Default_Copy(values_ IN Copy_Values_Rec, c_state## IN VARCHAR2 ) RETURN Entity_Dec
+IS
+   ret_ Entity_Dec;
+   key_ C_State_Key;
+   objid_  VARCHAR2(10) := NULL;
+BEGIN
+   Log_SYS.Init_Method('C_State_Handling_SVC', 'CRUD_Default_Copy');
+   CRUD_Default_Copy___(objid_, key_, values_, ret_.attr, ret_.info);
+   RETURN ret_;
+END CRUD_Default_Copy;
+
+@Final
+@UncheckedAccess
+FUNCTION CRUD_Default_Copy(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, state_id_ IN VARCHAR2, values_ IN Copy_Values_Rec, c_state## IN VARCHAR2) RETURN Entity_Dec
+IS
+   ret_ Entity_Dec;
+   key_ C_State_Key;
+   objid_  VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+BEGIN
+   Log_SYS.Init_Method('C_State_Handling_SVC', 'CRUD_Default_Copy');
+   key_.country_id := country_id_;
+   key_.state_id := state_id_;
+   CRUD_Default_Copy___(objid_, key_, values_, ret_.attr, ret_.info);
+   IF Component_FNDCOB_SYS.INSTALLED THEN
+      DECLARE
+         save_info_ VARCHAR2(4000) := Client_SYS.Get_All_Info;
+      BEGIN
+         Custom_Object_Proxy_SYS.Cf_Crud(C_State_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, ret_.attr, '', 'COPY', 'D');
+         Client_SYS.Merge_Info(save_info_);
+      END;
+   END IF;
+   RETURN ret_;
+END CRUD_Default_Copy;
+
+@UncheckedAccess
+PROCEDURE CRUD_Default_Copy___ (
+   objid_  IN     VARCHAR2,
+   key_    IN     C_State_Key,
+   values_ IN     Copy_Values_Rec,
+   attr_      OUT VARCHAR2,
+   info_      OUT VARCHAR2 )
+IS
+   rec_            C_State_Rec;
+   default_dec_    Entity_Small_Dec;
+BEGIN
+   IF objid_ IS NOT NULL THEN
+      rec_ := Get_Record_By_Objid___(objid_, c_state## => '');
+   END IF;
+   Add_To_Rec_From_Attr___(values_.modified_source, rec_);
+   SELECT * INTO default_dec_ FROM TABLE(C_State_Handling_SVC.CRUD_Default('', c_state## => ''));
+   Client_SYS.Merge_Info(default_dec_.info);
+   Add_Keys_To_Rec_From_Attr___(default_dec_.attr, rec_);
+   attr_ := default_dec_.attr;
+   CRUD_Default_Copy___(rec_);
+   Add_To_Attr_From_Rec___(rec_, attr_);
+   info_ := Client_SYS.Get_All_Info();
+END CRUD_Default_Copy___;
+
+PROCEDURE CRUD_Default_Copy___ (
+   rec_  IN OUT C_State_Rec )
+IS
+BEGIN
+    NULL;
+END CRUD_Default_Copy___;
+
+@Final
+@ProjectionCheckedAccess
+FUNCTION CRUD_Create(attr_ IN VARCHAR2, action_ IN VARCHAR2, c_state## IN VARCHAR2) RETURN Entity_Dec
+IS
+   ret_ Entity_Dec;
+   key_ C_State_Key;
+BEGIN
+   Log_SYS.Init_Method('C_State_Handling_SVC', 'CRUD_Create');
+   ret_.attr := attr_;
+   CRUD_Create___(ret_.etag, key_, ret_.attr, ret_.info, action_);
+   IF Component_FNDCOB_SYS.INSTALLED THEN
+      DECLARE
+         save_info_ VARCHAR2(4000)  := Client_SYS.Get_All_Info;
+         objid_     VARCHAR2(4000)  := Get_Objid_From_Etag___(ret_.etag);
+         attr_cf_   VARCHAR2(32000) := attr_;
+      BEGIN
+         Custom_Object_Proxy_SYS.Cf_Crud(C_State_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, attr_cf_, '', action_, 'C');
+         Client_SYS.Merge_Info(save_info_);
+      END;
+   END IF;
+   Client_SYS.Set_Item_Value('COUNTRY_ID', key_.country_id, ret_.attr);
+   Client_SYS.Set_Item_Value('STATE_ID', key_.state_id, ret_.attr);
+   return ret_;
+END CRUD_Create;
+
+
+PROCEDURE CRUD_Create___ (
+   etag_ IN OUT VARCHAR2,
+   key_  IN OUT C_State_Key,
+   attr_ IN OUT VARCHAR2,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   objid_      VARCHAR2(2000);
+   objversion_ VARCHAR2(2000);
+BEGIN
+   C_State_API.New__(info_, objid_, objversion_, attr_, action_);
+   IF (action_ = 'DO') THEN
+   etag_ := Get_Etag___(objid_, objversion_);
+   SELECT country_id, state_id
+      INTO key_.country_id, key_.state_id
+      FROM C_STATE
+      WHERE objid = objid_;
+   END IF;
+END CRUD_Create___;
+
+
+
+
+@Final
+@ProjectionCheckedAccess
+FUNCTION CRUD_Update(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, state_id_ IN VARCHAR2, attr_ IN VARCHAR2, action$_ IN VARCHAR2, c_state## IN VARCHAR2) RETURN Entity_Dec
+IS
+   ret_ Entity_Dec;
+   key_ C_State_Key;
+BEGIN
+   Log_SYS.Init_Method('C_State_Handling_SVC', 'CRUD_Update');
+   ret_.etag := etag_;
+   ret_.attr := attr_;
+   key_.country_id := country_id_;
+   key_.state_id := state_id_;
+   CRUD_Update___(ret_.etag, key_, ret_.attr, ret_.info, action$_);
+   IF Component_FNDCOB_SYS.INSTALLED THEN
+      DECLARE
+         save_info_ VARCHAR2(4000)  := Client_SYS.Get_All_Info;
+         objid_     VARCHAR2(4000)  := Get_Objid_From_Etag___(ret_.etag);
+         attr_cf_   VARCHAR2(32000) := attr_;
+      BEGIN
+         Custom_Object_Proxy_SYS.Cf_Crud(C_State_API.lu_name_, 'CUSTOM_FIELD', save_info_, objid_, attr_cf_, '', action$_, 'U');
+         Client_SYS.Merge_Info(save_info_);
+      END;
+   END IF;
+   Client_SYS.Set_Item_Value('COUNTRY_ID', key_.country_id, ret_.attr);
+   Client_SYS.Set_Item_Value('STATE_ID', key_.state_id, ret_.attr);
+   return ret_;
+END CRUD_Update;
+
+
+PROCEDURE CRUD_Update___ (
+   etag_ IN OUT VARCHAR2,
+   key_  IN OUT C_State_Key,
+   attr_ IN OUT VARCHAR2,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   objid_               VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+   objversion_          VARCHAR2(2000) := Get_Objversion_From_Etag___(etag_);
+   objid_from_key_      VARCHAR2(2000);
+   objversion_from_key_ VARCHAR2(2000);
+BEGIN
+   IF (etag_ IS NULL) THEN
+      Error_SYS.System_General('ODATA_TO_PLSQL_PROTOCOL: ETag must have a value');
+   END IF;
+   Get_Objid_Objversion___(objid_from_key_, objversion_from_key_, key_);
+   IF (etag_ = '*') THEN
+      objid_ := objid_from_key_;
+      objversion_ := objversion_from_key_;
+   ELSIF (objid_ IS NULL OR objid_from_key_ != objid_) THEN
+      Error_SYS.Record_General(lu_name_,'ETAG_INCORRECT: ETag is incorrect');
+   END IF;
+   C_State_API.Modify__(info_, objid_, objversion_, attr_, action_);
+   etag_ := Get_Etag___(objid_, objversion_);
+END CRUD_Update___;
+
+
+
+
+@Final
+@ProjectionCheckedAccess
+FUNCTION CRUD_Delete(etag_ IN VARCHAR2, country_id_ IN VARCHAR2, state_id_ IN VARCHAR2, action$_ IN VARCHAR2, c_state## IN VARCHAR2) RETURN Entity_Dec
+IS
+   ret_ Entity_Dec;
+   key_ C_State_Key;
+BEGIN
+   Log_SYS.Init_Method('C_State_Handling_SVC', 'CRUD_Delete');
+   ret_.etag := etag_;
+   key_.country_id := country_id_;
+   key_.state_id := state_id_;
+   CRUD_Delete___(ret_.etag, key_, ret_.info, action$_);
+   return ret_;
+END CRUD_Delete;
+
+
+PROCEDURE CRUD_Delete___ (
+   etag_ IN OUT VARCHAR2,
+   key_  IN     C_State_Key,
+   info_    OUT VARCHAR2,
+   action_ IN VARCHAR2 )
+IS
+   objid_               VARCHAR2(2000) := Get_Objid_From_Etag___(etag_);
+   objversion_          VARCHAR2(2000) := Get_Objversion_From_Etag___(etag_);
+   objid_from_key_      VARCHAR2(2000);
+   objversion_from_key_ VARCHAR2(2000);
+BEGIN
+   IF (etag_ IS NULL) THEN
+      Error_SYS.System_General('ODATA_TO_PLSQL_PROTOCOL: ETag must have a value');
+   END IF;
+   Get_Objid_Objversion___(objid_from_key_, objversion_from_key_, key_);
+   IF (etag_ = '*') THEN
+      objid_ := objid_from_key_;
+      objversion_ := objversion_from_key_;
+   ELSIF (objid_from_key_ != objid_) THEN
+      Error_SYS.Record_General(lu_name_,'ETAG_INCORRECT: ETag is incorrect');
+   END IF;
+   C_State_API.Remove__(info_, objid_, objversion_, action_);
+   etag_ := NULL;
+END CRUD_Delete___;
+
+
+
+
+-------------------- COMPLEX STRUCTURE METHODS ------------------------------------
+
+

@@ -1,0 +1,53 @@
+-----------------------------------------------------------------------------
+--
+--  Logical unit: CDefect
+--  Component:    CMOD
+--
+--  Template:     3.0
+--  Built by:     IFS Developer Studio 24.1.0093
+--
+--  NOTE! Do not edit!! This file is completely generated and will be
+--        overwritten next time the corresponding model is saved.
+-----------------------------------------------------------------------------
+
+
+layer Base;
+
+-------------------- TABLE DEFINITIONS --------------------------------------
+
+TABLE c_defect_tab IS (
+   bug_id                         NUMBER         NOT NULL,
+   jira_id                        VARCHAR2(30)   NOT NULL,
+   status                         VARCHAR2(20)   NOT NULL,
+   description                    VARCHAR2(500)  NULL,
+   tested_by                      VARCHAR2(100)  NOT NULL,
+   detected_by                    VARCHAR2(100)  NOT NULL,
+   assigned_to                    VARCHAR2(100)  NOT NULL,
+   root_cause                     VARCHAR2(20)   NOT NULL,
+   detected_on                    DATE           NOT NULL,
+   detected_in_env                VARCHAR2(100)  NULL,
+   category                       VARCHAR2(100)  NULL,
+   git_pr_no                      NUMBER         NULL,
+   priority                       VARCHAR2(100)  NOT NULL,
+   closed_in_release              VARCHAR2(100)  NULL,
+   closed_on                      DATE           NULL,
+   remarks                        VARCHAR2(100)  NULL,
+   sub_project_id                 VARCHAR2(100)  NULL,
+   fs_id                          VARCHAR2(100)  NULL,
+   dev_status                     VARCHAR2(100)  NULL,
+   created_by                     VARCHAR2(100)  NULL,
+   closed_by                      VARCHAR2(100)  NULL,
+   last_updated_on                DATE           NULL,
+   rowversion                     DATE           NOT NULL,
+   rowkey                         VARCHAR2(50)   DEFAULT sys_guid() NOT NULL);
+
+
+PRIMARY KEY c_defect_pk IS c_defect_tab (
+   bug_id);
+
+
+UNIQUE CONSTRAINT c_defect_rk IS c_defect_tab (
+   rowkey);
+
+-------------------- OTHER DEFINITIONS --------------------------------------
+
